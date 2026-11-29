@@ -204,7 +204,7 @@ HOST = {  # instructions / reactions read by the host voice
  "s4r": "Role-play time: the Thank-You Meeting! One of you is the HR manager, the other is the employee. Read your card, and agree on two changes in three minutes.",
  "s4w": "The Talk Wheel! Spin it, and talk for one minute. Bonus points if you use two words from today's lesson!",
  "ok1": "Nice one!", "ok2": "Spot on!", "ok3": "Brilliant!", "no1": "Ooh, not quite. Listen again.",
- "win": "Great job! You smashed that round!",
+ "win": "Great job! You nailed that round!",
 }
 
 def clips():

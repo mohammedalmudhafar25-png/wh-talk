@@ -159,7 +159,7 @@ footer .src{letter-spacing:.02em;font-weight:500;color:#9a9a9a;font-size:11.5px;
 <body>
 <header><span class="tab">B2 · NEWS</span><div class="ttl"><span>The Joy Gap</span></div><img src="LOGO_SRC" alt="MYALM Education"></header>
 <div id="bar">
- <div class="grp"><small>Voice</small><div class="seg" id="acc"><button data-v="us">American</button><button data-v="uk">British</button></div></div>
+ <div class="grp"><small>Voice</small><div class="seg" id="acc"><button data-v="us">American</button><button data-v="uk">British</button><button data-v="uk2">British 2</button></div></div>
  <div class="grp"><small>Pace</small><div class="seg" id="pace"><button data-v="0.75">Slow</button><button data-v="0.88">Mid</button><button data-v="1">Normal</button></div><input type="range" id="paceR" min="0.6" max="1.2" step="0.02" aria-label="pace"><span id="paceV"></span></div>
  <div class="grp"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="volume"></div>
  <button class="ib" id="sfx">FX</button>
@@ -198,7 +198,7 @@ function ask(t){return new Promise(r=>{$('#mtxt').textContent=t;$('#modal').clas
 /* ---------- audio ---------- */
 const A=new Audio();A.preload='auto';let pend=null,TOK=0;
 function stopAudio(){TOK++;try{A.pause()}catch(e){}if(pend){const p=pend;pend=null;p(false)}}
-function play(id,rate){return new Promise(res=>{if(pend){const p=pend;pend=null;p(false)}const src=AUD[id+'_'+S.acc];if(!src){res(false);return}
+function play(id,rate){return new Promise(res=>{if(pend){const p=pend;pend=null;p(false)}const src=AUD[id+'_'+S.acc]||(S.acc==='uk2'?AUD[id+'_uk']:null);if(!src){res(false);return}
  pend=res;A.src=src;A.volume=S.vol;A.playbackRate=(rate||1)*S.pace;A.preservesPitch=A.mozPreservesPitch=A.webkitPreservesPitch=true;
  A.onended=()=>{if(pend===res){pend=null;res(true)}};A.onerror=()=>{if(pend===res){pend=null;res(false)}};
  const p=A.play();if(p&&p.catch)p.catch(()=>{if(pend===res){pend=null;res(false)}})})}
@@ -231,7 +231,7 @@ function recBox(key,label){const el=document.createElement('div');el.className='
 function stopRec(){if(MR&&MR.state==='recording')MR.stop()}
 /* ---------- speech recognition (optional) ---------- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let SRi=null;
-function listen(onText,onEnd){if(!SRC)return false;try{SRi=new SRC();SRi.lang=S.acc==='uk'?'en-GB':'en-US';SRi.continuous=true;SRi.interimResults=true;
+function listen(onText,onEnd){if(!SRC)return false;try{SRi=new SRC();SRi.lang=S.acc==='us'?'en-US':'en-GB';SRi.continuous=true;SRi.interimResults=true;
  SRi.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript+' ';onText(t.toLowerCase())};SRi.onend=()=>{SRi=null;onEnd&&onEnd()};SRi.onerror=()=>{};SRi.start();return true}catch(e){return false}}
 function stopListen(){try{SRi&&SRi.stop()}catch(e){}SRi=null}
 /* ---------- timer ring ---------- */
@@ -462,7 +462,7 @@ tw(b){const N=D.wheel.length,cols=['#1479B8','#7C5CFF','#0FB5A6','#FF5A5F','#FFC
 };
 /* ---------- controls ---------- */
 function syncBar(){$$('#acc button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.acc));$$('#pace button').forEach(x=>x.classList.toggle('on',Math.abs(+x.dataset.v-S.pace)<.001));$('#paceR').value=S.pace;$('#paceV').textContent=S.pace.toFixed(2)+'×';$('#vol').value=S.vol;$('#sfx').classList.toggle('off',!S.fx);$('#arb').classList.toggle('off',!S.ar);document.body.classList.toggle('noar',!S.ar)}
-$('#acc').onclick=e=>{const x=e.target.closest('button');if(!x)return;S.acc=x.dataset.v;persist();syncBar();FX.tap();toast(S.acc==='us'?'American voices':'British voices')};
+$('#acc').onclick=e=>{const x=e.target.closest('button');if(!x)return;S.acc=x.dataset.v;persist();syncBar();FX.tap();toast({us:'American voices',uk:'British voices',uk2:'British voices · newsreader Oliver'}[S.acc])};
 $('#pace').onclick=e=>{const x=e.target.closest('button');if(!x)return;S.pace=+x.dataset.v;A.playbackRate=S.pace;persist();syncBar()};
 $('#paceR').oninput=e=>{S.pace=+e.target.value;A.playbackRate=S.pace;persist();syncBar()};
 $('#vol').oninput=e=>{S.vol=+e.target.value;A.volume=S.vol;persist()};
