@@ -1,0 +1,168 @@
+a|article|one; used before a singular noun that is not specific|أداة نكرة (واحد)|She works for a big company.
+about|preposition|on the subject of; also: approximately|عن / حوالي|We talked about our jobs for about an hour.
+according|preposition (according to)|as stated or reported by|وفقاً لـ|According to the survey, India is the happiest country at work.
+across|preposition|in every part of a place or group|عبر / في جميع|The problem is common across all departments.
+actually|adverb|in fact; really (often showing a surprise)|في الواقع|He looks strict, but he's actually very kind.
+all|determiner|every one of a group|كل / جميع|All the workers received a bonus this year.
+alongside|preposition|next to; together with|إلى جانب|I love working alongside people who help each other.
+also|adverb|in addition; too|أيضاً|She speaks English and also a little French.
+and|conjunction|used to join words or ideas|و|My manager is fair and friendly.
+another|determiner|one more; a different one|آخر / إضافي|Can I have another chance to explain?
+answers|noun|what someone says or writes in reply|إجابات|Please write your answers on the board.
+appear|verb (appear to)|to seem|يبدو|They appear to enjoy their new office.
+around|adverb|approximately|حوالي|Around fifty people came to the meeting.
+at|preposition|used to show a place or time|في / عند|I'm still at work, sorry!
+average|adjective|typical; the result of adding numbers and dividing by how many there are|متوسط|The average salary in the city went up last year.
+be|verb|to exist or have a quality|يكون|Try to be on time for the meeting.
+believed|verb (past)|thought that something was true|اعتقد|The managers believed the team was happy.
+benefits|noun|extra things a job gives you, such as health insurance|مزايا|The job has great benefits, including free lunch.
+best|adjective|better than all others|الأفضل|Praise is often the best motivation.
+between|preposition|in the space or relation that joins two things|بين|There is a big gap between what managers think and what staff feel.
+but|conjunction|used to show a contrast|لكن|The pay is low, but I love the people.
+by|preposition|done or made by someone|بواسطة / من قبل|The survey was carried out by a French company.
+calculated|verb (past)|worked out a number using maths|حسب|They calculated the cost of the new project.
+came|verb (past of come)|arrived; finished in a position|جاء / حلّ|Our team came second in the competition.
+can|modal verb|to be able to; to be possible|يستطيع / يمكن|A kind word can change someone's day.
+clearly|adverb|in a way that is easy to see or understand|بوضوح|She clearly enjoys her job.
+closely|adverb|very near in position or time|عن كثب / بفارق قليل|The winner was followed closely by two other teams.
+colleagues|noun|people you work with|زملاء العمل|My colleagues threw me a surprise party.
+companies|noun|businesses that make or sell things|شركات|Many companies now offer remote work.
+company|noun|a business|شركة|He has worked for the same company for ten years.
+compared|verb (compared with)|looked at two things to see how they are different|مقارنةً بـ|Prices are higher compared with last year.
+connected|adjective|related to each other|مرتبط|Stress and sleep are closely connected.
+countries|noun|nations with their own governments|دول|The survey covered workers in many countries.
+country|noun|a nation with its own government|دولة / بلد|Which country has the happiest workers?
+do|verb|to perform an action|يفعل|What can employers do to help?
+does|verb|form of do with he/she/it|يفعل (للمفرد الغائب)|This does not mean that money is unimportant.
+doing|verb (-ing)|performing an action|يفعل / يقوم بـ|She enjoys doing creative work.
+done|verb (past participle)|completed|منجز / تم|Thanks for a job well done!
+each|determiner|every one, separately|كل (على حدة)|Each employee gets a day off on their birthday.
+edenred|proper noun|a French company that provides employee benefits|إيدنريد (شركة فرنسية)|Edenred ran a survey about joy at work.
+efforts|noun|hard work done to achieve something|جهود|Her efforts finally paid off.
+employee|noun|a person who works for a company|موظف|Every employee deserves respect.
+employers|noun|people or companies that pay others to work|أصحاب العمل|Good employers listen to their staff.
+engaged|adjective|involved and interested|منخرط / متفاعل|Students feel more engaged in practical lessons.
+engagement|noun|feeling involved and interested in your work|التفاعل / الانخراط|Employee engagement rose after the new training.
+exactly|adverb|completely correct; precisely|بالضبط|That's exactly what I wanted to say.
+expected|verb (past)|thought that something would happen|توقّع|We expected the meeting to finish early.
+experiences|noun|things that happen to you and affect you|تجارب|She shared her experiences of working abroad.
+fact|noun (in fact)|something that is true|حقيقة (في الواقع)|In fact, most people enjoyed the training.
+felt|verb (past of feel)|had a feeling or emotion|شعر|I felt proud when my boss thanked me.
+find|verb|to think or feel that something is a certain way|يجد|I find this job really interesting.
+finished|verb (past)|ended in a position; completed|أنهى / حلّ|Our team finished first in the quiz.
+followed|verb (past)|came after|تبع / تلا|The talk was followed by a short break.
+for|preposition|showing purpose, reason or time|لـ / من أجل|Thank you for your help.
+french|adjective|from France|فرنسي|She works for a French bank.
+friendly|adjective|kind and pleasant|ودود|The staff here are very friendly.
+from|preposition|showing where something starts|من|The results came from 27 countries.
+gap|noun|a big difference between two things|فجوة|There is a gap between what we say and what we do.
+genuinely|adverb|really; truly|حقاً / بصدق|He was genuinely surprised by the praise.
+group|noun|a number of people or things together|مجموعة|Work in a group of three.
+had|verb (past of have)|possessed; experienced|كان لديه|The office had a great atmosphere.
+half|noun|one of two equal parts|نصف|More than half of the class passed.
+happiness|noun|the feeling of being happy|السعادة|Money can't buy happiness.
+happy|adjective|feeling pleasure|سعيد|Happy workers usually stay longer.
+high|adjective|large in amount or level|عالٍ / مرتفع|She has a high level of English.
+hold|verb (hold on to)|to keep something and not lose it|يحتفظ بـ|Companies want to hold on to their best workers.
+hoping|verb (-ing)|wanting something to happen|يأمل|I'm hoping to get a promotion this year.
+how|adverb|in what way|كيف|How do you feel about your job?
+however|adverb|but; used to show a contrast|ومع ذلك|The pay is good. However, the hours are long.
+human|adjective (human resources)|relating to people; HR is the department that manages staff|بشري (الموارد البشرية)|Talk to Human Resources about your contract.
+improved|verb (past)|became better|تحسّن|My English has improved a lot this year.
+in|preposition|inside; during|في|I started this job in 2024.
+india|proper noun|a large country in South Asia|الهند|India had the highest joy score.
+interesting|adjective|making you want to know more|مثير للاهتمام|My job is never boring; it's always interesting.
+international|adjective|involving several countries|دولي|It was an international survey.
+is|verb|form of be with he/she/it|يكون|Praise is important.
+it|pronoun|the thing already mentioned|هو / هي (لغير العاقل)|I read the article. It was really interesting.
+japan|proper noun|an island country in East Asia|اليابان|Japan came last in the survey.
+japanese|adjective|from Japan|ياباني|Many Japanese workers work long hours.
+job|noun|regular paid work|وظيفة|She loves her new job.
+jobs|noun|regular paid work (plural)|وظائف|People change jobs more often today.
+joy|noun|a feeling of great happiness|بهجة / فرح|Teaching brings me real joy.
+just|adverb|only|فقط|It took just five minutes.
+keeps|verb|makes someone or something stay|يُبقي|Good teamwork keeps people motivated.
+knowing|verb (-ing)|being sure about something|معرفة|Knowing that someone values you feels great.
+last|adjective|after all the others|الأخير|He came last in the race but didn't give up.
+likely|adjective|probably going to happen|مرجّح / محتمل|Happy workers are more likely to stay.
+linked|adjective|connected|مرتبط|Stress is linked to poor sleep.
+looked|verb (looked at)|examined; studied|نظر في / درس|The report looked at salaries in five cities.
+low|adjective|small in amount or level|منخفض|The team's energy was low after the long meeting.
+loyalty|noun|staying faithful to a person or company|الولاء|The company rewards loyalty with bonuses.
+makes|verb|causes something to happen|يجعل|Good music makes me happy.
+manager|noun|a person who controls a team or department|مدير|My manager always listens to my ideas.
+managers|noun|people who control teams|مدراء|The managers met to discuss the results.
+may|modal verb|might; possibly|قد|This may be the best place to start.
+measure|verb|to find the size or amount of something|يقيس|How can we measure happiness?
+mexico|proper noun|a country in North America|المكسيك|Mexico scored 72 points.
+more|adverb|a greater amount|أكثر|I feel more confident now.
+not|adverb|used to make a sentence negative|لا / ليس|This does not prove anything.
+of|preposition|belonging to; part of|من|Half of the workers agreed.
+on|preposition|touching a surface; about|على|We need to work on our communication.
+only|adverb|no more than|فقط|Only ten percent felt more engaged.
+or|conjunction|used to show a choice|أو|Would you like tea or coffee?
+others|pronoun|other people|آخرون|Some like to work alone; others prefer teams.
+out|adverb (set out to)|(set out to = start with a clear aim)|(شرع في)|They set out to change the company culture.
+over|preposition|during (a period of time)|خلال|Sales grew over the past year.
+part|verb (take part)|to join an activity|يشارك (يأخذ جزءاً)|Everyone took part in the discussion.
+past|adjective|just finished; recent|الماضي|Over the past year, I've learned a lot.
+people|noun|men, women and children|ناس / أشخاص|People want to feel valued.
+peru|proper noun|a country in South America|بيرو|Peru also scored 72 points.
+place|noun|a position in a competition; a point to begin|مكان / مركز|A thank-you is a good place to start.
+placed|verb (past)|put in a group or position|وُضع|The new workers were placed in small teams.
+points|noun|units used to count a score|نقاط|Our team won by ten points.
+praise|noun|words that show approval|مديح / ثناء|A little praise goes a long way.
+prove|verb|to show that something is true|يُثبت|Can you prove your answer?
+provides|verb|gives something that people need|يوفّر|The company provides free training.
+questioned|verb (past)|asked questions|سأل / استجوب|The survey questioned thousands of workers.
+received|verb (past)|got something that was given|تلقّى|She received an award for her work.
+recent|adjective|happening a short time ago|حديث / مؤخر|A recent study showed surprising results.
+recognition|noun|praise for what someone has achieved|تقدير|He finally got recognition for his ideas.
+relationships|noun|the way people get on with each other|علاقات|Good relationships make work easier.
+resources|noun (human resources)|HR: the department that manages staff|موارد (الموارد البشرية)|She works in human resources.
+revealed|verb (past)|showed something that was not known|كشف|The report revealed a big problem.
+said|verb (past of say)|spoke words|قال|My boss said, "Great job!"
+score|noun|the number of points you get|نتيجة / درجة|What was your score on the test?
+scored|verb (past)|got points|سجّل / حصل على|She scored 90 out of 100.
+seems|verb|appears to be|يبدو|He seems happy in his new role.
+set|verb (set out to)|(set out to = begin with a clear aim)|(شرع في)|The study set out to measure stress at work.
+simple|adjective|easy; not complicated|بسيط|A simple smile can help.
+simply|adverb|just; only|ببساطة|Sometimes people simply want to be heard.
+so|adverb|used to introduce a result or question|لذلك / إذن|So what can we do about it?
+some|determiner|a number of; certain|بعض|For some, salary matters most.
+something|pronoun|a thing that is not named|شيء ما|I want to do something useful.
+staff|noun|all the people who work for an organisation|الموظفون / الطاقم|The staff had a meeting on Monday.
+start|noun|the beginning|بداية|That's a great start!
+stay|verb|to continue to be in a place or job|يبقى|Do you plan to stay in this job?
+striking|adjective|very noticeable or surprising|لافت للنظر|There is a striking difference between the two teams.
+survey|noun|a set of questions asked to many people|استطلاع|We did a survey of 200 students.
+than|preposition|used to compare|من (للمقارنة)|India scored higher than Japan.
+thank|verb (thank you)|to say you are grateful|يشكر|Thank you for staying late.
+that|conjunction / pronoun|used to introduce a clause or point to something|أنّ / ذلك|I think that praise matters.
+the|article|used before a specific noun|أداة التعريف (الـ)|The survey had surprising results.
+their|determiner|belonging to them|ـهم (ملكية)|The workers loved their new office.
+they|pronoun|those people or things|هم|They felt more engaged.
+this|determiner / pronoun|the one near or just mentioned|هذا|This is a good place to start.
+to|preposition|showing direction or purpose|إلى / لـ|I want to stay with this company.
+took|verb (past of take; took part)|joined an activity|شارك (أخذ)|Twenty people took part in the meeting.
+top|noun (came top)|the highest position|القمة / المركز الأول|She came top of her class.
+two|number|the number 2|اثنان|The two results seem connected.
+valued|adjective|made to feel important and appreciated|مُقدَّر|I feel valued in my team.
+values|verb|considers someone or something important|يُقدِّر|My manager values my opinion.
+want|verb|to wish to have or do something|يريد|What do workers really want?
+was|verb|past of be with I/he/she/it|كان|The average score was 63.
+well|adverb|in a good way|جيداً|You did really well today.
+were|verb|past of be with you/we/they|كانوا|They were happy with the results.
+what|pronoun|which thing|ماذا / ما|What makes you happy at work?
+whether|conjunction|if (used for two possibilities)|ما إذا|I'm not sure whether he'll stay.
+which|pronoun|used to add information about a thing|الذي / التي|Peru, which scored 72, came third.
+who|pronoun|used to talk about people|الذي / مَن|Workers who receive praise stay longer.
+with|preposition|together with; having|مع|I love working with my team.
+work|noun|a job or the place where you do it|العمل|I go to work by bus.
+worker|noun|a person who works|عامل|Every worker wants respect.
+workers|noun|people who work|عمّال|The workers asked for more breaks.
+working|verb (-ing)|doing a job|يعمل|I enjoy working with friendly people.
+worldwide|adverb|in all parts of the world|في جميع أنحاء العالم|The app is used worldwide.
+year|noun|a period of twelve months|سنة / عام|This year has been amazing.
+yet|conjunction|but; however|ومع ذلك / لكن|The work is hard, yet I love it.
+you|pronoun|the person being spoken to|أنت|Do you feel valued at work?

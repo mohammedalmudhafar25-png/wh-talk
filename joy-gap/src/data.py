@@ -226,8 +226,10 @@ def disp(s):
     for k, v in DISPLAY.items(): s = s.replace(k, v)
     return s
 
+DICT = [l.split('|') for l in open(__import__('os').path.join(__import__('os').path.dirname(__file__),'dict.txt'),encoding='utf-8').read().strip().split('\n')]
+
 def lesson_json():
-    return dict(article=[[p, disp(s)] for p, s in ARTICLE], gloss=GLOSS, chart=CHART, evidence=EVIDENCE,
+    return dict(dict=DICT, article=[[p, disp(s)] for p, s in ARTICLE], gloss=GLOSS, chart=CHART, evidence=EVIDENCE,
                 words=WORDS, builder=BUILDER, typo=TYPO, dialog=DIALOG, gist=GIST, numbers=NUMBERS, gaps=GAPS,
                 interview=INTERVIEW, opinions=OPINIONS, phrases=PHRASES, wheel=WHEEL, roles=ROLES, host=HOST)
 
