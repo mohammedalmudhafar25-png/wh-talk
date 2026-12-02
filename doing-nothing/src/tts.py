@@ -4,9 +4,8 @@ from data import clips
 from kokoro_onnx import Kokoro
 M = "/home/claude/models/"
 k = Kokoro(M + "kokoro-v1.0.onnx", M + "voices-v1.0.bin")
-V = {"US": {"host": "af_heart", "char": "am_michael", "msg": "af_bella"},
-     "UK": {"host": "bf_emma", "char": "bm_george", "msg": "bf_isabella"}}
-SP = {"host": 1.0, "char": 1.0, "msg": 0.97}
+V = {"US": {"A": "af_heart", "B": "am_michael"}, "UK": {"A": "bf_emma", "B": "bm_george"}}
+SP = {"A": 1.06, "B": 1.05}
 out = "/home/claude/l14/audio"; os.makedirs(out, exist_ok=True)
 only = sys.argv[1:]
 for cid, (role, text) in clips().items():

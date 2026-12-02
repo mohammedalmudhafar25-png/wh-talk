@@ -1,0 +1,299 @@
+LESSON 14 · THE BENEFITS OF DOING NOTHING · VOICE SCRIPT FOR GEMINI AI STUDIO (optional upgrade)
+How to use: in AI Studio > Generate speech, paste each line with the style note below. Save each clip with the exact file name shown (US and UK).
+Send me the files (or a zip): the build replaces the current Kokoro voices automatically. You can upgrade just a few lines (for example the intros) and keep the rest.
+Style note for every line: 'Say this like a lively, friendly 22-year-old radio host, natural and warm, with real reactions:'
+Suggested voices: Maya = Leda or Aoede · Leo = Puck (or your favourite, e.g. Arlo). UK versions: same voices with a British accent prompt.
+
+======== HOST CONVERSATIONS (intros & final) ========
+hub_0_US.wav / hub_0_UK.wav  ·  Maya (female host)
+   Hey everyone, and welcome to Lesson fourteen! I'm Maya.
+hub_1_US.wav / hub_1_UK.wav  ·  Leo (male host)
+   And I'm Leo. Today's topic is… doing nothing!
+hub_2_US.wav / hub_2_UK.wav  ·  Maya (female host)
+   Sounds easy, right? Well, not today. You're going to listen hard, and talk a lot.
+hub_3_US.wav / hub_3_UK.wav  ·  Leo (male host)
+   Seven stops. Let's kick off with Watch and Catch!
+m1_0_US.wav / m1_0_UK.wav  ·  Leo (male host)
+   Stop one: Watch and Catch!
+m1_1_US.wav / m1_1_UK.wav  ·  Maya (female host)
+   The video stops at eight checkpoints. Answer out loud, or just tap.
+m1_2_US.wav / m1_2_UK.wav  ·  Leo (male host)
+   Feeling brave? Turn the lights off, and listen without the words.
+m2_0_US.wav / m2_0_UK.wav  ·  Maya (female host)
+   Welcome to the Word Hive!
+m2_1_US.wav / m2_1_UK.wav  ·  Leo (male host)
+   Maya reads a meaning. You name the phrase.
+m2_2_US.wav / m2_2_UK.wav  ·  Maya (female host)
+   Then Leo asks you a real question, and you answer with that phrase. Twelve cells. Lots of honey!
+m3_0_US.wav / m3_0_UK.wav  ·  Maya (female host)
+   This is the Shadow Booth. These are the real voices from the programme.
+m3_1_US.wav / m3_1_UK.wav  ·  Leo (male host)
+   Echo them first. Then try Ghost mode, and speak at the same time as them.
+m3_2_US.wav / m3_2_UK.wav  ·  Maya (female host)
+   And the Bee Challenge? Be as fast as the speaker, but stay clear!
+m4_0_US.wav / m4_0_UK.wav  ·  Leo (male host)
+   Lights, camera… action! Welcome to the Dub Studio.
+m4_1_US.wav / m4_1_UK.wav  ·  Maya (female host)
+   Pick a scene, and pick Beth or Neil.
+m4_2_US.wav / m4_2_UK.wav  ·  Leo (male host)
+   When your line turns red, say it. Then sit back, and enjoy your premiere!
+m5_0_US.wav / m5_0_UK.wav  ·  Maya (female host)
+   Time for the Ant Line! This one's for the whole class, on one screen.
+m5_1_US.wav / m5_1_UK.wav  ·  Leo (male host)
+   The wheel picks a student. You repeat the whole chain, from the very beginning…
+m5_2_US.wav / m5_2_UK.wav  ·  Maya (female host)
+   …and then you add one new thing. Miss something, and the chain breaks!
+m5_3_US.wav / m5_3_UK.wav  ·  Leo (male host)
+   So listen to everyone. You could be next!
+m6_0_US.wav / m6_0_UK.wav  ·  Leo (male host)
+   Welcome to the Boredom Lab!
+m6_1_US.wav / m6_1_UK.wav  ·  Maya (female host)
+   Boredom is the mother of invention. So spin the machine, and invent something!
+m6_2_US.wav / m6_2_UK.wav  ·  Leo (male host)
+   Then come and debate with me. I've got some pretty strong opinions!
+m7_0_US.wav / m7_0_UK.wav  ·  Maya (female host)
+   Okay, the big one. You spent one hour a day doing absolutely nothing.
+m7_1_US.wav / m7_1_UK.wav  ·  Leo (male host)
+   So… what happened? We want the full report!
+m7_2_US.wav / m7_2_UK.wav  ·  Maya (female host)
+   We'll interview you, look at the class results, and then… the big debate!
+fin_0_US.wav / fin_0_UK.wav  ·  Maya (female host)
+   And that's a wrap! You worked so hard, on a lesson about doing nothing.
+fin_1_US.wav / fin_1_UK.wav  ·  Leo (male host)
+   Now go home, and kick back. You've earned it!
+
+======== REACTIONS ========
+ok0_US.wav / ok0_UK.wav  ·  Maya (female host)
+   Spot on!
+ok1_US.wav / ok1_UK.wav  ·  Leo (male host)
+   Yes! Nicely caught.
+ok2_US.wav / ok2_UK.wav  ·  Maya (female host)
+   Wow, that's it!
+ok3_US.wav / ok3_UK.wav  ·  Leo (male host)
+   Exactly right. Great listening!
+no0_US.wav / no0_UK.wav  ·  Leo (male host)
+   Ooh, not quite. Here's the answer.
+no1_US.wav / no1_UK.wav  ·  Maya (female host)
+   Close! Check the right answer.
+no2_US.wav / no2_UK.wav  ·  Leo (male host)
+   Hmm, nearly. Listen again.
+
+======== INSTRUCTIONS & ANT LINE & REPORT ========
+inv_US.wav / inv_UK.wav  ·  Maya (female host)
+   So… what on earth would happen if we mixed these two things? Take twenty seconds to think. Then pitch your invention!
+dbi_US.wav / dbi_UK.wav  ·  Leo (male host)
+   Okay, here's my opinion. Do you agree, or disagree? Give me a reason, and an example. You've got thirty seconds!
+dbr_US.wav / dbr_UK.wav  ·  Leo (male host)
+   Ha! Now I'm hitting back. Listen, then answer me. Start with: I see your point, but…
+nm1_US.wav / nm1_UK.wav  ·  Maya (female host)
+   Close your eyes for thirty seconds. Go back to your hour of nothing. Where were you? What could you hear?
+al_spin_US.wav / al_spin_UK.wav  ·  Leo (male host)
+   Who's next? Let's spin!
+al_go_US.wav / al_go_UK.wav  ·  Maya (female host)
+   Your turn! From the very beginning, then add one new thing.
+al_ok_US.wav / al_ok_UK.wav  ·  Maya (female host)
+   Brilliant memory! The chain lives on!
+al_fix_US.wav / al_fix_UK.wav  ·  Leo (male host)
+   Ooh, something's missing! Class, help out. Say the missing part together!
+al_broke_US.wav / al_broke_UK.wav  ·  Leo (male host)
+   Oh no! The chain is broken! Don't worry, we'll start a new one.
+al_alarm_US.wav / al_alarm_UK.wav  ·  Maya (female host)
+   Ant alarm! Listen to the programme, just once. Then everybody, say it together!
+tw_back_US.wav / tw_back_UK.wav  ·  Leo (male host)
+   Twist! Say the chain backwards, from the last thing to the first!
+tw_whisper_US.wav / tw_whisper_UK.wav  ·  Maya (female host)
+   Twist! Whisper it. Everybody else, listen very carefully.
+tw_bee_US.wav / tw_bee_UK.wav  ·  Leo (male host)
+   Bee speed! Say it fast, and beat the timer!
+tw_sloth_US.wav / tw_sloth_UK.wav  ·  Maya (female host)
+   Sloth speed. Slowly, and super clearly. Stress every key word.
+tw_because_US.wav / tw_because_UK.wav  ·  Leo (male host)
+   Twist! When you add your new thing, give a reason with because.
+tw_chorus_US.wav / tw_chorus_UK.wav  ·  Maya (female host)
+   Chorus time! Everybody says the whole chain, together!
+rp_poll_US.wav / rp_poll_UK.wav  ·  Maya (female host)
+   Let's see the class results. Hands up, and I'll count!
+rp_talk_US.wav / rp_talk_UK.wav  ·  Leo (male host)
+   Interesting! So, why do you think most people felt that way?
+rp_deb_US.wav / rp_deb_UK.wav  ·  Leo (male host)
+   Debate time! The wheel picks a speaker. Answer the last speaker first, then add your own reason.
+rp_write_US.wav / rp_write_UK.wav  ·  Maya (female host)
+   Last thing. Write your findings: what you did, how you felt, and what you learned.
+al_t0_US.wav / al_t0_UK.wav  ·  Maya (female host)
+   Yesterday I did absolutely nothing. I kicked back on the sofa.
+al_t1_US.wav / al_t1_UK.wav  ·  Maya (female host)
+   In the colony today… One lazy ant sat motionless in the nest.
+al_t2_US.wav / al_t2_UK.wav  ·  Maya (female host)
+   During my hour of nothing… I switched off my phone.
+al_t3_US.wav / al_t3_UK.wav  ·  Maya (female host)
+   The busy bee woke up early… She flew from flower to flower.
+
+======== CHECKPOINT QUESTIONS ========
+cp1_US.wav / cp1_UK.wav  ·  Maya (female host)
+   Why is Neil so tired? Name the things he did today.
+cp2_US.wav / cp2_UK.wav  ·  Maya (female host)
+   Beth says she's kicking back. What does she mean?
+cp3_US.wav / cp3_UK.wav  ·  Maya (female host)
+   How long can lions sleep every day?
+cp4_US.wav / cp4_UK.wav  ·  Maya (female host)
+   Your turn to guess! Which is the slowest moving animal on Earth?
+cp5_US.wav / cp5_UK.wav  ·  Maya (female host)
+   How much of the ant colony is inactive at any given time?
+cp6_US.wav / cp6_UK.wav  ·  Maya (female host)
+   What is one possible reason why so many ants are inactive?
+cp7_US.wav / cp7_UK.wav  ·  Maya (female host)
+   According to Dr Mann, what might boredom have helped humans invent?
+cp8_US.wav / cp8_UK.wav  ·  Maya (female host)
+   How fast can a three-toed sloth move, and what grows on its coat?
+
+======== INTERVIEW QUESTIONS ========
+iq0_US.wav / iq0_UK.wav  ·  Maya (female host)
+   So, tell us! Where and when did you do nothing every day?
+iq1_US.wav / iq1_UK.wav  ·  Leo (male host)
+   And your phone? Where was it during that hour?
+iq2_US.wav / iq2_UK.wav  ·  Maya (female host)
+   How did you feel in the first ten minutes? And how about at the end?
+iq3_US.wav / iq3_UK.wav  ·  Leo (male host)
+   What did you notice? Sounds, thoughts, ideas… anything surprising?
+iq4_US.wav / iq4_UK.wav  ·  Maya (female host)
+   What was the hardest part of doing nothing?
+iq5_US.wav / iq5_UK.wav  ·  Leo (male host)
+   Did you get any new ideas? Remember, boredom is the mother of invention!
+iq6_US.wav / iq6_UK.wav  ·  Maya (female host)
+   Be honest. Was it a waste of time, or was it actually productive?
+iq7_US.wav / iq7_UK.wav  ·  Leo (male host)
+   Last question! Will you keep doing it? Why, or why not?
+
+======== DEBATE MOTIONS & OPINIONS ========
+ds0_US.wav / ds0_UK.wav  ·  Leo (male host)
+   Being productive is overrated.
+dc0_US.wav / dc0_UK.wav  ·  Leo (male host)
+   But without hard work, nothing would ever get done. Ants are successful because they're industrious.
+ds1_US.wav / ds1_UK.wav  ·  Leo (male host)
+   Boredom is good for children.
+dc1_US.wav / dc1_UK.wav  ·  Leo (male host)
+   But bored children don't invent things. They just reach for their phones and start scrolling.
+ds2_US.wav / ds2_UK.wav  ·  Leo (male host)
+   Companies should give workers one hour a day to do absolutely nothing.
+dc2_US.wav / dc2_UK.wav  ·  Leo (male host)
+   That sounds nice, but customers won't wait while the staff are switching off.
+ds3_US.wav / ds3_UK.wav  ·  Leo (male host)
+   Phones have made it impossible to switch off.
+dc3_US.wav / dc3_UK.wav  ·  Leo (male host)
+   Actually, phones help many people relax. Think about music, meditation apps, or calling a friend.
+ds4_US.wav / ds4_UK.wav  ·  Leo (male host)
+   Weekends should be for kicking back, not for chores.
+dc4_US.wav / dc4_UK.wav  ·  Leo (male host)
+   If you kick back all weekend, Monday becomes a nightmare of unfinished jobs.
+ds5_US.wav / ds5_UK.wav  ·  Leo (male host)
+   Humans should learn from animals and slow down.
+dc5_US.wav / dc5_UK.wav  ·  Leo (male host)
+   Animals don't pay rent. People have bills, so we can't be as lazy as lions.
+mo0_US.wav / mo0_UK.wav  ·  Leo (male host)
+   Here's the motion. Everyone should spend one hour a day doing nothing.
+mo1_US.wav / mo1_UK.wav  ·  Leo (male host)
+   Here's the motion. Doing nothing is harder than working.
+mo2_US.wav / mo2_UK.wav  ·  Leo (male host)
+   Here's the motion. Doing nothing made us more creative.
+mo3_US.wav / mo3_UK.wav  ·  Leo (male host)
+   Here's the motion. Students are too busy to do nothing.
+mo4_US.wav / mo4_UK.wav  ·  Leo (male host)
+   Here's the motion. Boredom is a skill we need to learn.
+
+======== WORD HIVE ========
+hd0_US.wav / hd0_UK.wav  ·  Maya (female host)
+   Phrasal verb. To stop doing things and relax completely.
+hs0_US.wav / hs0_UK.wav  ·  Leo (male host)
+   Finally, it's Friday night! No emails, no homework. What are your plans for the weekend?
+hm0_US.wav / hm0_UK.wav  ·  Maya (female host)
+   I'm going to kick back and watch a film with my family.
+hw0_US.wav / hw0_UK.wav  ·  Maya (female host)
+   Kick back.
+hd1_US.wav / hd1_UK.wav  ·  Maya (female host)
+   Idiom. Extremely busy, working all the time.
+hs1_US.wav / hs1_UK.wav  ·  Leo (male host)
+   You look tired. Did you have a relaxing week?
+hm1_US.wav / hm1_UK.wav  ·  Maya (female host)
+   Not at all! I was as busy as a bee from Sunday to Thursday.
+hw1_US.wav / hw1_UK.wav  ·  Maya (female host)
+   As busy as a bee.
+hd2_US.wav / hd2_UK.wav  ·  Maya (female host)
+   Phrasal verb. To relax in a lazy way, doing very little.
+hs2_US.wav / hs2_UK.wav  ·  Leo (male host)
+   What do you usually do on a lazy Sunday afternoon?
+hm2_US.wav / hm2_UK.wav  ·  Maya (female host)
+   I just lounge about on the sofa and watch TV.
+hw2_US.wav / hw2_UK.wav  ·  Maya (female host)
+   Lounge about.
+hd3_US.wav / hd3_UK.wav  ·  Maya (female host)
+   Phrase. To make yourself find enough energy to do something.
+hs3_US.wav / hs3_UK.wav  ·  Leo (male host)
+   It's six in the morning and it's cold outside. Are you going to the gym?
+hm3_US.wav / hm3_UK.wav  ·  Maya (female host)
+   I'm still trying to work up the energy to get out of bed.
+hw3_US.wav / hw3_UK.wav  ·  Maya (female host)
+   Work up the energy.
+hd4_US.wav / hd4_UK.wav  ·  Maya (female host)
+   Adjective. Hard-working.
+hs4_US.wav / hs4_UK.wav  ·  Leo (male host)
+   Your new colleague arrives early, never stops, and finishes everything on time. How would you describe her?
+hm4_US.wav / hm4_UK.wav  ·  Maya (female host)
+   She's really industrious. She works harder than anyone.
+hw4_US.wav / hw4_UK.wav  ·  Maya (female host)
+   Industrious.
+hd5_US.wav / hd5_UK.wav  ·  Maya (female host)
+   Noun. A group of certain animals, like ants or some seabirds, that live together.
+hs5_US.wav / hs5_UK.wav  ·  Leo (male host)
+   I found hundreds of ants living together under a stone in my garden!
+hm5_US.wav / hm5_UK.wav  ·  Maya (female host)
+   That's an ant colony. They live and work together.
+hw5_US.wav / hw5_UK.wav  ·  Maya (female host)
+   Colony.
+hd6_US.wav / hd6_UK.wav  ·  Maya (female host)
+   Adjective. Not moving at all.
+hs6_US.wav / hs6_UK.wav  ·  Leo (male host)
+   Was your cat asleep when you came home?
+hm6_US.wav / hm6_UK.wav  ·  Maya (female host)
+   Yes, it was lying on the sofa, completely motionless.
+hw6_US.wav / hw6_UK.wav  ·  Maya (female host)
+   Motionless.
+hd7_US.wav / hd7_UK.wav  ·  Maya (female host)
+   Phrasal verb. To get involved and help when there is a problem.
+hs7_US.wav / hs7_UK.wav  ·  Leo (male host)
+   Our manager got sick on the day of the big presentation. What happened?
+hm7_US.wav / hm7_UK.wav  ·  Maya (female host)
+   Luckily, my colleague stepped in and gave the presentation.
+hw7_US.wav / hw7_UK.wav  ·  Maya (female host)
+   Step in.
+hd8_US.wav / hd8_UK.wav  ·  Maya (female host)
+   Adjective. Producing a lot for the time or resources you use.
+hs8_US.wav / hs8_UK.wav  ·  Leo (male host)
+   How was your study session this morning?
+hm8_US.wav / hm8_UK.wav  ·  Maya (female host)
+   It was really productive. I finished three chapters.
+hw8_US.wav / hw8_UK.wav  ·  Maya (female host)
+   Productive.
+hd9_US.wav / hd9_UK.wav  ·  Maya (female host)
+   Adjective. Thought to be better or more important than it really is.
+hs9_US.wav / hs9_UK.wav  ·  Leo (male host)
+   Everyone says this new phone is amazing. Do you agree?
+hm9_US.wav / hm9_UK.wav  ·  Maya (female host)
+   Honestly, I think it's overrated. My old phone does the same things.
+hw9_US.wav / hw9_UK.wav  ·  Maya (female host)
+   Overrated.
+hd10_US.wav / hd10_UK.wav  ·  Maya (female host)
+   Proverb. If you really need to do something, you will think of a way of doing it.
+hs10_US.wav / hs10_UK.wav  ·  Leo (male host)
+   The power went off, so my brother made a lamp from his phone and a water bottle!
+hm10_US.wav / hm10_UK.wav  ·  Maya (female host)
+   Necessity is the mother of invention!
+hw10_US.wav / hw10_UK.wav  ·  Maya (female host)
+   Necessity is the mother of invention.
+hd11_US.wav / hd11_UK.wav  ·  Maya (female host)
+   Phrasal verb. To stop worrying or thinking about something and relax.
+hs11_US.wav / hs11_UK.wav  ·  Leo (male host)
+   You've been working all day. How do you relax in the evening?
+hm11_US.wav / hm11_UK.wav  ·  Maya (female host)
+   I leave my phone in another room. It's the only way I can switch off.
+hw11_US.wav / hw11_UK.wav  ·  Maya (female host)
+   Switch off.

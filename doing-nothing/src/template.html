@@ -294,6 +294,55 @@ body.proj main{zoom:1.12}
 .pbar{background:var(--c);color:#fff;border-radius:12px 12px 0 0;display:flex;flex-direction:column;padding-top:10px;animation:grow .8s ease-out}
 .pbar b{font-family:var(--hd);font-size:32px}.p0 .pbar{height:160px}.p1 .pbar{height:115px}.p2 .pbar{height:80px}
 @keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
+
+/* host dialogue */
+.dial{display:flex;gap:10px;align-items:flex-start;background:#fffbe8;border:1.5px dashed #e2c95a;border-radius:16px;padding:10px 12px;margin-bottom:14px}
+.dlines{flex:1;display:grid;gap:4px}
+.dl{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:12px;transition:background .2s;font-size:15px;line-height:1.42}
+.dl.cur{background:#ffe9a3}
+.dtx b{font-family:var(--hd);font-size:12.5px;margin-right:4px}
+.hav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--hd);font-weight:800;font-size:13px;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.hav.A{background:var(--red)}.hav.B{background:var(--denim)}
+.hav.big{width:56px;height:56px;font-size:24px}
+.show{display:flex;gap:12px;align-items:center;margin-top:10px}
+/* ant line */
+.alstats{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px;font-weight:700}
+.alstats b{font-family:var(--hd);font-size:22px;color:var(--amber);margin-left:4px}
+.alchain{padding:12px 14px}
+.allead{font-family:var(--hd);font-weight:800;color:var(--muted);font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.alants{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.alit{display:inline-flex;align-items:center;gap:5px;background:#fff6e8;border:2px solid #e8c9a0;border-radius:999px;padding:3px 11px 3px 5px;transition:.25s}
+.alit svg{width:30px;height:26px;color:var(--amber)}.alit b{font-family:var(--hd)}.alit em{font-style:normal;font-weight:700;font-size:14.5px}
+.alit.ok{border-color:var(--ok);background:#e7f6ee;transform:scale(1.04)}.alit.ok svg{color:var(--ok)}
+.alit.no{border-color:var(--bad);background:#fdecec}
+.alarr{color:#c9a46a;font-weight:800;font-size:20px}
+.alstage{padding:16px;margin-top:12px}
+.alwheel{display:grid;place-items:center;margin:6px 0 14px}
+.alnum{width:min(220px,52vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(#E2343E,#F2B705,#24965F,#3E5C9A,#7A5CC8,#E2343E);display:grid;place-items:center;font-family:var(--hd);font-weight:800;font-size:clamp(56px,12vw,96px);color:#fff;text-shadow:0 3px 10px #0007;box-shadow:inset 0 0 0 14px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.2)}
+.alnum.spinning{animation:wob .14s infinite}
+.alnum.sm{width:66px;font-size:28px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35);flex:none}
+.alnum.xs{display:inline-grid;width:30px;font-size:14px;box-shadow:none;margin-left:4px;vertical-align:middle}
+.alwho{display:flex;gap:12px;align-items:center}
+.twist{margin:10px 0;background:#2b2058;color:#fff;border-radius:14px;padding:10px 14px;font-size:15.5px}.twist .ar{color:#e2d9ff}
+.aljudge{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.btn.pulse{animation:pulse 1s infinite}
+.alarm{font-family:var(--hd);font-weight:800;font-size:clamp(26px,6vw,40px);text-align:center;color:var(--red);animation:blink .6s 4}
+.bank{margin-top:12px;font-size:13px}
+/* report */
+.tab.rp{border-color:var(--violet);color:var(--violet)}.tab.rp.on{background:var(--violet);color:#fff}
+.frame.vio{background:#f4f0ff;border-color:#b9a8ec;color:#3d2c7a}
+.pollq{margin-top:12px}
+.prow{display:flex;align-items:center;gap:8px;margin:5px 0}
+.plab{width:118px;font-weight:700;font-size:14px;flex:none}
+.pbar2{flex:1;height:18px;background:#efe9ff;border-radius:9px;overflow:hidden}.pbar2 i{display:block;height:100%;background:linear-gradient(90deg,#9d86e6,var(--violet));transition:width .3s}
+.pnum{font-family:var(--hd);width:28px;text-align:center}
+.ib.pb{border:1.5px solid #cdbff2;font-size:16px;padding:3px 12px}
+.dcard.msel{box-shadow:0 0 0 3px var(--violet),0 10px 24px rgba(120,90,0,.14)}
+.dscore{display:flex;align-items:center;justify-content:center;gap:12px}
+.dside{text-align:center;border-radius:16px;padding:10px 18px;color:#fff;min-width:120px}.dside b{font-family:var(--hd);display:block;letter-spacing:.08em}.dside span{font-family:var(--hd);font-weight:800;font-size:34px}
+.dside.for{background:var(--ok)}.dside.ag{background:var(--red)}.dside .ib{color:#fff}
+.dvs{font-family:var(--hd);font-weight:800;color:var(--muted)}
+.dtag{font-family:var(--hd);font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle}.dtag.for{background:var(--ok)}.dtag.ag{background:var(--red)}
 @media (max-width:760px){
  .hero,.m1grid{grid-template-columns:1fr}
  .opts{grid-template-columns:1fr}
@@ -400,7 +449,7 @@ rec(){tone(880,.08,'sine',.08);tone(1320,.08,'sine',.06,.08)},end(){tone(1320,.0
 honey(){[392,523,659,784].forEach((f,i)=>tone(f,.35,'sine',.09,i*.06,f*1.01))},buzz(){tone(220,.4,'sawtooth',.03,0,260);tone(230,.4,'sawtooth',.02,.05,250)},
 tick(){tone(1500,.02,'square',.03)},bell(){[880,1320,1760].forEach((f,i)=>tone(f,2.2-i*.5,'sine',.08-i*.02))},clap(){noise(.08,.5,0,2500)},
 whoosh(){noise(.4,.2,0,600)},beep(){tone(1000,.12,'sine',.1)},go(){tone(1500,.2,'sine',.12)}};
-document.addEventListener('pointerdown',()=>{ac();[AU,AU2].forEach(A=>{if(A.__u)return;A.__u=1;try{const u=AUD['ok1_US']||'';A.muted=true;A.src=u;const p=A.play();const done=()=>{if(A.src===u&&!curRes){try{A.pause()}catch(e){}}A.muted=false};p&&p.then?p.then(done).catch(done):done()}catch(e){A.muted=false}})},{once:true,capture:true});
+document.addEventListener('pointerdown',()=>{ac();[AU,AU2].forEach(A=>{if(A.__u)return;A.__u=1;try{const u=AUD['ok0_US']||'';A.muted=true;A.src=u;const p=A.play();const done=()=>{if(A.src===u&&!curRes){try{A.pause()}catch(e){}}A.muted=false};p&&p.then?p.then(done).catch(done):done()}catch(e){A.muted=false}})},{once:true,capture:true});
 /* ---------- recordings (IndexedDB) ---------- */
 let DB=null;function db(){return new Promise(r=>{if(DB)return r(DB);try{const q=indexedDB.open('myalm_l14_recs',1);q.onupgradeneeded=()=>q.result.createObjectStore('recs',{keyPath:'key'});q.onsuccess=()=>{DB=q.result;r(DB)};q.onerror=()=>r(null)}catch(e){r(null)}})}
 async function recPut(key,label,blob){const d=await db();if(!d||!blob)return;try{d.transaction('recs','readwrite').objectStore('recs').put({key,label,blob,ts:Date.now()})}catch(e){}}
@@ -505,7 +554,7 @@ async function micToggle(btn){const key=btn.dataset.k,t=TASKS[key];if(!t)return;
  if(btn.classList.contains('rec')){SFX.end();await capStop();return}
  $$('.mic.rec').forEach(b=>{b.classList.remove('rec');b.innerHTML=ICON.mic});$$('.meter').forEach(m=>m.classList.add('hidden'));SFX.rec();btn.classList.add('rec');btn.innerHTML=ICON.stop;const meter=$('.meter',box),live=$('.live',box),slot=$('.fbslot',box);meter.classList.remove('hidden');live.textContent=t.free?'Listening… tap ■ when you finish.':'Listening…';slot.innerHTML='';
  const bars=$$('i',meter);let tk=0;const timerEl=t.timer?$(t.timer):null;const t0=Date.now();t.onStart&&t.onStart();
- const c=await capStart({free:!!t.free,maxMs:t.maxMs||(t.free?90000:20000),noSR:t.noSR,forceRec:t.forceRec,autoStop:t.autoStop!==false,onLevel:r=>{tk++;bars.forEach((b,i)=>{b.style.height=Math.max(4,Math.min(26,r*260*(0.6+((i*7+tk)%5)/6)))+'px'});if(timerEl)timerEl.textContent=fmt((Date.now()-t0)/1000)},onText:x=>{live.textContent=x}});
+ const c=await capStart({free:!!t.free,maxMs:t.maxMs||(t.free?90000:20000),noSR:t.noSR,forceRec:t.forceRec,autoStop:t.autoStop!==false,onLevel:r=>{tk++;bars.forEach((b,i)=>{b.style.height=Math.max(4,Math.min(26,r*260*(0.6+((i*7+tk)%5)/6)))+'px'});if(timerEl)timerEl.textContent=fmt((Date.now()-t0)/1000)},onText:x=>{live.textContent=x;t.onText&&t.onText(x)}});
  c.onfinish=cc=>{btn.classList.remove('rec');btn.innerHTML=ICON.mic;meter.classList.add('hidden');live.textContent='';lastCap=cc;
   const R=t.custom?t.custom(cc):evaluate(cc,t);if(!t.hideFb)slot.innerHTML=fbHTML(R,cc);if(cc.blob)recPut(key,t.label||key,cc.blob);if(!cc.fail&&!R.silent&&!t.hideFb){R.score>=65||!R.parts.length?SFX.ok():SFX.tap()}t.done&&t.done(R,cc)};
  if(c.fail){await capStop()}}
@@ -525,22 +574,28 @@ function renderCtrl(){const c=$('#ctrl');const pr=[['.75','Slow'],['.88','Mid'],
 /* ---------- router ---------- */
 let SCREEN='hub';const R_={};
 function go(s,arg){stopAudio();capStop(true);$$('.mic.rec').forEach(b=>b.classList.remove('rec'));const v0=$('#vid');if(v0){try{v0.pause()}catch(e){}}cpClose(true);NAV++;SCREEN=s;document.body.classList.remove('lights');window.scrollTo({top:0,behavior:'smooth'});const v=$('#view');v.innerHTML='';(R_[s]||R_.hub)(v,arg);v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop')}
-function backbar(title,introId){return `<div class="backbar"><button class="btn sec" data-act="home">${ICON.back} Stops</button><div class="mtitle">${title}</div></div>
- ${introId?`<div class="intro"><button class="play" data-act="say" data-id="${introId}">${ICON.play}</button><p>${esc(D.NARR[introId])}<span class="ar" style="display:block">${D.NARR_AR[introId]||''}</span></p></div>`:''}`}
-function autoIntro(id){const n=NAV;setTimeout(()=>{if(n===NAV){const b=$(`[data-act=say][data-id="${id}"]`);if(b)play(id,b)}},450)}
+function dialHTML(id){const d=D.DIAL[id];if(!d)return'';return `<div class="dial" data-dial="${id}"><button class="play" data-act="dial" data-id="${id}">${ICON.play}</button><div class="dlines">${d.map(([r,t],j)=>`<div class="dl" data-j="${j}"><span class="hav ${r}">${D.HOSTS[r][0]}</span><span class="dtx"><b>${D.HOSTS[r]}</b> ${esc(t)}</span></div>`).join('')}${D.NARR_AR[id]?`<div class="ar">${D.NARR_AR[id]}</div>`:''}</div></div>`}
+let DIALRUN=0;
+async function playDial(id,btn){if(btn&&btn.classList.contains('on')){stopAudio();return}const d=D.DIAL[id];if(!d)return;const box=btn?btn.closest('.dial'):$(`.dial[data-dial="${id}"]`);const n=NAV,me=++DIALRUN;btn=btn||(box&&$('[data-act=dial]',box));
+ if(btn){btn.classList.add('on');btn.innerHTML=ICON.stop}
+ for(let j=0;j<d.length;j++){if(n!==NAV||me!==DIALRUN)break;box&&$$('.dl',box).forEach(e=>e.classList.toggle('cur',+e.dataset.j===j));const ok=await play(id+'_'+j);if(!ok||n!==NAV||me!==DIALRUN)break;await sleep(140*pace())}
+ box&&$$('.dl',box).forEach(e=>e.classList.remove('cur'));if(btn&&me===DIALRUN){btn.classList.remove('on');btn.innerHTML=ICON.play}}
+function react(ok){const k=ok?'ok':'no',pool=D.REACT[k],j=Math.floor(Math.random()*pool.length);toast(D.HOSTS[pool[j][0]]+': '+pool[j][1]);return play(k+j)}
+function backbar(title,introId){return `<div class="backbar"><button class="btn sec" data-act="home">${ICON.back} Stops</button><div class="mtitle">${title}</div></div>${introId?dialHTML(introId):''}`}
+function autoIntro(id){const n=NAV;setTimeout(()=>{if(n===NAV&&!curRes){const b=$(`[data-act=dial][data-id="${id}"]`);if(b)playDial(id,b)}},450)}
 const MIS=[['m1','#E2343E','Watch & Catch','The video stops at 8 checkpoints: answer out loud or tap. Try it with the lights off.',['LISTENING','SPEAKING']],
 ['m2','#C99400','Word Hive','12 key phrases: hear the meaning, say the word, then use it in a real reply.',['VOCABULARY','SPEAKING']],
 ['m3','#3E5C9A','Shadow Booth','Real voices from the programme: Echo, Ghost duet and the Bee Challenge.',['PRONUNCIATION','FLUENCY']],
 ['m4','#1C1B1A','Dub Studio','Be Beth or Neil. Speak your lines on cue, then watch your premiere.',['ROLE-PLAY','TIMING']],
-['m5','#B5652B','Colony Whisper','Hear it once, say it, pass the phone. Does the message survive?',['MEMORY','LISTENING']],
+['m5','#B5652B','The Ant Line','Whole class, one screen: the wheel picks a student, who repeats the whole chain and adds one more.',['MEMORY','FOCUS','SPEAKING']],
 ['m6','#0E9F92','Boredom Lab','Spin two objects, invent something, pitch it. Then ping-pong debate.',['FREE SPEAKING','DEBATE']],
-['m7','#7A5CC8','The Nothing Minute','One silent minute, then talk about your mind. Write your do-nothing rule.',['REFLECTION','WRITING']]];
+['m7','#7A5CC8','The Do-Nothing Report','Your one-hour homework: interview, class findings, a big debate, then write it up.',['DISCUSSION','DEBATE','WRITING']]];
 function misStars(id){const p=S.prog[id]||{};switch(id){
  case 'm1':{const r=p.cp||{};const ok=Object.keys(r).filter(k=>r[k]===1).length;return ok>=7?3:ok>=5?2:ok>=3?1:0}
  case 'm2':{const v=Object.values(p);const full=v.filter(x=>x>=2).length;return full>=12?3:full>=8?2:full>=4?1:0}
  case 'm3':{const v=Object.values(p.echo||{});const n=v.filter(x=>x>=65).length;return n>=10?3:n>=6?2:n>=3?1:0}
  case 'm4':return Math.max(0,...Object.values(p));
- case 'm5':return Math.max(p.chain||0,p.solo||0);
+ case 'm5':{const b=p.best||0;return b>=10?3:b>=6?2:b>=3?1:0}
  case 'm6':return Math.min(3,Math.round(((p.inv||0)+(p.deb||0))/2+.01));
  case 'm7':return p.st||0}}
 R_.hub=v=>{const tot=MIS.reduce((s,m)=>s+misStars(m[0]),0);
@@ -548,7 +603,8 @@ R_.hub=v=>{const tot=MIS.reduce((s,m)=>s+misStars(m[0]),0);
  <div><div class="lvl"><span>LESSON 14</span><span>B2+ · LEVEL 4</span><span>MIXED SKILLS</span></div><h1 class="hd">The Benefits of <em>Doing Nothing</em></h1>
  <p class="sub">Why do lions sleep 20 hours a day? Why is half an ant colony doing nothing? Can boredom make us creative? Listen to Beth and Neil, then <b>speak a lot</b>: on a lesson about relaxing!</p>
  <p class="ar" style="margin:4px 0">لماذا تنام الأسود ٢٠ ساعة يومياً؟ ولماذا نصف مستعمرة النمل لا يعمل؟ استمع ثم تكلّم كثيراً!</p>
- <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="play" data-act="say" data-id="hub">${ICON.play}</button><button class="btn red" data-act="go" data-s="m1">Start: Watch & Catch ${ICON.next}</button></div></div></section>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn red" data-act="go" data-s="m1">Start: Watch & Catch ${ICON.next}</button></div></div></section>
+ <div style="margin-top:14px">${dialHTML('hub')}</div>
  <div class="meterbox"><b>Your “doing” meter</b><div class="prog" style="max-width:360px"><i style="width:${Math.round(tot/21*100)}%"></i></div><span class="stars">${tot} / 21 ★</span><span class="ar">ستجمع النجوم في كل محطة</span></div>
  <div class="stops">${MIS.map(([id,c,t,d,tags],i)=>`<button class="stop" style="--c:${c}" data-act="go" data-s="${id}"><span class="num">${i+1}</span><span class="ic">${SIC[id]}</span><span><h3>${t}</h3><p>${d}</p><span>${tags.map(x=>`<span class="tag" style="color:${c}">${x}</span>`).join('')}</span>${starHTML(misStars(id))}</span></button>`).join('')}</div>`;
  autoIntro('hub')};
@@ -585,7 +641,7 @@ function cpOpen(c){W.open=c;const i=D.CHECK.indexOf(c);const ov=$('#cpov');ov.cl
 function cpAnswer(c,j,how){if(!W.open||W.open.done)return;W.open.done=1;const res=S.prog.m1.cp;
  $$('#cpov .opt').forEach(o=>{o.disabled=true;if(!c.pred&&o.dataset.j==='0')o.classList.add('ok')});const pick=$(`#cpov .opt[data-j="${j}"]`);
  if(c.pred){S.prog.m1.pred=j;res[c.id]='p';pick&&pick.classList.add('ok');SFX.flip();$('#cpres').innerHTML=`<div class="tip">Your guess: <b>${esc(c.opts[j])}</b>. Let's find out at the end! <span class="ar">لنرَ في النهاية!</span></div>`}
- else{const ok=j===0;if(!ok&&pick)pick.classList.add('no','shake');if(res[c.id]!==1)res[c.id]=ok?1:0;ok?SFX.ok():SFX.no();play(ok?['ok1','ok2','ok3'][Math.floor(Math.random()*3)]:'no2');if(ok)teamAward(1);
+ else{const ok=j===0;if(!ok&&pick)pick.classList.add('no','shake');if(res[c.id]!==1)res[c.id]=ok?1:0;ok?SFX.ok():SFX.no();react(ok);if(ok)teamAward(1);
   let ex=ok?`<b style="color:var(--ok)">✓ Correct${how==='voice'?' (by voice!)':''}</b>`:`<b style="color:var(--bad)">✗ The answer: ${esc(c.opts[0])}</b>`;
   if(c.id==='cp8'&&S.prog.m1.pred!==undefined){ex+=`<div class="tip">You guessed <b>${esc(D.CHECK[3].opts[S.prog.m1.pred])}</b> at checkpoint 4. ${S.prog.m1.pred===1?'🎉 You were right, like Neil!':'The answer was the three-toed sloth.'}</div>`}
   $('#cpres').innerHTML=`<div style="margin-top:8px">${ex}</div>`}
@@ -601,10 +657,10 @@ R_.m2=v=>{const p=S.prog.m2;const rows=[[0,1,2,3],[4,5,6,7],[8,9,10,11]];
 function firstOpen(){for(let i=0;i<12;i++)if((S.prog.m2[i]||0)<2)return i;return 0}
 function hxOpen(i){HV={i,step:(S.prog.m2[i]||0)>=1?2:1};$$('.hex').forEach(h=>h.classList.toggle('sel',+h.dataset.i===i));hxRender();$('#hp').scrollIntoView({behavior:'smooth',block:'start'})}
 function hxRender(){const i=HV.i,h=D.HIVE[i],lv=S.prog.m2[i]||0,hp=$('#hp');const steps=`<div class="steps"><span class="${HV.step===1?'on':lv>=1?'dn':''}">1 · Hear it, name it</span><span class="${HV.step===2?'on':lv>=2?'dn':''}">2 · Use it in a reply</span></div>`;
- if(HV.step===1){const others=shuf(D.HIVE.map((x,j)=>j).filter(j=>j!==i)).slice(0,2);const opts=shuf([i,...others]);
+ if(HV.step===1){HV.solved=0;const opts=shuf([h[0],...D.HIVE_DIS[i]]);
   TASKS['h1_'+i]={target:h[0],label:'Hive · '+h[0],done:R=>{if(R.text&&h[1].some(f=>hasWord(R.text,f))){hxSolved(true)}else if(R.text){toast('Listen to the meaning again, or tap an answer')}}};
   hp.innerHTML=`<div class="hd" style="font-size:20px">Cell ${i+1}</div>${steps}<div class="bubble"><button class="play" data-act="say" data-id="hd${i}">${ICON.play}</button><span>🎧 Listen to the meaning. Which word or phrase is it?<span class="ar" style="display:block">استمع للمعنى. ما الكلمة أو العبارة؟</span></span></div>
-  <div class="opts">${opts.map(j=>`<button class="opt" data-act="hxopt" data-j="${j}">${esc(D.HIVE[j][0])}</button>`).join('')}</div><div class="orsay">OR SAY IT</div>${micHTML('h1_'+i)}<div id="hxres"></div>`;
+  <div class="opts">${opts.map(o=>`<button class="opt" data-act="hxopt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="orsay">OR SAY IT</div>${micHTML('h1_'+i)}<div id="hxres"></div>`;
   const n=NAV;setTimeout(()=>{if(n===NAV){const b=$('#hp [data-act=say]');b&&play('hd'+i,b)}},250)}
  else{const l=L[h[5]];const ex=lineHTML(l);
   TASKS['h2_'+i]={free:true,maxMs:40000,minWords:5,expect:[['use “'+h[0]+'”',h[1]]],label:'Hive reply · '+h[0],done:R=>{if(R.silent)return;if(R.noSR||(R.exp&&R.exp[0][1])){if((S.prog.m2[i]||0)<2){S.prog.m2[i]=2;save();SFX.honey();teamAward(1);hxCell()}$('#hxnext').classList.remove('hidden')}}};
@@ -617,9 +673,9 @@ function hxRender(){const i=HV.i,h=D.HIVE[i],lv=S.prog.m2[i]||0,hp=$('#hp');cons
 function cardHTML(i){const h=D.HIVE[i],l=L[h[5]];const [n,c]=spk(l.spk);return `<div class="wcard"><div style="display:flex;gap:10px;align-items:center"><button class="play sm" data-act="say" data-id="hw${i}">${ICON.play}</button><span class="w">${esc(h[0])}</span><span class="pos">${esc(h[2])}</span></div>
  <div style="margin-top:6px;font-size:15px"><b>Meaning:</b> ${esc(h[3])}</div><div class="ar" style="font-size:16px;margin-top:2px">${esc(h[4])}</div><div class="tip" style="margin-top:6px">🔊 Say it: <b>${esc(h[8])}</b></div>
  <div class="inprog" style="--c:${c}"><button class="play sm" data-act="say" data-id="r${l.id}" style="background:${c}">${ICON.play}</button><span class="q"><span class="who" style="--c:${c}">${n}</span> ${lineHTML(l)}</span></div></div>`}
-function hxSolved(byVoice){const i=HV.i;if(HV.solved)return;HV.solved=1;$$('#hp .opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===i)o.classList.add('ok')});SFX.honey();if((S.prog.m2[i]||0)<1){S.prog.m2[i]=1;save();teamAward(1)}hxCell();
+function hxSolved(byVoice){const i=HV.i;if(HV.solved)return;HV.solved=1;$$('#hp .opt').forEach(o=>{o.disabled=true;if(o.dataset.v===D.HIVE[i][0])o.classList.add('ok')});SFX.honey();if((S.prog.m2[i]||0)<1){S.prog.m2[i]=1;save();teamAward(1)}hxCell();
  $('#hxres').innerHTML=`<div style="margin-top:8px"><b style="color:var(--ok)">✓ ${byVoice?'You said it!':'Correct!'}</b></div>${cardHTML(i)}<div style="text-align:center;margin-top:12px"><button class="btn" data-act="hxstep2">Step 2: use it ${ICON.next}</button></div>`;
- const n=NAV;(async()=>{await play('hw'+i);if(n===NAV){await sleep(250);if(n===NAV)play('r'+D.HIVE[i][5])}})()}
+ const n=NAV;(async()=>{await react(true);if(n!==NAV)return;await play('hw'+i);if(n===NAV){await sleep(250);if(n===NAV)play('r'+D.HIVE[i][5])}})()}
 function hxCell(){const i=HV.i,lv=S.prog.m2[i]||0,el=$(`.hex[data-i="${i}"]`);if(el){el.className='hex sel '+(lv>=2?'l2':lv>=1?'l1':'');el.innerHTML=esc(D.HIVE[i][0]);el.classList.add('pop')}}
 /* ================= M3 SHADOW BOOTH ================= */
 function shLine(s){if(s[0]==='dan')return{id:'dan',text:'…'+D.DAN.text.charAt(0).toUpperCase()+D.DAN.text.slice(1),spk:'Dan Charbonneau',aud:'rdan'};const l=L[s[0]];return{id:l.id,text:l.text,spk:l.spk,aud:'r'+l.id}}
@@ -679,52 +735,77 @@ function dubSummary(){const mine=DB4.sc.segs.map((s,j)=>s[0]===DB4.role?j:-1).fi
  $('#dubsum').innerHTML=`<div class="card" style="padding:14px;margin-top:12px;text-align:center"><div class="hd" style="font-size:22px">That's a wrap! 🎬</div>${sc.length?`<div>Average dubbing score: <b>${avg}%</b></div>`:'<div>All your lines are recorded.</div>'}<div class="stars3">${starHTML(st)}</div><p style="margin:6px 0">Tap 🍿 <b>Premiere</b> to watch the scene with your voice. Tap any of your lines above to retake it.</p></div>`}
 async function dubPrem(){const n=NAV,sc=DB4.sc;SFX.clap();for(let j=0;j<sc.segs.length;j++){if(n!==NAV)return;const s=sc.segs[j];const mine=s[0]===DB4.role;subShow(j,mine);
  const ok=mine&&DB4.res[j]&&DB4.res[j].blob?await playBlob(DB4.res[j].blob):await play('dsc_'+sc.id+'_'+j);if(!ok||n!==NAV)return;await sleep(120)}$('#sub').classList.add('hidden');$$('#tl button').forEach(b=>b.classList.remove('cur'));SFX.clap()}
-/* ================= M5 COLONY WHISPER ================= */
-let WH=null;
-R_.m5=(v,arg)=>{if(!arg){v.innerHTML=backbar('Stop 5 · Colony Whisper','m5')+`<div class="scenes">
- <div class="card scn" style="border-top-color:var(--amber)"><h3>🐜 Pass the phone</h3><p style="font-size:14px">2–6 players, one phone. Each ant hears the message <b>once</b> (the first ant hears the native voice; the others hear the ant before them), then says it. At the end, see how the message changed!</p><div class="ar">٢-٦ لاعبين بهاتف واحد. كل نملة تسمع الرسالة مرة واحدة ثم تقولها.</div>
- <div style="margin-top:8px"><b style="font-size:13px">Players</b><div class="grp" style="display:inline-flex;margin:4px 0">${[2,3,4,5,6].map(x=>`<button class="seg ${x===4?'on':''}" data-act="whn" data-v="${x}">${x}</button>`).join('')}</div></div>
- <div><b style="font-size:13px">Message level</b><div class="grp" style="display:inline-flex;margin:4px 0">${[[1,'Short'],[2,'Medium'],[3,'Long']].map(([x,l])=>`<button class="seg ${x===2?'on':''}" data-act="whl" data-v="${x}">${l}</button>`).join('')}</div></div>
- <button class="btn" style="background:var(--amber);box-shadow:0 3px 0 #7a3f12;margin-top:8px" data-act="whstart">Start the chain ${ICON.next}</button>${S.prog.m5.chain?'<div>Best: '+starHTML(S.prog.m5.chain)+'</div>':''}</div>
- <div class="card scn" style="border-top-color:var(--amber)"><h3>🧠 Solo memory echo</h3><p style="font-size:14px">Hear a sentence once and say it from memory. Each round gets longer. You have 3 lives. How long can your memory go?</p><div class="ar">اسمع الجملة مرة واحدة وقلها من الذاكرة. الجمل تطول تدريجياً.</div>
- <button class="btn" style="background:var(--amber);box-shadow:0 3px 0 #7a3f12;margin-top:8px" data-act="solostart">Start ${ICON.next}</button>${S.prog.m5.span?'<div style="margin-top:6px">Best memory span: <b>'+S.prog.m5.span+' words</b> '+starHTML(S.prog.m5.solo||0)+'</div>':''}</div></div>`;WH={n:4,lv:2};autoIntro('m5');return}
- if(arg==='solo')return soloRound(v);whAnt(v)};
-function whAnt(v){v=v||$('#view');const i=WH.i,N=WH.n;const key='wh_'+i;
- TASKS[key]={maxMs:30000,forceRec:true,label:`Whisper · Ant ${i+1}`,custom:cc=>({noSR:!cc.text,text:cc.text,parts:[],tips:[],silent:analyze(cc).silent&&!cc.text,score:0}),done:(R,cc)=>{if(R.silent)return;WH.res[i]={blob:cc.blob,text:cc.text};$('#whpass').classList.remove('hidden')}};
- v.innerHTML=`<div class="backbar"><button class="btn sec" data-act="go" data-s="m5">${ICON.back} Colony</button><div class="mtitle">🐜 Ant ${i+1} of ${N}</div></div>
- <div class="card" style="padding:16px;text-align:center"><div class="antrow">${Array.from({length:N},(_,j)=>ANT(j<i?'dn':j===i?'on':'')).join('')}</div>
- <p class="hd" style="font-size:18px;margin:8px 0">${i===0?'Hear the secret message. Only once!':'Hear what Ant '+i+' said. Only once!'}</p><div class="ar">${i===0?'اسمع الرسالة السرية مرة واحدة فقط!':'اسمع ما قالته النملة السابقة مرة واحدة فقط!'}</div>
- <button class="btn" style="background:var(--amber);box-shadow:0 3px 0 #7a3f12;margin:10px 0" data-act="whhear" id="whh">${ICON.ear} Hear it</button>
- <div id="whsay" class="hidden"><p style="font-weight:700;margin:6px 0">Now say it exactly as you heard it.</p>${micHTML(key,true)}</div>
- <button class="btn red hidden" id="whpass" data-act="whpass">${i<N-1?'Pass the phone to Ant '+(i+2):'Reveal the chain!'} ${ICON.next}</button></div>`}
-async function whHear(btn){if(btn.dataset.used)return;btn.dataset.used=1;btn.disabled=true;const i=WH.i;btn.innerHTML=ICON.ear+' Listening…';
- const ok=i===0?await play('w'+WH.m):await playBlob(WH.res[i-1]&&WH.res[i-1].blob);btn.innerHTML='✓ Heard';$('#whsay').classList.remove('hidden')}
-function whCover(){const v=$('#view'),i=WH.i;v.innerHTML=`<div class="cover"><div class="antrow">${Array.from({length:WH.n},(_,j)=>ANT(j<=i?'dn':j===i+1?'on':'')).join('')}</div><h2>Ant ${i+2}, take the phone!</h2><p>Ant ${i+1}: don't say anything. 🤫</p><p class="ar" style="color:#f3d79a">النملة التالية: خذ الهاتف. لا تتكلّم!</p><button class="btn honey" data-act="whready">I'm ready ${ICON.next}</button></div>`;play('wh2')}
-function whReveal(){const v=$('#view'),msg=D.WHISPER[WH.m][1];let last=null;
- const rows=WH.res.map((r,i)=>{if(!r)return'';const al=r.text?align(msg,r.text):null;if(al)last=al.score;return `<div class="card lnk" style="--c:var(--amber)">${ANT('on').replace('<svg','<svg width="40" height="34"')}<div class="body"><b>Ant ${i+1}</b>${al?` · survived <b>${Math.round(al.score*100)}%</b>`:''}
-  ${al?`<div class="orig">${al.T.map((w,k)=>`<span class="w ${al.ok[k]?'ok':'no'}">${esc(w)}</span>`).join(' ')}</div><div class="said">Said: “${esc(r.text)}”</div><div class="surv"><i style="width:${Math.round(al.score*100)}%"></i></div>`:'<div class="said">Listen and judge: how much changed?</div>'}</div><button class="play sm" data-act="whplay" data-i="${i}" style="background:var(--amber)">${ICON.play}</button></div>`}).join('');
- const st=last==null?2:last>=.85?3:last>=.6?2:1;S.prog.m5.chain=Math.max(S.prog.m5.chain||0,st);save();teamAward(st);last!=null&&last>=.85?SFX.win():SFX.flip();
- v.innerHTML=`<div class="backbar"><button class="btn sec" data-act="go" data-s="m5">${ICON.back} Colony</button><div class="mtitle">The colony chain</div></div>
- <div class="big">${last==null?'🐜 What changed?':last>=.85?'🐜 The message survived!':last>=.6?'🐜 Some words got lost…':'🐜 The message mutated!'}</div><div style="text-align:center" class="stars3">${starHTML(st)}</div>
- <div class="chain"><div class="card lnk" style="--c:var(--ok)"><span class="av" style="--c:var(--ok)">✓</span><div class="body"><b>Original message</b><div style="font-size:16px;font-weight:700;margin-top:4px">${esc(msg)}</div></div><button class="play sm" data-act="say" data-id="w${WH.m}">${ICON.play}</button></div>${rows}</div>
- <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-act="whall">${ICON.play} Play the whole chain</button><button class="btn sec" data-act="whagain">New message</button></div>
- <div class="tip" style="margin-top:12px">💬 Talk about it: Which words got lost first? Why? (short words, linking sounds, numbers…)<span class="ar" style="display:block">ناقشوا: أي الكلمات ضاعت أولاً؟ ولماذا؟</span></div>`}
-function whNew(){const pool=D.WHISPER.map((w,i)=>[w,i]).filter(([w])=>w[0]===WH.lv);WH.m=shuf(pool)[0][1];WH.i=0;WH.res=[]}
-let SOLO=null;
-function soloOrder(){return D.WHISPER.map((w,i)=>({i,n:toks(w[1]).length})).sort((a,b)=>a.n-b.n)}
-function soloRound(v){v=v||$('#view');if(!SOLO)SOLO={k:0,lives:3,best:0,ord:soloOrder()};const it=SOLO.ord[SOLO.k],msg=D.WHISPER[it.i][1],key='solo_'+SOLO.k;
- TASKS[key]={target:msg,label:'Memory echo · '+it.n+' words',done:R=>{if(R.silent)return;if(R.noSR){$('#soloself').classList.remove('hidden');$('#solotxt').classList.remove('hidden');return}soloResult(R.al.score>=.8)}};
- v.innerHTML=`<div class="backbar"><button class="btn sec" data-act="go" data-s="m5">${ICON.back} Colony</button><div class="mtitle">🧠 Memory echo · Round ${SOLO.k+1}</div></div>
- <div class="card" style="padding:16px;text-align:center"><div style="font-size:22px">${'❤️'.repeat(SOLO.lives)}${'🤍'.repeat(3-SOLO.lives)}</div><p class="hd" style="font-size:18px">${it.n} words · hear it once, then say it from memory</p>
- <button class="btn" style="background:var(--amber);box-shadow:0 3px 0 #7a3f12" data-act="solohear" data-i="${it.i}">${ICON.ear} Hear it (once)</button>
- <div id="solosay" class="hidden">${micHTML(key,true)}</div><div id="solotxt" class="hidden tip" style="font-size:16px">${esc(msg)}</div>
- <div id="soloself" class="hidden" style="margin-top:8px"><b>Compare with the text. Did you get it all?</b><div style="display:flex;gap:8px;justify-content:center;margin-top:6px"><button class="btn" data-act="soloself" data-v="1">✓ Yes</button><button class="btn sec" data-act="soloself" data-v="0">✗ I missed words</button></div></div>
- <div id="solonext"></div><div style="margin-top:8px">Best so far: <b>${SOLO.best} words</b></div></div>`}
-function soloResult(ok){const it=SOLO.ord[SOLO.k];$('#soloself').classList.add('hidden');$('#solotxt').classList.remove('hidden');
- if(ok){SOLO.best=Math.max(SOLO.best,it.n);SFX.ok();teamAward(1)}else{SOLO.lives--;SFX.no()}
- const end=SOLO.lives<=0||SOLO.k>=SOLO.ord.length-1;if(end){const st=SOLO.best>=15?3:SOLO.best>=10?2:SOLO.best>=6?1:0;S.prog.m5.span=Math.max(S.prog.m5.span||0,SOLO.best);S.prog.m5.solo=Math.max(S.prog.m5.solo||0,st);save();
-  $('#solonext').innerHTML=`<div class="big">Memory span: ${SOLO.best} words</div><div class="stars3">${starHTML(st)}</div><button class="btn sec" data-act="solostart">Play again</button>`;SOLO=null;return}
- $('#solonext').innerHTML=`<div style="margin-top:8px;font-weight:800;color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Perfect memory! Next one is longer.':'✗ Lost some words. One life gone.'}</div><button class="btn" style="margin-top:8px" data-act="solonext">Next ${ICON.next}</button>`}
+/* ================= M5 THE ANT LINE (one device, whole class) ================= */
+let AL=null;
+const clsN=()=>S.cls||20;
+function bagPick(st){if(!st.bag||!st.bag.length){st.bag=shuf(Array.from({length:clsN()},(_,i)=>i+1));if(st.bag[0]===st.last&&st.bag.length>1)st.bag.push(st.bag.shift())}const v=st.bag.shift();st.last=v;return v}
+async function spinTo(el,st){const n=NAV,N=clsN(),v=bagPick(st);const steps=18+Math.floor(Math.random()*6);if(!el)return v;el.classList.remove('pop');el.classList.add('spinning');
+ for(let k=0;k<steps;k++){if(n!==NAV)return v;el.textContent=1+Math.floor(Math.random()*N);SFX.tick();await sleep(40+k*k*0.33)}el.textContent=v;el.classList.remove('spinning');void el.offsetWidth;el.classList.add('pop');SFX.clap();return v}
+R_.m5=v=>{const p=S.prog.m5;
+ v.innerHTML=backbar('Stop 5 · The Ant Line','m5')+`<div class="card" style="padding:16px">
+ <div class="hd" style="font-size:19px">1 · How many students? <span class="ar">عدد الطلاب</span></div>
+ <div style="display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap"><button class="btn sec" data-act="cls" data-v="-1">−</button><span class="big" id="clsn" style="margin:0;min-width:70px">${clsN()}</span><button class="btn sec" data-act="cls" data-v="1">+</button><span style="font-size:13px;color:var(--muted);flex:1;min-width:200px">Each student has a number. The wheel never picks the same student twice until everyone has had a turn.</span></div>
+ <div class="hd" style="font-size:19px">2 · Pick a chain <span class="ar">اختر السلسلة</span></div>
+ <div class="scenes" style="margin-top:8px">${D.ANTLINE.map((t,i)=>`<button class="card scn" style="border-top-color:var(--amber);text-align:left" data-act="alstart" data-i="${i}"><h3>🐜 ${esc(t.title)}</h3><div class="ar">${t.ar}</div><p style="font-size:14px;margin:6px 0">${esc(t.lead)} <b>${esc(t.first)}</b>…</p></button>`).join('')}</div>
+ <label style="display:block;margin-top:12px;font-weight:700"><input type="checkbox" id="aleasy"> Easy mode: show the words of the chain on the screen</label>
+ <div class="tip" style="margin-top:10px"><b>How it works:</b> the wheel picks a number. That student repeats the <b>whole chain</b> from the beginning, then adds <b>one new thing</b>. The screen listens and lights up each item it hears. Every 3rd turn there is a <b>twist</b> card (backwards, whisper, bee speed…), and every 5th turn an <b>Ant alarm</b>: a real line from the programme, heard once, then everyone says it together. Turn on <b>Teams</b> in the top bar to score by teams.
+ <div class="ar">العجلة تختار رقماً. الطالب يعيد السلسلة كلها من البداية ثم يضيف شيئاً جديداً. كل ٣ أدوار بطاقة تحدٍّ، وكل ٥ أدوار "إنذار النمل" من البرنامج يقوله الجميع معاً.</div></div>
+ ${p.best?`<div style="margin-top:8px">Class record: <b>${p.best} items</b> ${starHTML(misStars('m5'))}</div>`:''}</div>`;autoIntro('m5')};
+function alStart(i){AL={t:D.ANTLINE[i],chain:[D.ANTLINE[i].first],turn:0,best:1,words:0,bag:[],easy:!!($('#aleasy')&&$('#aleasy').checked),hist:[]};NAV++;stopAudio();alBoard();play('al_'+AL.t.id)}
+function alBoard(){const v=$('#view');
+ v.innerHTML=`<div class="backbar"><button class="btn sec" data-act="go" data-s="m5">${ICON.back} Setup</button><div class="mtitle">🐜 ${esc(AL.t.title)}</div><button class="btn sec" data-act="alend">🏁 Finish</button></div>
+ <div class="alstats"><span>Turn <b id="alturn">${AL.turn}</b></span><span>Chain <b id="allen">${AL.chain.length}</b></span><span>Record <b id="albest">${AL.best}</b></span><span>Words spoken <b id="alwords">${AL.words}</b></span><button class="mbtn" data-act="aleasy" id="aleasyb">${AL.easy?'🙈 Hide words':'👀 Show words'}</button></div>
+ <div class="card alchain" id="alchain"></div><div class="card alstage" id="alstage"></div>`;alIdle()}
+function alChain(hl){const el=$('#alchain');if(!el)return;const show=AL.easy||AL.reveal;
+ el.innerHTML=`<div class="allead">${esc(AL.t.lead)} <button class="play sm" data-act="say" data-id="al_${AL.t.id}">${ICON.play}</button></div><div class="alants">${AL.chain.map((x,i)=>`<span class="alit ${hl&&hl[i]===true?'ok':hl&&hl[i]===false?'no':''}">${ANT('')}<b>${i+1}</b>${show?`<em>${esc(x)}</em>`:AL.hint?`<em>${esc(x.split(' ').slice(0,2).join(' '))}…</em>`:''}</span>`).join('<span class="alarr">›</span>')}</div>`}
+function alIdle(){AL.reveal=false;AL.hint=false;AL.judged=0;clearInterval(AL.iv);alChain();const st=$('#alstage');if(!st)return;
+ st.innerHTML=`<div class="alwheel"><div class="alnum" id="alnum">?</div></div><div style="text-align:center"><button class="btn red" data-act="alspin" style="font-size:18px;padding:12px 28px">🎡 Spin the wheel</button></div>
+ <div class="bank"><b>Ideas to add:</b> ${D.BANK.map(b=>`<span class="chip">${esc(b)}</span>`).join('')}</div>`}
+async function alSpin(btn){btn.disabled=true;AL.turn++;$('#alturn').textContent=AL.turn;const n=NAV;play('al_spin');const who=await spinTo($('#alnum'),AL);if(n!==NAV)return;AL.who=who;await sleep(450);if(n!==NAV)return;
+ if(AL.turn%5===0)return alAlarm();
+ AL.twist=AL.turn%3===0?D.TWISTS[Math.floor(Math.random()*D.TWISTS.length)]:null;alTurn()}
+function alCheck(text){return AL.chain.map(x=>align(x,text).score>=.6)}
+function alExtract(text){const A=toks(text);let p=0;
+ for(const it of AL.chain){const T=toks(it);let best=0,bi=-1;for(let s=p;s<A.length;s++){if(!wm(T[0],A[s])&&!(T[1]&&wm(T[1],A[s])))continue;let m=0,k=s;for(const w of T){for(let q=k;q<Math.min(A.length,k+3);q++){if(wm(w,A[q])){m++;k=q+1;break}}}if(m/T.length>=.6&&m>best){best=m;bi=k}}if(bi>=0)p=bi}
+ let rest=A.slice(p);while(rest.length&&['and','then','after','that','next','also','so','finally'].includes(rest[0]))rest.shift();const s=rest.join(' ');return s?s.charAt(0).toLowerCase()+s.slice(1):''}
+async function alTurn(){const tw=AL.twist,len=AL.chain.length,n=NAV;const secs=Math.round((10+len*3.2)*(tw?tw[4]:1));AL.secs=secs;AL.judged=0;
+ const st=$('#alstage');st.innerHTML=`<div class="alwho"><span class="alnum sm">${AL.who}</span><div><div class="hd" style="font-size:22px">Student ${AL.who}, your turn!</div><div>Say all <b>${len}</b> item${len>1?'s':''} from the beginning, then add <b>one</b> new thing.</div><div class="ar">قل كل العناصر من البداية ثم أضف شيئاً جديداً.</div></div></div>
+ ${tw?`<div class="twist pop"><b>${tw[1]}</b> · ${esc(tw[2])} <span class="ar">${tw[3]}</span></div>`:''}
+ <div class="tbar" id="altb"><i></i></div><div style="text-align:center" class="timer" id="altime">${secs}</div>
+ ${micHTML('al',true)}
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" data-act="alhint">💡 Hint</button><button class="btn sec" data-act="aljudge">⏭ Finished</button></div>`;
+ TASKS.al={free:true,maxMs:(secs+2)*1000,label:'Ant Line · turn '+AL.turn,hideFb:true,onText:x=>alChain(alCheck(x)),
+  custom:cc=>({noSR:!cc.text,text:cc.text,parts:[],tips:[],silent:false,score:0,a:analyze(cc)}),done:R=>alJudge(R)};
+ if(tw){await play(tw[0]);if(n!==NAV)return;await sleep(150)}await play('al_go');if(n!==NAV||AL.judged)return;SFX.go();alTimer();const m=$('#alstage .mic');if(m&&!m.classList.contains('rec'))micToggle(m)}
+function alTimer(){clearInterval(AL.iv);const n=NAV,t0=Date.now(),b=$('#altb');let last=AL.secs;if(b){b.classList.remove('go');void b.offsetWidth;$('i',b).style.animationDuration=AL.secs+'s';b.classList.add('go')}
+ AL.iv=setInterval(()=>{if(n!==NAV){clearInterval(AL.iv);return}const left=Math.max(0,AL.secs-(Date.now()-t0)/1000),c=Math.ceil(left);const el=$('#altime');if(el)el.textContent=c;if(c!==last){last=c;if(c<=5&&c>0)SFX.tick()}
+  if(left<=0){clearInterval(AL.iv);SFX.buzz();if(CAP)capStop();else alJudge(null)}},100)}
+function alJudge(R){if(AL.judged)return;AL.judged=1;clearInterval(AL.iv);const text=(R&&R.text)||'';const hl=text?alCheck(text):null;AL.reveal=true;alChain(hl);
+ AL.words+=toks(text).length;const w=$('#alwords');if(w)w.textContent=AL.words;const got=hl?hl.filter(Boolean).length:null;const cand=text?alExtract(text):'';
+ const st=$('#alstage');if(!st)return;
+ st.innerHTML=`<div class="hd" style="font-size:20px">Student ${AL.who}: ${hl?`${got} / ${hl.length} items heard`:'did they say every item?'}</div>
+ ${text?`<div class="said"><b>I heard:</b> “${esc(text)}”</div>`:'<div class="said">Class, you decide! The chain is now shown above. 👀<span class="ar" style="display:block">أيها الصف، أنتم الحكم! السلسلة ظاهرة في الأعلى.</span></div>'}
+ <label style="display:block;margin-top:10px;font-weight:800">New item to add${AL.twist&&AL.twist[0]==='tw_because'?' (with because)':''}:</label><input id="alnew" class="tin" style="border-color:var(--amber)" value="${esc(cand)}" placeholder="e.g. I made a cup of tea">
+ <div class="aljudge"><button class="btn" style="background:var(--ok);box-shadow:0 3px 0 #17603c" data-act="alres" data-v="ok">✅ All correct</button><button class="btn honey" data-act="alres" data-v="fix">🔧 Missed some</button><button class="btn red" data-act="alres" data-v="broke">💥 Chain broke</button></div>
+ ${lastCap&&lastCap.blob&&text?`<div style="text-align:center;margin-top:8px;display:flex;gap:8px;justify-content:center;align-items:center"><button class="play sm blue" data-act="myrec">${ICON.play}</button><b style="font-size:13px">Hear the turn again</b></div>`:''}`;
+ if(hl){const rec=got===hl.length?'ok':got>=hl.length-1?'fix':'broke';const b=$(`[data-act=alres][data-v=${rec}]`);b&&b.classList.add('pulse')}}
+async function alRes(v){const nw=(($('#alnew')||{}).value||'').trim().replace(/[.!]+$/,'');const n=NAV;$$('[data-act=alres]').forEach(b=>b.disabled=true);
+ if(v==='ok'){AL.chain.push(nw||('item '+(AL.chain.length+1)));SFX.ok();teamAward(AL.chain.length>5?2:1);await play('al_ok')}
+ else if(v==='fix'){AL.chain.push(nw||('item '+(AL.chain.length+1)));SFX.flip();if(teamOn())setTimeout(teamNext,600);AL.reveal=true;alChain();await play('al_fix');if(n!==NAV)return;
+  $('#alstage').innerHTML=`<div class="big">📣 Everybody!</div><p style="text-align:center;font-size:17px;font-weight:700">Say the whole chain together, from the beginning.<span class="ar" style="display:block">الكل: قولوا السلسلة كاملة معاً.</span></p><div style="text-align:center"><button class="btn" data-act="alcont">Continue ${ICON.next}</button></div>`;AL.best=Math.max(AL.best,AL.chain.length);alStats();return}
+ else{SFX.no();if(teamOn())setTimeout(teamNext,600);await play('al_broke');AL.hist.push(AL.chain.length);AL.chain=[AL.t.first];if(nw)AL.chain.push(nw)}
+ if(n!==NAV)return;AL.best=Math.max(AL.best,AL.chain.length);alStats();alIdle()}
+function alStats(){S.prog.m5.best=Math.max(S.prog.m5.best||0,AL.best);save();const a=$('#allen'),b=$('#albest');if(a)a.textContent=AL.chain.length;if(b)b.textContent=AL.best}
+async function alAlarm(){const k=D.ALARM[Math.floor(Math.random()*D.ALARM.length)];const x=k==='dan'?{text:D.DAN.text,aud:'rdan',spk:'Dan Charbonneau'}:{text:L[k].text,aud:'r'+k,spk:L[k].spk};const n=NAV;const [nm,c]=spk(x.spk);
+ $('#alstage').innerHTML=`<div class="alarm">🚨 ANT ALARM 🚨</div><p style="text-align:center;font-weight:700">Student ${AL.who} and EVERYONE: listen once, then say it together!<span class="ar" style="display:block">استمعوا مرة واحدة ثم قولوها معاً!</span></p>
+ <div class="bubble"><span class="who" style="--c:${c}">${nm}</span><span id="alarmtx" style="filter:blur(7px)">${esc(x.text)}</span></div>${micHTML('alarm',true)}<div style="text-align:center"><button class="btn" data-act="alarmdone">Continue ${ICON.next}</button></div>`;
+ TASKS.alarm={target:x.text.replace(/^…/,''),modelId:x.aud,label:'Ant alarm',done:R=>{const t=$('#alarmtx');if(t)t.style.filter='none';if(R.parts.length&&R.score>=70)teamAward(1)}};
+ await play('al_alarm');if(n!==NAV)return;await sleep(300);await play(x.aud);if(n!==NAV)return;SFX.go();const m=$('#alstage .mic');if(m&&!m.classList.contains('rec'))micToggle(m)}
+function alEnd(){if(!AL)return go('m5');stopAudio();capStop(true);clearInterval(AL.iv);const best=Math.max(AL.best,...AL.hist,AL.chain.length);const st=best>=10?3:best>=6?2:best>=3?1:0;S.prog.m5.best=Math.max(S.prog.m5.best||0,best);save();SFX.win();confetti();
+ $('#view').innerHTML=`<div class="backbar"><button class="btn sec" data-act="go" data-s="m5">${ICON.back} Setup</button><div class="mtitle">🐜 Game over</div></div><div class="card" style="padding:20px;text-align:center"><div class="big">Longest chain: ${best} items</div><div class="stars3">${starHTML(st)}</div>
+ <div class="alstats" style="margin-top:10px"><span>Turns <b>${AL.turn}</b></span><span>Words spoken <b>${AL.words}</b></span><span>Chains <b>${AL.hist.length+1}</b></span></div>
+ <div class="tip" style="text-align:left">💬 Talk about it: Which items were the hardest to remember? Why? What helped you remember (pictures in your head, sounds, the order)?<span class="ar" style="display:block">ناقشوا: أي العناصر كانت أصعب للتذكّر؟ ولماذا؟ ما الذي ساعدكم؟</span></div>
+ <div style="margin-top:12px"><button class="btn red" data-act="go" data-s="m5">Play again</button></div></div>`}
 /* ================= M6 BOREDOM LAB ================= */
 let LAB={tab:'inv'};
 R_.m6=(v,arg)=>{if(arg!==undefined&&arg!==null&&typeof arg==='number')return debRound(v,arg);
@@ -760,38 +841,92 @@ async function debHit(btn){$('#dctext').style.filter='none';if(!LAB.dbr){LAB.dbr
 function debEnd(){const sc=DEB.sc.filter(x=>x!=null);const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;const st=avg?starsOf(avg):1;S.prog.m6.debs=S.prog.m6.debs||{};S.prog.m6.debs[DEB.i]=Math.max(S.prog.m6.debs[DEB.i]||0,st);
  const all=Object.values(S.prog.m6.debs);S.prog.m6.deb=Math.min(3,Math.round(all.reduce((a,b)=>a+b,0)/Math.max(2,all.length)));save();teamAward(st);SFX.win();
  $('#dbend').innerHTML=`<div class="card" style="padding:14px;margin-top:14px;text-align:center"><div class="hd" style="font-size:22px">Rally over! 🏓</div><div class="stars3">${starHTML(st)}</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="btn" style="background:var(--teal);box-shadow:0 3px 0 #086e66" data-act="deb" data-i="${(DEB.i+1)%D.DEBATE.length}">Next opinion ${ICON.next}</button></div></div>`}
-/* ================= M7 THE NOTHING MINUTE ================= */
-let NM=null;
-R_.m7=v=>{NM={len:60};
- v.innerHTML=backbar('Stop 7 · The Nothing Minute','m7')+`<div class="calm" id="calm"><div class="cue">STEP 1 · DO ABSOLUTELY NOTHING</div><div class="breath"><div>${SLOTH}</div></div><div class="timer" id="nmt">1:00</div>
- <p style="margin:6px 0">No phone. No talking. Just sit and breathe.<span class="ar" style="display:block;color:#e2d9ff">بلا هاتف وبلا كلام. فقط اجلس وتنفّس.</span></p>
- <div class="grp" style="display:inline-flex;background:rgba(255,255,255,.15);border-color:transparent">${[[30,'30 s'],[60,'1 min'],[90,'90 s']].map(([x,l])=>`<button class="seg ${x===60?'on':''}" style="color:#fff" data-act="nmlen" data-v="${x}">${l}</button>`).join('')}</div>
- <div style="margin-top:12px"><button class="btn honey" data-act="nmstart" id="nmgo">Start doing nothing</button></div><div id="nmnoise" style="min-height:22px;margin-top:8px;font-weight:700"></div></div>
- <div id="nm2"></div>`;autoIntro('m7')};
+/* ================= M7 THE DO-NOTHING REPORT (homework debrief) ================= */
+let RP={tab:'int'},NM=null;const VIO='background:var(--violet);box-shadow:0 3px 0 #4d3a96';
+const hostLine=(id,r,txt,ar)=>`<div class="dial"><button class="play ${r==='B'?'blue':''}" data-act="say" data-id="${id}">${ICON.play}</button><div class="dlines"><div class="dl"><span class="hav ${r}">${D.HOSTS[r][0]}</span><span class="dtx"><b>${D.HOSTS[r]}</b> ${esc(txt)}</span></div>${ar?`<div class="ar">${ar}</div>`:''}</div></div>`;
+R_.m7=v=>{v.innerHTML=backbar('Stop 7 · The Do-Nothing Report','m7')+`<div class="tabs">${[['warm','🦥 Warm-up'],['int','🎙 Interview'],['poll','📊 Class findings'],['deb','⚖️ Big debate'],['write','✍️ Write it']].map(([k,l])=>`<button class="tab rp ${RP.tab===k?'on':''}" data-act="rptab" data-v="${k}">${l}</button>`).join('')}</div><div id="rp"></div>`;rpTab(true);autoIntro('m7')};
+function rpTab(first){const el=$('#rp');if(!el)return;if(!first){stopAudio();capStop(true);NAV++}$$('.tab.rp').forEach(b=>b.classList.toggle('on',b.dataset.v===RP.tab));const k=RP.tab;
+ if(k==='warm')rpWarm(el);else if(k==='int')rpInt(el,first);else if(k==='poll')rpPoll(el);else if(k==='deb')rpDeb(el);else rpWrite(el)}
+/* warm-up */
+function rpWarm(el){NM={len:30};el.innerHTML=`<div class="calm" id="calm"><div class="cue">WARM-UP · BACK TO YOUR HOUR OF NOTHING</div><div class="breath"><div>${SLOTH}</div></div><div class="timer" id="nmt">0:30</div>
+ <p style="margin:6px 0">Close your eyes. Where were you? What could you hear? How did you feel?<span class="ar" style="display:block;color:#e2d9ff">أغمض عينيك: أين كنت؟ ماذا سمعت؟ بماذا شعرت؟</span></p>
+ <div class="grp" style="display:inline-flex;background:rgba(255,255,255,.15);border-color:transparent">${[[30,'30 s'],[60,'1 min']].map(([x,l])=>`<button class="seg ${x===30?'on':''}" style="color:#fff" data-act="nmlen" data-v="${x}">${l}</button>`).join('')}</div>
+ <div style="margin-top:12px"><button class="btn honey" data-act="nmstart" id="nmgo">Start the silence</button></div><div id="nmnoise" style="min-height:22px;margin-top:8px;font-weight:700"></div><div id="nmnext"></div></div>`}
 async function nmStart(btn){btn.classList.add('hidden');$$('[data-act=nmlen]').forEach(b=>b.parentElement.classList.add('hidden'));const n=NAV;await play('nm1');if(n!==NAV)return;
  let st=null,an=null,buf=null,loud=0,noises=0;try{st=await navigator.mediaDevices.getUserMedia({audio:true});const a=ac();const src=a.createMediaStreamSource(st);an=a.createAnalyser();an.fftSize=512;src.connect(an);buf=new Uint8Array(512)}catch(e){}
- NM.st=st;let left=NM.len;const sl=$('#calm .sloth');const t0=Date.now();
- await new Promise(res=>{NM.iv=setInterval(()=>{if(n!==NAV){clearInterval(NM.iv);res();return}const el=Date.now()-t0;left=Math.max(0,NM.len-el/1000);const tm=$('#nmt');if(tm)tm.textContent=fmt(Math.ceil(left));
-  if(an){an.getByteTimeDomainData(buf);let s=0;for(const x of buf){const v=(x-128)/128;s+=v*v}const rms=Math.sqrt(s/buf.length);if(rms>.06){loud++;if(loud===6){noises++;sl&&sl.classList.add('awake');const nn=$('#nmnoise');if(nn)nn.textContent='😮 Shh… the sloth woke up! Do nothing…';tone(300,.3,'sine',.04)}}else{if(loud>0&&--loud<=0){loud=0;sl&&sl.classList.remove('awake');const nn=$('#nmnoise');if(nn)nn.textContent=''}}}
+ const sl=$('#calm .sloth'),t0=Date.now();
+ await new Promise(res=>{NM.iv=setInterval(()=>{if(n!==NAV){clearInterval(NM.iv);res();return}const left=Math.max(0,NM.len-(Date.now()-t0)/1000);const tm=$('#nmt');if(tm)tm.textContent=fmt(Math.ceil(left));
+  if(an){an.getByteTimeDomainData(buf);let s=0;for(const x of buf){const v=(x-128)/128;s+=v*v}const rms=Math.sqrt(s/buf.length);if(rms>.06){loud++;if(loud===6){noises++;sl&&sl.classList.add('awake');const nn=$('#nmnoise');if(nn)nn.textContent='😮 Shh… the sloth woke up!';tone(300,.3,'sine',.04)}}else if(loud>0&&--loud<=0){loud=0;sl&&sl.classList.remove('awake');const nn=$('#nmnoise');if(nn)nn.textContent=''}}
   if(left<=0){clearInterval(NM.iv);res()}},100)});
- if(st)st.getTracks().forEach(t=>t.stop());if(n!==NAV)return;NM.noises=noises;SFX.bell();$('#nmnoise').textContent=noises?`The sloth woke up ${noises} time${noises>1?'s':''}.`:'🦥 Perfect silence. The sloth is proud of you.';await sleep(1800);if(n!==NAV)return;nmTalk()}
-function nmTalk(){const forms=D.HIVE.flatMap(h=>h[1]);
- TASKS.nm={free:true,maxMs:150000,minWords:40,timer:'#nmt2',lessonWords:true,label:'The Nothing Minute · my talk',expect:[['During the minute…',['during','the minute','silence','while','at first']],['Feelings',['felt','feel','bored','calm','relaxed','restless','sleepy','peaceful','strange','nervous']],['Reason',['because','since','so','that\'s why']],['Would you do it again?',['again','every day','next time','would','will']]],
-  done:R=>{if(R.silent)return;NM.talk=R.noSR?1:starsOf(R.score);$('#nmw').classList.remove('hidden');$('#nmw').scrollIntoView({behavior:'smooth',block:'start'});teamAward(NM.talk)}};
- $('#nm2').innerHTML=`<div class="card" style="padding:16px;margin-top:14px"><div class="hd" style="font-size:20px">STEP 2 · What happened in your mind?</div><div class="intro" style="margin-top:8px"><button class="play" data-act="say" data-id="nm2">${ICON.play}</button><p>${esc(D.NARR.nm2)}<span class="ar" style="display:block">ماذا حدث في ذهنك؟ هل شعرت بالملل أو الهدوء أو القلق؟ تحدّث لمدة دقيقة.</span></p></div>
- <div class="frame" style="background:#f4f0ff;border-color:#b9a8ec;color:#3d2c7a">During the minute, I noticed / I thought about… · At first I felt… but then… · It was harder / easier than I expected because… · Would I do it every day? … · Use today's words: <b>switch off, kick back, as busy as a bee, productive, overrated…</b></div>
- <div style="text-align:center;margin-top:8px"><div class="timer" id="nmt2">0:00</div><small>aim: 1:00 – 1:30</small></div>${micHTML('nm',true)}</div>
- <div class="card hidden" id="nmw" style="padding:16px;margin-top:14px"><div class="hd" style="font-size:20px">STEP 3 · Write your do-nothing rule</div><div class="intro" style="margin-top:8px"><button class="play" data-act="say" data-id="nmw">${ICON.play}</button><p>${esc(D.NARR.nmw)} Example: <i>“Every evening, I will switch off my phone for thirty minutes and just kick back.”</i><span class="ar" style="display:block">اكتب قاعدتك للأسبوع القادم مستخدماً عبارة من الدرس.</span></p></div>
- <textarea id="rule" placeholder="Every … , I will …"></textarea><div style="text-align:center;margin-top:8px"><button class="btn" style="background:var(--violet);box-shadow:0 3px 0 #4d3a96" data-act="rulecheck">Check my rule</button></div><div id="rulefb"></div></div><div id="dip"></div>`;
- const n=NAV;setTimeout(()=>{if(n===NAV){const b=$('#nm2 [data-act=say]');b&&play('nm2',b)}},200);$('#nm2').scrollIntoView({behavior:'smooth',block:'start'})}
-function ruleCheck(){const t=$('#rule').value.trim();const w=toks(t);const used=HIVEFORMS.filter(h=>h.f.some(f=>hasWord(t,f))).map(h=>h.w);const g=grammar(t);const checks=[[w.length>=8,'At least 8 words ('+w.length+')'],[used.length>0,used.length?'Lesson phrase: '+used.join(', '):'Use a phrase from today'],[/^[A-Z]/.test(t),'Starts with a capital letter'],[/[.!]$/.test(t),'Ends with a full stop'],[/\b(will|going to|'ll)\b/i.test(t),'Future plan (will / going to)']];
- const ok=checks.filter(c=>c[0]).length;$('#rulefb').innerHTML=`<div class="fb pop">${checks.map(c=>`<span class="chip ${c[0]?'ok':'no'}">${c[0]?'✓':'✗'} ${esc(c[1])}</span>`).join('')}${g.length?`<div style="margin-top:6px">${g.map(x=>`<div class="gfix"><s>${esc(x.bad)}</s> → <b>${esc(x.fix)}</b> <small>${esc(x.note)}</small></div>`).join('')}</div>`:''}
- ${ok>=4?`<div style="text-align:center;margin-top:10px"><button class="btn honey" data-act="diploma">🎓 Get my Do-Nothing Diploma</button></div>`:'<div class="tip">Fix the red points and check again.</div>'}</div>`;ok>=4?SFX.ok():SFX.no();NM.rule=t}
-function diploma(){const st=Math.max(1,Math.min(3,Math.round(((NM.talk||1)+(NM.noises?2:3)+3)/3)));S.prog.m7.st=Math.max(S.prog.m7.st||0,st);S.prog.m7.rule=NM.rule;save();SFX.win();
+ if(st)st.getTracks().forEach(t=>t.stop());if(n!==NAV)return;SFX.bell();$('#nmnoise').textContent=noises?`The sloth woke up ${noises} time${noises>1?'s':''}.`:'🦥 Perfect silence!';
+ $('#nmnext').innerHTML=`<button class="btn honey" style="margin-top:10px" data-act="rpgo" data-v="int">🎙 Start the interview ${ICON.next}</button>`}
+/* interview */
+function rpInt(el,first){RP.q=RP.q||0;RP.sc=RP.sc||{};const i=RP.q,q=D.INTERVIEW[i],r=q[0];RP.ib=RP.ib||{bag:[]};
+ TASKS['iq'+i]={free:true,maxMs:90000,minWords:15,timer:'#iqt',lessonWords:true,label:'Interview · Q'+(i+1),expect:q[2],done:R=>{if(R.silent)return;RP.sc[i]=R.noSR?60:R.score;S.prog.m7.int=Object.keys(RP.sc).length;save();teamAward(R.noSR?1:Math.max(1,starsOf(R.score)));setTimeout(()=>react(R.noSR||R.score>=60),400)}};
+ el.innerHTML=`<div class="card" style="padding:16px"><div class="steps">${D.INTERVIEW.map((x,j)=>`<span class="${j===i?'on':RP.sc[j]!=null?'dn':''}">Q${j+1}</span>`).join('')}</div>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="font-size:13px;color:var(--muted)">🎙 The Do-Nothing Show: one student answers each question. Pass the device or pick someone.</div><button class="mbtn" data-act="rpspin">🎡 Pick a student <b class="alnum xs" id="rpnum">?</b></button></div>
+ <div class="show"><span class="hav ${r} big">${D.HOSTS[r][0]}</span><div class="bubble" style="flex:1"><button class="play ${r==='B'?'blue':''}" data-act="say" data-id="iq${i}">${ICON.play}</button><span><b>${D.HOSTS[r]}:</b> ${esc(q[1])}</span></div></div>
+ <div class="frame vio" style="margin-top:10px">💬 ${esc(q[3])}</div>
+ <div style="text-align:center;margin-top:8px"><div class="timer" id="iqt">0:00</div><small>aim: 30–60 seconds · tell a story in the past: I felt, I noticed, I switched off…</small></div>${micHTML('iq'+i,true)}
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" data-act="iqgo" data-v="-1" ${i?'':'disabled'}>${ICON.back} Back</button><button class="btn" style="${VIO}" data-act="iqgo" data-v="1">${i<D.INTERVIEW.length-1?'Next question':'Class findings'} ${ICON.next}</button></div></div>`;
+ const n=NAV;setTimeout(()=>{if(n===NAV){const b=$(`[data-id="iq${i}"]`);b&&play('iq'+i,b)}},first?2600:300)}
+/* class findings */
+function rpPoll(el){RP.poll=RP.poll||D.POLL.map(p=>p[2].map(()=>0));
+ TASKS.poll={free:true,maxMs:90000,minWords:20,timer:'#pt',label:'Class findings',expect:[['Most / half / only…',['most','half','only','nobody','a few','everyone','majority','all of us']],['Reason',['because','since','maybe','I think','probably']]]};
+ el.innerHTML=`<div class="card" style="padding:16px">${hostLine('rp_poll','A',D.NARR.rp_poll[1],'ارفعوا الأيدي، والمعلم يعدّ بالضغط على + و −.')}
+ ${D.POLL.map((p,pi)=>`<div class="pollq"><div class="hd" style="font-size:16px">${esc(p[0])} <span class="ar">${p[1]}</span></div><div id="pq${pi}">${pollRows(pi)}</div></div>`).join('')}
+ <div id="pollsum"></div></div>`;pollSum()}
+function pollRows(pi){const p=D.POLL[pi],c=RP.poll[pi],mx=Math.max(1,...c);return p[2].map(([l,e],oi)=>`<div class="prow"><span class="plab">${e} ${l}</span><div class="pbar2"><i style="width:${Math.round(c[oi]/mx*100)}%"></i></div><b class="pnum">${c[oi]}</b><button class="ib pb" data-act="pv" data-p="${pi}" data-o="${oi}" data-d="-1">−</button><button class="ib pb" data-act="pv" data-p="${pi}" data-o="${oi}" data-d="1">+</button></div>`).join('')}
+function pollSum(){const el=$('#pollsum');if(!el)return;const top=D.POLL.map((p,pi)=>{const c=RP.poll[pi],mx=Math.max(...c);return mx?p[2][c.indexOf(mx)][0]:null});
+ if(!top.some(Boolean)){el.innerHTML='<div class="tip">Count the hands with + and −. The summary and discussion questions appear here.</div>';return}
+ const keep={Yes:'Most of us will keep doing it.',Maybe:'Most of us might keep doing it.',No:"Most of us won't keep doing it."};
+ const sum=[top[0]?`Most of us felt <b>${top[0].toLowerCase()}</b> during our hour.`:'',top[1]?`For most of us, it was <b>${top[1].toLowerCase()}</b>.`:'',top[2]?keep[top[2]]:''].filter(Boolean);
+ el.innerHTML=`<div class="wcard" style="margin-top:12px"><div class="hd" style="font-size:18px">📊 Our class findings</div>${sum.map(s=>`<div style="font-size:16px;margin-top:4px">• ${s}</div>`).join('')}</div>
+ ${hostLine('rp_talk','B',D.NARR.rp_talk[1])}
+ <div class="frame vio"><b>Discuss:</b> Why do you think ${top[0]?'most people felt '+top[0].toLowerCase():'people felt that way'}? · Who felt differently? Tell us why. · What surprised you about the results? · Would your parents get the same results?<br><b>Language:</b> Most of us… · About half of the class… (just like the ant colony!) · Only a few… · Nobody… · Compared with…</div>
+ <div style="text-align:center;margin-top:8px"><div class="timer" id="pt">0:00</div><small>one student sums up the results</small></div>${micHTML('poll',true)}`}
+/* big debate */
+function rpDeb(el){if(!RP.d)RP.d={m:0,side:null,turn:0,for:0,ag:0,last:'',lastSide:'',bag:[],vf:0,va:0};
+ el.innerHTML=`<div class="card" style="padding:16px">${hostLine('rp_deb','B',D.NARR.rp_deb[1],'العجلة تختار المتحدث. ردّ على المتحدث السابق أولاً، ثم أضف سبباً جديداً من تجربتك.')}
+ <div class="hd" style="font-size:16px;margin-top:6px">Choose the motion</div><div class="dcards" style="margin:8px 0">${D.MOTIONS.map((m,i)=>`<button class="card dcard ${i===RP.d.m?'msel':''}" style="border-left-color:var(--violet)" data-act="motion" data-i="${i}">⚖️ “${esc(m[0])}”<div class="ar">${m[1]}</div></button>`).join('')}</div><div id="debstage"></div></div>`;debIdle()}
+function debIdle(){const d=RP.d,st=$('#debstage');if(!st)return;
+ st.innerHTML=`<div class="dscore"><div class="dside for"><b>FOR</b><span>${d.for}</span></div><div class="dvs">VS</div><div class="dside ag"><b>AGAINST</b><span>${d.ag}</span></div></div>
+ ${d.last?`<div class="tip"><b>Last speaker (${d.lastSide}):</b> “${esc(d.last)}”</div>`:''}
+ <div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" style="${VIO};font-size:17px" data-act="debspin">🎡 ${d.turn?'Next speaker':'Start the debate'}</button>${d.turn>=2?'<button class="btn sec" data-act="debvote">🗳 Final vote</button>':''}</div>`}
+async function debSpin(){const d=RP.d,n=NAV;d.turn++;const side=d.turn===1?(Math.random()<.5?'FOR':'AGAINST'):(d.lastSide==='FOR'?'AGAINST':'FOR');d.side=side;
+ const st=$('#debstage');st.innerHTML=`<div class="alwheel"><div class="alnum" id="dnum" style="background:conic-gradient(#7A5CC8,#3E5C9A,#E2343E,#7A5CC8)">?</div></div>`;if(d.turn===1)play('mo'+d.m);const who=await spinTo($('#dnum'),d);if(n!==NAV)return;d.who=who;await sleep(400);if(n!==NAV)return;const first=d.turn===1;
+ TASKS.deb={free:true,maxMs:47000,timer:'#debt',minWords:20,lessonWords:true,label:'Big debate · speaker '+d.turn,
+  expect:first?[['Your side',['I agree','I disagree','I believe','I think','in my opinion','I strongly']],['Reason',['because','since',"that's why"]],['From your hour',['when I','during my','I felt','I noticed','my hour','I realized','I realised']]]
+   :[['Answer the last speaker',['I agree with','I disagree with','I see','that may be true','you said','he said','she said','good point','however','but']],['New reason',['because','since','also','another',"that's why"]],['From your hour',['when I','during my','I felt','I noticed','my hour','I realized','I realised']]],
+  done:R=>{if(R.silent)return;d.heard=R.text||''}};d.heard='';
+ st.innerHTML=`<div class="alwho"><span class="alnum sm">${who}</span><div><div class="hd" style="font-size:21px">Student ${who} <span class="dtag ${side==='FOR'?'for':'ag'}">${side}</span></div><div>${first?'Open the debate: your opinion, a reason, and an example from your own hour.':'First answer the last speaker, then add a NEW reason from your own hour.'}</div></div></div>
+ ${!first&&d.last?`<div class="tip"><b>Last speaker said:</b> “${esc(d.last)}”</div>`:''}
+ <div class="frame vio" style="margin-top:8px">${first?'In my opinion… · I strongly believe that… · During my hour, I…':'I see your point, but… · That may be true; however… · I agree with number __ because… · In my experience…'}</div>
+ <div style="text-align:center;margin-top:8px"><div class="timer" id="debt">0:00</div><small>about 45 seconds</small></div>${micHTML('deb',true)}
+ <div class="aljudge"><button class="btn" style="background:var(--ok);box-shadow:0 3px 0 #17603c" data-act="debpt" data-v="2">⭐ Strong point +2</button><button class="btn honey" data-act="debpt" data-v="1">👍 Good point +1</button><button class="btn sec" data-act="debpt" data-v="0">No point</button></div>`}
+async function debPt(v){const d=RP.d;await capStop();if(d.side==='FOR')d.for+=v;else d.ag+=v;d.last=d.heard||('Student '+d.who+' spoke '+d.side+'.');d.lastSide=d.side;if(v)SFX.ok();else SFX.flip();S.prog.m7.deb=1;save();debIdle()}
+function debVote(){const d=RP.d;$('#debstage').innerHTML=`<div class="hd" style="font-size:20px;text-align:center">🗳 Final vote: hands up!</div><div class="ar" style="text-align:center">التصويت النهائي: ارفعوا الأيدي</div>
+ <div class="dscore" style="margin-top:10px"><div class="dside for"><b>FOR</b><span id="vf">${d.vf}</span><div><button class="ib pb" data-act="vt" data-s="vf" data-d="-1">−</button><button class="ib pb" data-act="vt" data-s="vf" data-d="1">+</button></div></div><div class="dvs">VS</div><div class="dside ag"><b>AGAINST</b><span id="va">${d.va}</span><div><button class="ib pb" data-act="vt" data-s="va" data-d="-1">−</button><button class="ib pb" data-act="vt" data-s="va" data-d="1">+</button></div></div></div>
+ <div style="text-align:center;margin-top:12px"><button class="btn" style="${VIO}" data-act="debann">📣 Announce the result</button></div>`}
+function debAnn(){const d=RP.d,m=D.MOTIONS[d.m][0];const vw=d.vf===d.va?'It\'s a tie!':(d.vf>d.va?'FOR':'AGAINST')+' wins the vote ('+Math.max(d.vf,d.va)+'–'+Math.min(d.vf,d.va)+')';const sw=d.for===d.ag?'both sides':(d.for>d.ag?'FOR':'AGAINST');SFX.win();confetti();
+ $('#debstage').innerHTML=`<div class="card diploma" style="margin-top:6px"><div style="font-size:14px;color:var(--muted)">“${esc(m)}”</div><div class="big">${vw}</div><div style="font-size:17px">🏅 Best speaking points: <b>${sw}</b> (${d.for}–${d.ag})</div><div class="tip" style="text-align:left;margin-top:10px">💬 Did anyone change their mind during the debate? Who? What made you change?</div>
+ <div style="margin-top:10px"><button class="btn sec" data-act="debnew">New debate</button> <button class="btn" style="${VIO}" data-act="rpgo" data-v="write">✍️ Write it ${ICON.next}</button></div></div>`}
+/* write + diploma */
+function rpWrite(el){el.innerHTML=`<div class="card" style="padding:16px">${hostLine('rp_write','A',D.NARR.rp_write[1],'اكتب نتائجك: ماذا فعلت، كيف شعرت، وماذا تعلّمت (٣-٥ جمل).')}
+ <div class="frame vio" style="margin-top:8px">Every day, I spent one hour… · At first I felt…, but… · I noticed that… · The hardest part was… because… · I learned that doing nothing is… · Use 1–2 phrases from today.</div>
+ <textarea id="rule" placeholder="Every day, I spent one hour…" style="margin-top:8px;min-height:130px">${esc(S.prog.m7.rule||'')}</textarea><div style="text-align:center;margin-top:8px"><button class="btn" style="${VIO}" data-act="rulecheck">Check my findings</button></div><div id="rulefb"></div><div id="dip"></div></div>`}
+const PAST=/\b(felt|was|were|did|didn't|thought|went|sat|saw|heard|got|made|found|kept|began|left|took|spent|noticed|realized|realised|switched|tried|decided|wanted|started|stayed|turned|listened|learned|learnt|lay|slept|could)\b/i;
+const FEEL=/\b(bored|calm|relaxed|restless|sleepy|peaceful|strange|nervous|anxious|happy|creative|lazy|tired|free|stressed)\b/i;
+function ruleCheck(){const t=$('#rule').value.trim();const w=toks(t);const used=HIVEFORMS.filter(h=>h.f.some(f=>hasWord(t,f))).map(h=>h.w);const g=grammar(t);
+ const checks=[[w.length>=30,'30+ words ('+w.length+')'],[PAST.test(t),'Past tense (I felt, I noticed…)'],[FEEL.test(t),'A feeling word'],[used.length>0,used.length?'Lesson phrase: '+used.join(', '):'Use a phrase from today'],[/\bbecause\b/i.test(t),'A reason with “because”'],[/^[A-Z]/.test(t)&&/[.!]$/.test(t),'Capital letter + full stop']];
+ const ok=checks.filter(c=>c[0]).length;S.prog.m7.rule=t;save();
+ $('#rulefb').innerHTML=`<div class="fb pop">${checks.map(c=>`<span class="chip ${c[0]?'ok':'no'}">${c[0]?'✓':'✗'} ${esc(c[1])}</span>`).join('')}${g.length?`<div style="margin-top:6px">${g.map(x=>`<div class="gfix"><s>${esc(x.bad)}</s> → <b>${esc(x.fix)}</b> <small>${esc(x.note)}</small></div>`).join('')}</div>`:''}
+ ${ok>=5?`<div style="text-align:center;margin-top:10px"><button class="btn honey" data-act="diploma">🎓 Get my Do-Nothing Diploma</button></div>`:'<div class="tip">Fix the red points and check again.</div>'}</div>`;ok>=5?SFX.ok():SFX.no()}
+function diploma(){const p=S.prog.m7;const st=Math.min(3,1+((p.int||0)>=4?1:0)+(p.deb?1:0));p.st=Math.max(p.st||0,st);save();SFX.win();
  const tot=MIS.map(m=>misStars(m[0]));$('#dip').innerHTML=`<div class="card diploma" style="margin-top:16px"><div class="hd" style="font-size:14px;letter-spacing:.2em;color:var(--muted)">MYALM EDUCATION · LESSON 14</div><div class="hd" style="font-size:clamp(24px,5vw,36px);margin:6px 0">The Do-Nothing Diploma</div><div class="dstamp">EXPERTLY LAZY</div>
- <p style="font-size:16px;margin:14px 0 6px">My rule: <i>“${esc(NM.rule||'')}”</i></p><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${MIS.map(([id,c,t],i)=>`<span class="chip" style="border-color:${c}">${t} ${starHTML(tot[i])}</span>`).join('')}</div>
+ <p style="font-size:15px;margin:14px 0 6px;text-align:left"><b>My findings:</b> <i>${esc(p.rule||'')}</i></p><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${MIS.map(([id,c,t],i)=>`<span class="chip" style="border-color:${c}">${t} ${starHTML(tot[i])}</span>`).join('')}</div>
  <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" data-act="recs">${ICON.tape} My recordings</button><button class="btn" data-act="home">${ICON.home} All stops</button></div></div>`;
- confetti();play('fin');$('#dip').scrollIntoView({behavior:'smooth',block:'start'})}
+ confetti();playDial('fin');$('#dip').scrollIntoView({behavior:'smooth',block:'start'})}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#E2343E','#3E5C9A','#F2B705','#24965F','#7A5CC8'];c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
 /* ================= TEAM MODE ================= */
 const TCOL=['#E2343E','#3E5C9A','#C99400','#24965F','#7A5CC8'],TDEF=['Sloths','Bees','Lions','Ants'];
@@ -818,7 +953,7 @@ async function openRecs(){const list=await recAll();const sh=$('#sheet');$('#dra
  ${list.length?list.map(r=>`<div class="recrow" data-key="${esc(r.key)}"><button class="play sm" data-act="recplay">${ICON.play}</button><span>${esc(r.label)}<br><small style="color:var(--muted)">${new Date(r.ts).toLocaleString()}</small></span><button class="ib" data-act="recdl">${ICON.dl}</button><button class="ib" data-act="recdel">${ICON.del}</button></div>`).join(''):'<p>No recordings yet. Use the 🎤 buttons in the stops.</p>'}`;openRecs.list=list}
 function modal(html){$('#drawer').className='drawer show modal';$('#sheet').innerHTML=html}
 /* ================= events ================= */
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;if(!['mic','say','shecho','shghost','shbee','whhear','solohear','vplay'].includes(a))SFX.tap();const vid=$('#vid');
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;if(!['mic','say','dial','shecho','shghost','shbee','vplay','alspin','debspin','rpspin','alres'].includes(a))SFX.tap();const vid=$('#vid');
  switch(a){
  case 'home':go('hub');break;
  case 'go':go(t.dataset.s);break;
@@ -849,7 +984,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   const chk=()=>{if(n!==NAV)return;if(vid.currentTime>=to+.05||vid.paused){vid.pause();$('#cpov').classList.remove('hidden')}else requestAnimationFrame(chk)};requestAnimationFrame(chk);break}
  /* m2 */
  case 'hx':hxOpen(+t.dataset.i);break;
- case 'hxopt':{if(!HV||HV.solved)break;const j=+t.dataset.j;if(j===HV.i)hxSolved(false);else{t.classList.add('no','shake');t.disabled=true;SFX.no();play('no1')}break}
+ case 'hxopt':{if(!HV||HV.solved)break;if(t.dataset.v===D.HIVE[HV.i][0])hxSolved(false);else{t.classList.add('no','shake');t.disabled=true;SFX.no();react(false)}break}
  case 'hxstep2':HV.step=2;HV.solved=0;hxRender();break;
  case 'hxnext':{let n=(HV.i+1)%12;for(let k=0;k<12;k++){if((S.prog.m2[(HV.i+1+k)%12]||0)<2){n=(HV.i+1+k)%12;break}}go('m2');setTimeout(()=>hxOpen(n),80);break}
  case 'hmodel':{const i=HV.i,m=$('#hmtxt');m.classList.remove('hidden');m.innerHTML=`“${esc(D.HIVE[i][7])}”`;play('hm'+i);break}
@@ -865,19 +1000,15 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case 'dubprem':dubPrem();break;
  case 'dubswap':go('m4',{s:DB4.sc.id,r:DB4.role==='Beth'?'Neil':'Beth'});break;
  /* m5 */
- case 'whn':WH.n=+t.dataset.v;$$('[data-act=whn]').forEach(b=>b.classList.toggle('on',b===t));break;
- case 'whl':WH.lv=+t.dataset.v;$$('[data-act=whl]').forEach(b=>b.classList.toggle('on',b===t));break;
- case 'whstart':whNew();NAV++;whAnt();play('wh1');break;
- case 'whhear':whHear(t);break;
- case 'whpass':if(WH.i<WH.n-1)whCover();else whReveal();break;
- case 'whready':WH.i++;whAnt();break;
- case 'whplay':{const r=WH.res[+t.dataset.i];if(t.classList.contains('on'))stopAudio();else playBlob(r&&r.blob,t);break}
- case 'whall':{const n=NAV;await play('w'+WH.m);for(const r of WH.res){if(n!==NAV)break;await sleep(300);if(r)await playBlob(r.blob)}break}
- case 'whagain':go('m5');break;
- case 'solostart':SOLO=null;NAV++;soloRound();break;
- case 'solohear':{if(t.dataset.used)break;t.dataset.used=1;t.disabled=true;t.innerHTML='Listening…';await play('w'+t.dataset.i);t.innerHTML='✓ Heard';$('#solosay').classList.remove('hidden');break}
- case 'soloself':soloResult(t.dataset.v==='1');break;
- case 'solonext':SOLO.k++;soloRound();break;
+ case 'cls':{S.cls=Math.max(2,Math.min(60,clsN()+ +t.dataset.v));save();$('#clsn').textContent=S.cls;break}
+ case 'alstart':alStart(+t.dataset.i);break;
+ case 'aleasy':AL.easy=!AL.easy;t.textContent=AL.easy?'🙈 Hide words':'👀 Show words';alChain();break;
+ case 'alspin':alSpin(t);break;
+ case 'alhint':AL.hint=true;alChain();toast('Hint: first words shown');break;
+ case 'aljudge':if(CAP)capStop();else alJudge(null);break;
+ case 'alres':alRes(t.dataset.v);break;
+ case 'alcont':case 'alarmdone':stopAudio();await capStop(true);alIdle();break;
+ case 'alend':alEnd();break;
  /* m6 */
  case 'labtab':LAB.tab=t.dataset.v;$$('.tab').forEach(b=>b.classList.toggle('on',b===t));labTab();break;
  case 'spin':spin(t);break;
@@ -886,8 +1017,21 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case 'labdeb':LAB.tab='deb';go('m6');break;
  case 'debhit':debHit(t);break;
  /* m7 */
+ case 'dial':playDial(t.dataset.id,t);break;
  case 'nmlen':NM.len=+t.dataset.v;$$('[data-act=nmlen]').forEach(b=>b.classList.toggle('on',b===t));$('#nmt').textContent=fmt(NM.len);break;
  case 'nmstart':nmStart(t);break;
+ case 'rptab':RP.tab=t.dataset.v;rpTab();break;
+ case 'rpgo':RP.tab=t.dataset.v;rpTab();window.scrollTo({top:0,behavior:'smooth'});break;
+ case 'iqgo':{const nq=RP.q+ +t.dataset.v;if(nq>=D.INTERVIEW.length){RP.tab='poll';rpTab()}else{RP.q=Math.max(0,nq);rpTab()}break}
+ case 'rpspin':spinTo($('#rpnum'),RP.ib);break;
+ case 'pv':{const p=+t.dataset.p,o=+t.dataset.o;RP.poll[p][o]=Math.max(0,RP.poll[p][o]+ +t.dataset.d);$('#pq'+p).innerHTML=pollRows(p);pollSum();break}
+ case 'motion':RP.d.m=+t.dataset.i;$$('.dcard').forEach(b=>b.classList.toggle('msel',b===t));play('mo'+RP.d.m);break;
+ case 'debspin':stopAudio();debSpin();break;
+ case 'debpt':debPt(+t.dataset.v);break;
+ case 'debvote':await capStop(true);debVote();break;
+ case 'vt':{const d=RP.d,k=t.dataset.s;d[k]=Math.max(0,d[k]+ +t.dataset.d);$('#'+k).textContent=d[k];break}
+ case 'debann':debAnn();break;
+ case 'debnew':RP.d=null;rpTab();break;
  case 'rulecheck':ruleCheck();break;
  case 'diploma':diploma();break;
  /* team */
