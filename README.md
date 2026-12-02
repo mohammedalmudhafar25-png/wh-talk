@@ -33,6 +33,8 @@ Interactive speaking games for English learners:
 
 - 🏛️ **Ancient Temple Complex (interactive 3D model)** — the temple on its terrace with the stairway and raised platform; rotate, zoom, preset views, light, and downloads as GLB, OBJ, PNG and STL for 3D printing. Works offline as one file: https://mohammedalmudhafar25-png.github.io/wh-talk/white-temple-uruk/
 
+- 🛋️ **Lesson 14 · The Benefits of Doing Nothing (B2+ · Level 4 · Mixed Skills, Free Speaking Day)**: BBC 6 Minute English with Beth and Neil, built for heavy listening and speaking. 7 stops: Watch & Catch (the video plays inside the lesson and pauses at 8 checkpoints; answer by voice or tap, predict the slowest animal, Lights-off mode, synced transcript with tap-for-meaning words); Word Hive (12 phrases: hear the meaning → name it → reply to a real situation, honeycomb fills with honey); Shadow Booth (12 real lines cut from the programme: Echo, Ghost duet, Bee Challenge against the original timing, connected-speech tips); Dub Studio (be Beth or Neil in 3 scenes, speak on cue, then watch your premiere); Colony Whisper (pass-the-phone telephone chain with a survival reveal, plus solo memory echo); Boredom Lab (Invention Machine pitch + ping-pong debate); The Nothing Minute (silent minute with a mic-watching sloth, reflection talk, do-nothing rule writing, diploma). Team & projector mode, US/UK voices, Slow/Mid/Normal + pace slider, volume, Arabic on/off, saved progress and in-page recordings. Source: BBC Learning English: https://mohammedalmudhafar25-png.github.io/wh-talk/doing-nothing/
+
 Open the live page: https://mohammedalmudhafar25-png.github.io/wh-talk/
 
 ## 📲 Every lesson is an installable offline app
