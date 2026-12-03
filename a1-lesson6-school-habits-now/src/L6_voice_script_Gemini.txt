@@ -1,0 +1,66 @@
+Lesson 6 · School, Habits, and Now — host voice script for Gemini AI Studio
+Hosts: Mia (A, lively young woman, 18–26) and Noah (B, lively young man, 18–26). Make every line twice: American (US) and British (UK).
+Save each clip as <ID>_US.mp3 and <ID>_UK.mp3 in src/gemini/ and run the build: Gemini clips replace the current voices automatically.
+
+hub_0	Mia	Hi! I'm Mia.
+hub_1	Noah	And I'm Noah. Welcome to our school day!
+hub_2	Mia	Every class on the timetable is an activity.
+hub_3	Noah	Listen to the bell, open a class, and speak a lot. Let's go to Homeroom!
+s1_0	Noah	Good morning, class! Homeroom time.
+s1_1	Mia	Answer my questions about right now. Use I am, and a verb with i n g.
+s1_2	Noah	Tap the mic and talk. Say two or three sentences!
+s2_0	Mia	Story time! Meet Rory and Cherry Twinkle.
+s2_1	Noah	Listen and read. Tap a purple word to see its meaning.
+s2_2	Mia	Then play Who said it, and the Pop Quiz. Don't be late for class!
+s3_0	Noah	Welcome to Drama Club!
+s3_1	Mia	Echo the real voices, then speak together with them.
+s3_2	Noah	Then choose Rory or Cherry, act the scene, and watch your premiere!
+s4_0	Mia	These are the word lockers. Every locker has a word from the story.
+s4_1	Noah	Open a locker, hear the word, and say it to lock it in.
+s4_2	Mia	Then crack the code: listen, look, and spell!
+s5_0	Noah	Grammar Lab! Today, the present continuous.
+s5_1	Mia	Am, is, or are, plus a verb with i n g.
+s5_2	Noah	We use it for now, and for plans. Build sentences, then test yourself!
+s6_0	Mia	Movie Club! Real people, real movie lines.
+s6_1	Noah	Watch the clip, find the missing word, then copy the actor.
+s6_2	Mia	Then listen to ten short clips and write the missing words.
+s7_0	Noah	Senses Class! Sounds, looks, and seems.
+s7_1	Mia	Sounds is for your ears. Looks is for your eyes. Seems is a guess.
+s7_2	Noah	And especially, or specially? Let's find out!
+s8_0	Mia	Art Class! Look at this busy street.
+s8_1	Noah	What is happening? Listen, find the people, and describe them.
+s8_2	Mia	Then describe the cafe by the river!
+s9_0	Noah	Word Workshop! A prefix comes before a word.
+s9_1	Mia	Happy becomes unhappy. Possible becomes impossible.
+s9_2	Noah	Put the right prefix on each word in the factory!
+s10_0	Mia	This is Lunch Radio!
+s10_1	Noah	Tanya, Pete, and Shirley talk about their weekends.
+s10_2	Mia	Listen carefully, then answer. How often do they do things?
+s11_0	Noah	Office hours! Mr. Mohammed has some questions for you.
+s11_1	Mia	Listen to his question, start the timer, and answer.
+s11_2	Noah	Your answers are saved. Send them to him!
+s12_0	Mia	Recess Rush! A game for the whole class, on one screen.
+s12_1	Noah	The bell picks a student and a card.
+s12_2	Mia	Answer before the time ends, and win points for your team!
+s13_0	Noah	Last class: homework!
+s13_1	Mia	Write six to eight sentences about now and about tomorrow.
+s13_2	Noah	Then check your report card. Great work today!
+fin_0	Mia	Wow! You finished the whole school day!
+fin_1	Noah	You are a School Day Star. See you tomorrow!
+ok0	Mia	Great job!
+ok1	Noah	Yes! That's right!
+ok2	Mia	Perfect!
+ok3	Noah	Nice one!
+ok4	Mia	Excellent!
+no0	Noah	Oops! Not quite.
+no1	Mia	Almost! Look at the answer.
+no2	Noah	Hmm, listen again!
+late	Noah	Ding ding! Oh no, you're late for class!
+ontime	Mia	Yes! You're on time for class!
+go	Mia	Your turn! Go!
+timeup	Noah	Time's up!
+spin	Mia	Who's next? Let's see!
+lock	Noah	Locked in! Great!
+premiere	Mia	Lights, camera, action! Here is your scene.
+found	Noah	You found it!
+allfound	Mia	Wow! You found everyone in the picture!

@@ -1,13 +1,13 @@
 {
- "name": "Lesson 6 · School, Habits, and Now · MYALM Education",
- "short_name": "MYALM L6",
+ "name": "Lesson 6 · School, Habits, and Now · Level 1 (A1) · MYALM Education",
+ "short_name": "School Day",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#FFFFFF",
- "theme_color": "#1E2A5A",
+ "theme_color": "#1F4D3A",
  "description": "MYALM Education interactive lesson",
  "icons": [
   {
