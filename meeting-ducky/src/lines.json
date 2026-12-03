@@ -1,0 +1,282 @@
+[
+{
+"id": 0,
+"spk": "Ducky",
+"text": "Hello.",
+"t0": 18.0,
+"t1": 18.55,
+"cov": "1/1"
+},
+{
+"id": 1,
+"spk": "Ducky",
+"text": "I said hello.",
+"t0": 20.5,
+"t1": 22.45,
+"cov": "2/3"
+},
+{
+"id": 2,
+"spk": "Ducky",
+"text": "What is your name?",
+"t0": 25.64,
+"t1": 27.04,
+"cov": "4/4"
+},
+{
+"id": 3,
+"spk": "Ducky",
+"text": "Maybe you cannot talk yet, huh, huh.",
+"t0": 31.0,
+"t1": 34.9,
+"cov": "4/7"
+},
+{
+"id": 4,
+"spk": "Littlefoot",
+"text": "Don't you know anything?",
+"t0": 36.65,
+"t1": 38.5,
+"cov": "4/4"
+},
+{
+"id": 5,
+"spk": "Littlefoot",
+"text": "Long necks don't talk to… whatever you are.",
+"t0": 39.54,
+"t1": 44.29,
+"cov": "8/8"
+},
+{
+"id": 6,
+"spk": "Ducky",
+"text": "Me? I'm a long neck too, see? And I have a long tail like you.",
+"t0": 45.74,
+"t1": 50.99,
+"cov": "11/15"
+},
+{
+"id": 7,
+"spk": "Ducky",
+"text": "All right. I'm not a long neck. I'm a big mouth. But I am all alone. I am. I lost my family in the big earth shake.",
+"t0": 55.75,
+"t1": 70.25,
+"cov": "26/27"
+},
+{
+"id": 8,
+"spk": "Littlefoot",
+"text": "You want to go with me?",
+"t0": 73.55,
+"t1": 74.7,
+"cov": "6/6"
+},
+{
+"id": 9,
+"spk": "Ducky",
+"text": "Yeah? Oh, okay! Oh yes, yes, yes! I do! I do!",
+"t0": 75.43,
+"t1": 80.78,
+"cov": "9/11"
+},
+{
+"id": 10,
+"spk": "Littlefoot",
+"text": "All right, come on. But you have to keep up.",
+"t0": 82.77,
+"t1": 87.57,
+"cov": "10/10"
+},
+{
+"id": 11,
+"spk": "Ducky",
+"text": "I will keep up! I will!",
+"t0": 88.0,
+"t1": 90.6,
+"cov": "6/6"
+},
+{
+"id": 12,
+"spk": "Ducky",
+"text": "Where are we going?",
+"t0": 93.35,
+"t1": 94.95,
+"cov": "4/4"
+},
+{
+"id": 13,
+"spk": "Littlefoot",
+"text": "To the Great Valley. I'm not gonna stop until I find my grandparents.",
+"t0": 95.82,
+"t1": 100.07,
+"cov": "11/13"
+},
+{
+"id": 14,
+"spk": "Ducky",
+"text": "Uh, do you think my family went to the Great Valley too? Huh?",
+"t0": 103.43,
+"t1": 106.63,
+"cov": "11/13"
+},
+{
+"id": 15,
+"spk": "Littlefoot",
+"text": "Maybe. My mother said it's where all the herds were going.",
+"t0": 108.71,
+"t1": 111.98,
+"cov": "10/11"
+},
+{
+"id": 16,
+"spk": "Ducky",
+"text": "Oh, I hope, I hope, I hope!",
+"t0": 112.0,
+"t1": 114.56,
+"cov": "7/7"
+},
+{
+"id": 17,
+"spk": "Littlefoot",
+"text": "My name's Littlefoot.",
+"t0": 115.15,
+"t1": 117.55,
+"cov": "3/3"
+},
+{
+"id": 18,
+"spk": "Ducky",
+"text": "Mine is Ducky. Yep, that is what it is.",
+"t0": 117.56,
+"t1": 120.66,
+"cov": "7/9"
+},
+{
+"id": 19,
+"spk": "Ducky",
+"text": "Don't step on a crack or you'll fall and break your back!",
+"t0": 135.45,
+"t1": 139.0,
+"cov": "12/12"
+},
+{
+"id": 20,
+"spk": "Ducky",
+"text": "My stomach is talking.",
+"t0": 145.6,
+"t1": 148.35,
+"cov": "4/4"
+},
+{
+"id": 21,
+"spk": "Littlefoot",
+"text": "Mine too. Hmm… I wonder what this tastes like.",
+"t0": 148.4,
+"t1": 153.25,
+"cov": "1/9"
+},
+{
+"id": 22,
+"spk": "Ducky",
+"text": "You should not eat talking trees!",
+"t0": 160.17,
+"t1": 162.62,
+"cov": "6/6"
+},
+{
+"id": 23,
+"spk": "Littlefoot",
+"text": "Who are you? Huh?",
+"t0": 176.15,
+"t1": 177.1,
+"cov": "3/4"
+},
+{
+"id": 24,
+"spk": "Petrie",
+"text": "My name Petrie.",
+"t0": 177.93,
+"t1": 180.28,
+"cov": "3/3"
+},
+{
+"id": 25,
+"spk": "Littlefoot",
+"text": "Petrie, huh? Funny name.",
+"t0": 183.25,
+"t1": 185.4,
+"cov": "3/4"
+},
+{
+"id": 26,
+"spk": "Petrie",
+"text": "I… I flied.",
+"t0": 186.98,
+"t1": 187.68,
+"cov": "2/3"
+},
+{
+"id": 27,
+"spk": "Littlefoot",
+"text": "No, you falled.",
+"t0": 188.27,
+"t1": 189.47,
+"cov": "2/3"
+},
+{
+"id": 28,
+"spk": "Petrie",
+"text": "I falled.",
+"t0": 190.52,
+"t1": 191.77,
+"cov": "2/2"
+},
+{
+"id": 29,
+"spk": "Ducky",
+"text": "You cannot fly. But how did you get way up there?",
+"t0": 191.67,
+"t1": 197.47,
+"cov": "11/11"
+},
+{
+"id": 30,
+"spk": "Petrie",
+"text": "I climb. Hmm.",
+"t0": 197.47,
+"t1": 198.31,
+"cov": "2/3"
+},
+{
+"id": 31,
+"spk": "Littlefoot",
+"text": "But you are a flyer, not a faller.",
+"t0": 199.59,
+"t1": 202.07,
+"cov": "8/8"
+},
+{
+"id": 32,
+"spk": "Petrie",
+"text": "Hard thing, to fly.",
+"t0": 202.07,
+"t1": 203.65,
+"cov": "0/4"
+},
+{
+"id": 33,
+"spk": "Littlefoot",
+"text": "I guess it is. We can't do it.",
+"t0": 206.73,
+"t1": 209.81,
+"cov": "8/8"
+},
+{
+"id": 34,
+"spk": "Ducky",
+"text": "Nope, we cannot do that, alright.",
+"t0": 209.81,
+"t1": 211.99,
+"cov": "6/6"
+}
+]

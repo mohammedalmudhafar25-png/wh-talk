@@ -1,0 +1,252 @@
+LESSON 1 · MEETING DUCKY (A2) · OPTIONAL GEMINI VOICE SCRIPT
+Record any line in AI Studio and save it with the exact file name. Send me the files and the build swaps them in automatically.
+Style note: 'Say this like a warm, friendly 22-year-old teacher, clear and a little slow for A2 learners:'
+
+hub_0_US.wav / hub_0_UK.wav · Zoe (female host)
+   Hi everyone! I'm Zoe.
+hub_1_US.wav / hub_1_UK.wav · Sam (male host)
+   And I'm Sam. Welcome to Lesson one!
+hub_2_US.wav / hub_2_UK.wav · Zoe (female host)
+   Today we watch a scene from The Land Before Time.
+hub_3_US.wav / hub_3_UK.wav · Sam (male host)
+   Little dinosaurs, a long journey, and lots of new words!
+hub_4_US.wav / hub_4_UK.wav · Zoe (female host)
+   Follow the footprints. Let's go!
+s1_0_US.wav / s1_0_UK.wav · Sam (male host)
+   First stop: the Picture Puzzle.
+s1_1_US.wav / s1_1_UK.wav · Zoe (female host)
+   Look at four pictures from the video. Say what you see.
+s1_2_US.wav / s1_2_UK.wav · Sam (male host)
+   Then put them in order. What happened first?
+s2_0_US.wav / s2_0_UK.wav · Zoe (female host)
+   Catch the Leaf!
+s2_1_US.wav / s2_1_UK.wav · Sam (male host)
+   Watch the scene. Words fall like leaves.
+s2_2_US.wav / s2_2_UK.wav · Zoe (female host)
+   Tap a leaf only when you hear it. Careful! Some leaves are not in the scene.
+s3_0_US.wav / s3_0_UK.wav · Sam (male host)
+   Welcome to the nest. Twenty eggs, twenty words.
+s3_1_US.wav / s3_1_UK.wav · Zoe (female host)
+   Listen, say the word, and the egg hatches!
+s3_2_US.wav / s3_2_UK.wav · Sam (male host)
+   Then pick the right form. For example: lose, lost, or loss.
+s4_0_US.wav / s4_0_UK.wav · Zoe (female host)
+   Footprints in the sand! Some words are missing.
+s4_1_US.wav / s4_1_UK.wav · Sam (male host)
+   Listen, and type the missing word. Then say the whole sentence.
+s4_2_US.wav / s4_2_UK.wav · Zoe (female host)
+   The audio is fast. Use Slow if you need it!
+s5_0_US.wav / s5_0_UK.wav · Sam (male host)
+   Cross the river on the stones.
+s5_1_US.wav / s5_1_UK.wav · Zoe (female host)
+   Tap the words in the right order. Don't step on a crack!
+s5_2_US.wav / s5_2_UK.wav · Sam (male host)
+   When the sentence is ready, say it out loud.
+s6_0_US.wav / s6_0_UK.wav · Zoe (female host)
+   This is the Voice Cave. These are the real voices from the film.
+s6_1_US.wav / s6_1_UK.wav · Sam (male host)
+   Repeat after them. Then be Littlefoot, Ducky, or Petrie!
+s7_0_US.wav / s7_0_UK.wav · Sam (male host)
+   Time to talk! Roll the dino dice.
+s7_1_US.wav / s7_1_UK.wav · Zoe (female host)
+   Answer the question for thirty to sixty seconds. Use the sentence helpers.
+s8_0_US.wav / s8_0_UK.wav · Zoe (female host)
+   Last stop! Write your summary on the stone.
+s8_1_US.wav / s8_1_UK.wav · Sam (male host)
+   Then read it out loud, and say thank you in your own way.
+hw_0_US.wav / hw_0_UK.wav · Sam (male host)
+   Homework time. Translate the sentences into English.
+hw_1_US.wav / hw_1_UK.wav · Zoe (female host)
+   Use the glossary to help you. Then check with the key.
+fin_0_US.wav / fin_0_UK.wav · Zoe (female host)
+   You made it to the Great Valley!
+fin_1_US.wav / fin_1_UK.wav · Sam (male host)
+   Well done, explorer. See you next lesson!
+ok0_US.wav / ok0_UK.wav · Zoe (female host)
+   Great job!
+ok1_US.wav / ok1_UK.wav · Sam (male host)
+   Yes! That's right!
+ok2_US.wav / ok2_UK.wav · Zoe (female host)
+   Wow, well done!
+ok3_US.wav / ok3_UK.wav · Sam (male host)
+   Perfect!
+no0_US.wav / no0_UK.wav · Sam (male host)
+   Oops! Try again.
+no1_US.wav / no1_UK.wav · Zoe (female host)
+   Not quite. Look at the answer.
+no2_US.wav / no2_UK.wav · Sam (male host)
+   Almost! Listen again.
+c_go_US.wav / c_go_UK.wav · Zoe (female host)
+   Ready? Watch, listen, and catch!
+c_end_US.wav / c_end_UK.wav · Sam (male host)
+   Great listening! Let's see your leaves.
+e_say_US.wav / e_say_UK.wav · Zoe (female host)
+   Now say the word, and hatch the egg!
+st_crack_US.wav / st_crack_UK.wav · Sam (male host)
+   Crack! Not that one!
+dice_US.wav / dice_UK.wav · Sam (male host)
+   Roll the dice!
+sum_read_US.wav / sum_read_UK.wav · Zoe (female host)
+   Now read your summary out loud, slowly and clearly.
+sum_thanks_US.wav / sum_thanks_UK.wav · Sam (male host)
+   And now, say thank you in your own way!
+n0_US.wav / n0_UK.wav · Zoe (female host)
+   Littlefoot. He is a Longneck. An Apatosaurus.
+n1_US.wav / n1_UK.wav · Zoe (female host)
+   Ducky. She is a Bigmouth. A Saurolophus.
+n2_US.wav / n2_UK.wav · Zoe (female host)
+   Petrie. He is a Flyer. A Pteranodon.
+n3_US.wav / n3_UK.wav · Zoe (female host)
+   Sharptooth. He is a T-rex. A Tyrannosaurus.
+gb11_US.wav / gb11_UK.wav · Sam (male host)
+   Let's go up there before it's dark.
+gb12_US.wav / gb12_UK.wav · Sam (male host)
+   I flew to London last year.
+gw0_US.wav / gw0_UK.wav · Zoe (female host)
+   Say.
+ge0_US.wav / ge0_UK.wav · Sam (male host)
+   Yesterday she said hello to me.
+gw1_US.wav / gw1_UK.wav · Zoe (female host)
+   Know.
+ge1_US.wav / ge1_UK.wav · Sam (male host)
+   I knew the answer last week.
+gw2_US.wav / gw2_UK.wav · Zoe (female host)
+   Whatever.
+ge2_US.wav / ge2_UK.wav · Sam (male host)
+   Take whatever you want.
+gw3_US.wav / gw3_UK.wav · Zoe (female host)
+   Tail.
+ge3_US.wav / ge3_UK.wav · Sam (male host)
+   The cat moved its tail.
+gw4_US.wav / gw4_UK.wav · Zoe (female host)
+   I am all alone.
+ge4_US.wav / ge4_UK.wav · Sam (male host)
+   Nobody is at home. I am all alone.
+gw5_US.wav / gw5_UK.wav · Zoe (female host)
+   Lose.
+ge5_US.wav / ge5_UK.wav · Sam (male host)
+   He lost his phone yesterday.
+gw6_US.wav / gw6_UK.wav · Zoe (female host)
+   Earth shake.
+ge6_US.wav / ge6_UK.wav · Sam (male host)
+   The big earthquake broke many houses.
+gw7_US.wav / gw7_UK.wav · Zoe (female host)
+   All right.
+ge7_US.wav / ge7_UK.wav · Sam (male host)
+   Are you all right? You look tired.
+gw8_US.wav / gw8_UK.wav · Zoe (female host)
+   Alright.
+ge8_US.wav / ge8_UK.wav · Sam (male host)
+   It's alright, don't worry!
+gw9_US.wav / gw9_UK.wav · Zoe (female host)
+   Keep up with.
+ge9_US.wav / ge9_UK.wav · Sam (male host)
+   Try to keep up with the lesson.
+gw10_US.wav / gw10_UK.wav · Zoe (female host)
+   Herd.
+ge10_US.wav / ge10_UK.wav · Sam (male host)
+   We saw a herd of cows.
+gw11_US.wav / gw11_UK.wav · Zoe (female host)
+   Step on.
+ge11_US.wav / ge11_UK.wav · Sam (male host)
+   Don't step on the flowers!
+gw12_US.wav / gw12_UK.wav · Zoe (female host)
+   Crack.
+ge12_US.wav / ge12_UK.wav · Sam (male host)
+   There is a crack in the wall.
+gw13_US.wav / gw13_UK.wav · Zoe (female host)
+   My stomach is talking.
+ge13_US.wav / ge13_UK.wav · Sam (male host)
+   I'm hungry. My stomach is talking.
+gw14_US.wav / gw14_UK.wav · Zoe (female host)
+   Taste.
+ge14_US.wav / ge14_UK.wav · Sam (male host)
+   This soup is very tasty!
+gw15_US.wav / gw15_UK.wav · Zoe (female host)
+   Funny.
+ge15_US.wav / ge15_UK.wav · Sam (male host)
+   That movie was very funny. We laughed a lot.
+gw16_US.wav / gw16_UK.wav · Zoe (female host)
+   Fly.
+ge16_US.wav / ge16_UK.wav · Sam (male host)
+   The bird flew over the tree.
+gw17_US.wav / gw17_UK.wav · Zoe (female host)
+   Get way up.
+ge17_US.wav / ge17_UK.wav · Sam (male host)
+   The balloon got way up in the sky.
+gw18_US.wav / gw18_UK.wav · Zoe (female host)
+   Climb.
+ge18_US.wav / ge18_UK.wav · Sam (male host)
+   He climbed the tree quickly yesterday.
+gw19_US.wav / gw19_UK.wav · Zoe (female host)
+   Hard.
+ge19_US.wav / ge19_UK.wav · Sam (male host)
+   This test is hard for me.
+tq0_US.wav / tq0_UK.wav · Zoe (female host)
+   Describe Ducky's personality and explain why she is alone.
+tq1_US.wav / tq1_UK.wav · Sam (male host)
+   Describe how Littlefoot feels and say where he is going.
+tq2_US.wav / tq2_UK.wav · Zoe (female host)
+   Describe Petrie and explain if he is strong or weak. Why?
+tq3_US.wav / tq3_UK.wav · Sam (male host)
+   Describe the journey to the Great Valley and explain why the characters travel together.
+tq4_US.wav / tq4_UK.wav · Zoe (female host)
+   Describe the friendship between Littlefoot and Ducky and say what lesson we can learn from the story.
+tq5_US.wav / tq5_UK.wav · Sam (male host)
+   Describe a time when you felt alone. What happened?
+tq6_US.wav / tq6_UK.wav · Zoe (female host)
+   Describe your best friend. Why do you like them?
+tq7_US.wav / tq7_UK.wav · Sam (male host)
+   Describe a time when you helped someone.
+tq8_US.wav / tq8_UK.wav · Zoe (female host)
+   Describe a place you want to go in the future.
+tq9_US.wav / tq9_UK.wav · Sam (male host)
+   Describe how you feel when you lose something important.
+tq10_US.wav / tq10_UK.wav · Zoe (female host)
+   What are the names of the three ancient creatures we saw in the scene?
+tq11_US.wav / tq11_UK.wav · Sam (male host)
+   Do you know anything about dinosaurs, how they lived, and why they disappeared?
+hm0_US.wav / hm0_UK.wav · Sam (male host)
+   The teacher said something important, but the students didn't listen well. So the teacher didn't say it again.
+hm1_US.wav / hm1_UK.wav · Zoe (female host)
+   I knew his name before, but now I forgot it. I can't even remember my own name!
+hm2_US.wav / hm2_UK.wav · Sam (male host)
+   Take whatever you like, and give me whatever I like.
+hm3_US.wav / hm3_UK.wav · Zoe (female host)
+   A long tail is a special feature of some animals in the forest, like the lion.
+hm4_US.wav / hm4_UK.wav · Sam (male host)
+   I am all alone in the room, and this helped me study more comfortably.
+hm5_US.wav / hm5_UK.wav · Zoe (female host)
+   I lost my wallet yesterday, and today I found it full of money. What would you do if you were me?
+hm6_US.wav / hm6_UK.wav · Sam (male host)
+   I felt the earth shake, but I didn't move at all.
+hm7_US.wav / hm7_UK.wav · Zoe (female host)
+   Are you all right? You look very tired and sleepy.
+hm8_US.wav / hm8_UK.wav · Sam (male host)
+   Things are alright, don't worry. But they will get worse later, I'm sure. It doesn't matter, don't worry.
+hm9_US.wav / hm9_UK.wav · Zoe (female host)
+   Try to keep up with the lesson next time, or you will fail the exam.
+hm10_US.wav / hm10_UK.wav · Sam (male host)
+   Wait until the story ends, then go home and rest. But don't tell it to anyone.
+hm11_US.wav / hm11_UK.wav · Zoe (female host)
+   I found my book under the table, full of dust, as if nobody ever read it.
+hm12_US.wav / hm12_UK.wav · Sam (male host)
+   I saw herds of cows on the road. Should we follow them, guys?
+hm13_US.wav / hm13_UK.wav · Zoe (female host)
+   Don't step on the phone! Be careful! Have you lost your mind? You rude, mean person!
+hm14_US.wav / hm14_UK.wav · Sam (male host)
+   There is a crack in the glass. I have to fix it right now.
+hm15_US.wav / hm15_UK.wav · Zoe (female host)
+   My stomach is talking. I'm hungry! I could eat the whole fridge.
+hm16_US.wav / hm16_UK.wav · Sam (male host)
+   I tasted the sweets and they were delicious. Now I want to taste more of them.
+hm17_US.wav / hm17_UK.wav · Zoe (female host)
+   The joke was very funny, but we weren't laughing at the joke. We were laughing at you.
+hm18_US.wav / hm18_UK.wav · Sam (male host)
+   The plane flew in the sky, and the liars stayed on the ground.
+hm19_US.wav / hm19_UK.wav · Zoe (female host)
+   We climbed the mountain until we got way up to the top, but we didn't find anything special.
+hm20_US.wav / hm20_UK.wav · Sam (male host)
+   The boy climbed the ladder, but he tripped and fell to the ground.
+hm21_US.wav / hm21_UK.wav · Zoe (female host)
+   This question is hard for me. Please slow down the audio or give me more time, teacher.
