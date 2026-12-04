@@ -2,6 +2,7 @@
 
 Interactive speaking games for English learners:
 
+- 🎯 **MYALM English Level Test (A0–C2)** — a fast adaptive placement test in about 15 minutes, with listening (UK/US voices, two plays per recording), reading (from signs to C2 texts), spelling (hear a word in a sentence, type it) and speaking (live transcription, scored for length, fluency, grammar range and vocabulary range). It uses Bayesian computer-adaptive testing: right answers make the questions harder, mistakes make them easier. Each part shows a live level gauge and results straight away. At the end: a certificate with an overall CEFR level plus low/mid/high, a skills radar, can-do statements in English and Arabic, a recommended MYALM level, print or PDF, WhatsApp sharing, saved speaking recordings and answer details for the teacher: https://mohammedalmudhafar25-png.github.io/wh-talk/myalm-level-test/
 - 🎲 **Dice Interview** — grow a short answer into a BIG answer with the WH tools
 - 💬 **Dialogue Match** — choose the right reply, then act out the chat
 - 🎧 **Lesson 10 — That's About It!** — tap-to-listen phrases in American or British English
