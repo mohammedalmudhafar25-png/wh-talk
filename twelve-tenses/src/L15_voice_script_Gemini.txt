@@ -1,0 +1,511 @@
+LESSON 15 · WHAT IF…? THE 12-TENSE TIME MACHINE · VOICE SCRIPT FOR GEMINI AI STUDIO (optional upgrade)
+How to use: in AI Studio > Generate speech, paste each line with the style note. Save each clip with the exact file name shown (US and UK).
+Send me the files (or a zip): the build swaps the current voices automatically. You can upgrade just some lines (for example the host intros) and keep the rest.
+Style note: 'Say this like a lively, friendly 20-year-old host, natural and warm, with real reactions:' (model sentences: 'Say this naturally and clearly, like a young native speaker:')
+Suggested voices: Zoe = Leda or Aoede · Kai = Puck or Arlo · model voices = Kore / Fenrir. UK versions: same voices with a British accent prompt.
+
+======== HOST CONVERSATIONS ========
+hub_0_US.wav / hub_0_UK.wav  ·  Zoe (female host)
+   Hey everyone, welcome to Lesson fifteen! I'm Zoe.
+hub_1_US.wav / hub_1_UK.wav  ·  Kai (male host)
+   And I'm Kai. Today, we're building a time machine… out of grammar!
+hub_2_US.wav / hub_2_UK.wav  ·  Zoe (female host)
+   Twelve tenses sound scary, right? Here's the secret: you only need two questions. When? And how do you see the action?
+hub_3_US.wav / hub_3_UK.wav  ·  Kai (male host)
+   Seven stops. You'll listen, speak, fix, tell stories and debate. Ready? Let's start with the Time Map!
+m1_0_US.wav / m1_0_UK.wav  ·  Kai (male host)
+   Stop one: the Time Map!
+m1_1_US.wav / m1_1_UK.wav  ·  Zoe (female host)
+   First, pick the time: past, present or future. Then pick how you see the action: the whole thing, the middle of it, finished before a point, or how long up to a point.
+m1_2_US.wav / m1_2_UK.wav  ·  Kai (male host)
+   Open all twelve cards and say every example. Then build tenses yourself, block by block!
+m2_0_US.wav / m2_0_UK.wav  ·  Zoe (female host)
+   Stop two: Time Detective!
+m2_1_US.wav / m2_1_UK.wav  ·  Kai (male host)
+   You'll hear a sentence, but you won't see it.
+m2_2_US.wav / m2_2_UK.wav  ·  Zoe (female host)
+   Catch the tense. Tap it on the map, or just say its name. Then repeat the sentence like a native!
+m3_0_US.wav / m3_0_UK.wav  ·  Kai (male host)
+   Welcome to the Tense Shifter!
+m3_1_US.wav / m3_1_UK.wav  ·  Zoe (female host)
+   You get an idea and a time clue. Say the full sentence in the right tense.
+m3_2_US.wav / m3_2_UK.wav  ·  Kai (male host)
+   Then try Time Jump: one idea, twelve tenses, against the clock!
+m4_0_US.wav / m4_0_UK.wav  ·  Zoe (female host)
+   Stop four: the Error Clinic. Our patients are sick sentences!
+m4_1_US.wav / m4_1_UK.wav  ·  Kai (male host)
+   Listen, find the mistake, and say the healthy sentence out loud.
+m4_2_US.wav / m4_2_UK.wav  ·  Zoe (female host)
+   Every cure brings a heartbeat back. No pressure, doctor!
+m5_0_US.wav / m5_0_UK.wav  ·  Kai (male host)
+   This is the Mirror. Big questions, all about you.
+m5_1_US.wav / m5_1_UK.wav  ·  Zoe (female host)
+   Answer out loud, and try to hit the four target tenses.
+m5_2_US.wav / m5_2_UK.wav  ·  Kai (male host)
+   Your coach is listening, and every tense you use lights up!
+m6_0_US.wav / m6_0_UK.wav  ·  Zoe (female host)
+   Welcome to the What If Story Machine!
+m6_1_US.wav / m6_1_UK.wav  ·  Kai (male host)
+   Three worlds: the past, the present and the future.
+m6_2_US.wav / m6_2_UK.wav  ·  Zoe (female host)
+   Each turn, the machine gives you a tense. Add a sentence to the story, alone or with your whole class!
+m7_0_US.wav / m7_0_UK.wav  ·  Kai (male host)
+   Final stop: the Tense Arena!
+m7_1_US.wav / m7_1_UK.wav  ·  Zoe (female host)
+   Spin a big question, then speak and defend your opinion.
+m7_2_US.wav / m7_2_UK.wav  ·  Kai (male host)
+   Every tense you use lights up the board. Can you light up eight? And watch out: we'll call out surprise tenses!
+fin_0_US.wav / fin_0_UK.wav  ·  Zoe (female host)
+   You did it! You travelled through all twelve tenses.
+fin_1_US.wav / fin_1_UK.wav  ·  Kai (male host)
+   Past, present, future: they're all yours now. See you next lesson, time traveller!
+
+======== REACTIONS & CALLS ========
+ok0_US.wav / ok0_UK.wav  ·  Zoe (female host)
+   Yes! Spot on!
+ok1_US.wav / ok1_UK.wav  ·  Kai (male host)
+   Perfect timing!
+ok2_US.wav / ok2_UK.wav  ·  Zoe (female host)
+   Nailed it!
+ok3_US.wav / ok3_UK.wav  ·  Kai (male host)
+   That's exactly right!
+ok4_US.wav / ok4_UK.wav  ·  Zoe (female host)
+   Brilliant, keep going!
+ok5_US.wav / ok5_UK.wav  ·  Kai (male host)
+   Time master!
+no0_US.wav / no0_UK.wav  ·  Kai (male host)
+   Not quite. Listen again.
+no1_US.wav / no1_UK.wav  ·  Zoe (female host)
+   Close! Check the time clue.
+no2_US.wav / no2_UK.wav  ·  Kai (male host)
+   Hmm, think about the tense.
+no3_US.wav / no3_UK.wav  ·  Zoe (female host)
+   Almost! Look at the model.
+call_as_US.wav / call_as_UK.wav  ·  Zoe (female host)
+   Now, use the past simple!
+call_ac_US.wav / call_ac_UK.wav  ·  Kai (male host)
+   Now, use the past continuous!
+call_ap_US.wav / call_ap_UK.wav  ·  Zoe (female host)
+   Now, use the past perfect!
+call_apc_US.wav / call_apc_UK.wav  ·  Kai (male host)
+   Now, use the past perfect continuous!
+call_ps_US.wav / call_ps_UK.wav  ·  Zoe (female host)
+   Now, use the present simple!
+call_pc_US.wav / call_pc_UK.wav  ·  Kai (male host)
+   Now, use the present continuous!
+call_pp_US.wav / call_pp_UK.wav  ·  Zoe (female host)
+   Now, use the present perfect!
+call_ppc_US.wav / call_ppc_UK.wav  ·  Kai (male host)
+   Now, use the present perfect continuous!
+call_fs_US.wav / call_fs_UK.wav  ·  Zoe (female host)
+   Now, use the future simple!
+call_fc_US.wav / call_fc_UK.wav  ·  Kai (male host)
+   Now, use the future continuous!
+call_fp_US.wav / call_fp_UK.wav  ·  Zoe (female host)
+   Now, use the future perfect!
+call_fpc_US.wav / call_fpc_UK.wav  ·  Kai (male host)
+   Now, use the future perfect continuous!
+tleft_US.wav / tleft_UK.wav  ·  Zoe (female host)
+   Ten seconds left!
+tup_US.wav / tup_UK.wav  ·  Kai (male host)
+   Time's up! Great effort.
+go_US.wav / go_UK.wav  ·  Zoe (female host)
+   Three, two, one… go!
+gold_US.wav / gold_UK.wav  ·  Kai (male host)
+   Eight tenses! That is gold, time traveller!
+
+======== TENSE NAMES & EXAMPLES ========
+tn_as_US.wav / tn_as_UK.wav  ·  Zoe (female host)
+   Past Simple.
+te_as_0_US.wav / te_as_0_UK.wav  ·  Model voice 1 (young woman)
+   Five years ago, I wanted a completely different life.
+te_as_1_US.wav / te_as_1_UK.wav  ·  Model voice 2 (young man)
+   Did you tell her the truth?
+tn_ac_US.wav / tn_ac_UK.wav  ·  Zoe (female host)
+   Past Continuous.
+te_ac_0_US.wav / te_ac_0_UK.wav  ·  Model voice 1 (young woman)
+   I was walking home when I heard a strange voice.
+te_ac_1_US.wav / te_ac_1_UK.wav  ·  Model voice 2 (young man)
+   At midnight, we were still talking about free will.
+tn_ap_US.wav / tn_ap_UK.wav  ·  Zoe (female host)
+   Past Perfect.
+te_ap_0_US.wav / te_ap_0_UK.wav  ·  Model voice 1 (young woman)
+   When I woke up, the dream had already disappeared.
+te_ap_1_US.wav / te_ap_1_UK.wav  ·  Model voice 2 (young man)
+   I had never felt so free before that day.
+tn_apc_US.wav / tn_apc_UK.wav  ·  Zoe (female host)
+   Past Perfect Continuous.
+te_apc_0_US.wav / te_apc_0_UK.wav  ·  Model voice 1 (young woman)
+   He had been pretending to be someone else for years before anyone noticed.
+te_apc_1_US.wav / te_apc_1_UK.wav  ·  Model voice 2 (young man)
+   We had been waiting for an hour when the bus finally came.
+tn_ps_US.wav / tn_ps_UK.wav  ·  Zoe (female host)
+   Present Simple.
+te_ps_0_US.wav / te_ps_0_UK.wav  ·  Model voice 1 (young woman)
+   I check my phone the moment I wake up.
+te_ps_1_US.wav / te_ps_1_UK.wav  ·  Model voice 2 (young man)
+   She doesn't trust people easily.
+tn_pc_US.wav / tn_pc_UK.wav  ·  Zoe (female host)
+   Present Continuous.
+te_pc_0_US.wav / te_pc_0_UK.wav  ·  Model voice 1 (young woman)
+   These days, I'm trying to be more honest with myself.
+te_pc_1_US.wav / te_pc_1_UK.wav  ·  Model voice 2 (young man)
+   Look! Everyone is staring at their screens.
+tn_pp_US.wav / tn_pp_UK.wav  ·  Zoe (female host)
+   Present Perfect.
+te_pp_0_US.wav / te_pp_0_UK.wav  ·  Model voice 1 (young woman)
+   I've changed a lot since school.
+te_pp_1_US.wav / te_pp_1_UK.wav  ·  Model voice 2 (young man)
+   Have you ever wished you were invisible?
+tn_ppc_US.wav / tn_ppc_UK.wav  ·  Zoe (female host)
+   Present Perfect Continuous.
+te_ppc_0_US.wav / te_ppc_0_UK.wav  ·  Model voice 1 (young woman)
+   I've been thinking about this question all week.
+te_ppc_1_US.wav / te_ppc_1_UK.wav  ·  Model voice 2 (young man)
+   She's been working on her confidence since January.
+tn_fs_US.wav / tn_fs_UK.wav  ·  Zoe (female host)
+   Future Simple.
+te_fs_0_US.wav / te_fs_0_UK.wav  ·  Model voice 1 (young woman)
+   I'll tell you the truth, even if it hurts.
+te_fs_1_US.wav / te_fs_1_UK.wav  ·  Model voice 2 (young man)
+   I think machines will read our minds one day.
+tn_fc_US.wav / tn_fc_UK.wav  ·  Zoe (female host)
+   Future Continuous.
+te_fc_0_US.wav / te_fc_0_UK.wav  ·  Model voice 1 (young woman)
+   This time next year, I'll be living in a different city.
+te_fc_1_US.wav / te_fc_1_UK.wav  ·  Model voice 2 (young man)
+   Don't call at nine. I'll be studying.
+tn_fp_US.wav / tn_fp_UK.wav  ·  Zoe (female host)
+   Future Perfect.
+te_fp_0_US.wav / te_fp_0_UK.wav  ·  Model voice 1 (young woman)
+   By 2035, I'll have finished my degree.
+te_fp_1_US.wav / te_fp_1_UK.wav  ·  Model voice 2 (young man)
+   By the time you arrive, we'll have eaten everything.
+tn_fpc_US.wav / tn_fpc_UK.wav  ·  Zoe (female host)
+   Future Perfect Continuous.
+te_fpc_0_US.wav / te_fpc_0_UK.wav  ·  Model voice 1 (young woman)
+   By June, I'll have been studying English for three years.
+te_fpc_1_US.wav / te_fpc_1_UK.wav  ·  Model voice 2 (young man)
+   Next month, they'll have been working here for a decade.
+
+======== TENSE BUILDER ========
+b0_as_US.wav / b0_as_UK.wav  ·  Model voice 1 (young woman)
+   I worked here.
+b1_as_US.wav / b1_as_UK.wav  ·  Model voice 2 (young man)
+   She learned English.
+b2_as_US.wav / b2_as_UK.wav  ·  Model voice 1 (young woman)
+   They talked about the future.
+b0_ac_US.wav / b0_ac_UK.wav  ·  Model voice 1 (young woman)
+   I was working here.
+b1_ac_US.wav / b1_ac_UK.wav  ·  Model voice 2 (young man)
+   She was learning English.
+b2_ac_US.wav / b2_ac_UK.wav  ·  Model voice 1 (young woman)
+   They were talking about the future.
+b0_ap_US.wav / b0_ap_UK.wav  ·  Model voice 1 (young woman)
+   I had worked here.
+b1_ap_US.wav / b1_ap_UK.wav  ·  Model voice 2 (young man)
+   She had learned English.
+b2_ap_US.wav / b2_ap_UK.wav  ·  Model voice 1 (young woman)
+   They had talked about the future.
+b0_apc_US.wav / b0_apc_UK.wav  ·  Model voice 1 (young woman)
+   I had been working here.
+b1_apc_US.wav / b1_apc_UK.wav  ·  Model voice 2 (young man)
+   She had been learning English.
+b2_apc_US.wav / b2_apc_UK.wav  ·  Model voice 1 (young woman)
+   They had been talking about the future.
+b0_ps_US.wav / b0_ps_UK.wav  ·  Model voice 1 (young woman)
+   I work here.
+b1_ps_US.wav / b1_ps_UK.wav  ·  Model voice 2 (young man)
+   She learns English.
+b2_ps_US.wav / b2_ps_UK.wav  ·  Model voice 1 (young woman)
+   They talk about the future.
+b0_pc_US.wav / b0_pc_UK.wav  ·  Model voice 1 (young woman)
+   I am working here.
+b1_pc_US.wav / b1_pc_UK.wav  ·  Model voice 2 (young man)
+   She is learning English.
+b2_pc_US.wav / b2_pc_UK.wav  ·  Model voice 1 (young woman)
+   They are talking about the future.
+b0_pp_US.wav / b0_pp_UK.wav  ·  Model voice 1 (young woman)
+   I have worked here.
+b1_pp_US.wav / b1_pp_UK.wav  ·  Model voice 2 (young man)
+   She has learned English.
+b2_pp_US.wav / b2_pp_UK.wav  ·  Model voice 1 (young woman)
+   They have talked about the future.
+b0_ppc_US.wav / b0_ppc_UK.wav  ·  Model voice 1 (young woman)
+   I have been working here.
+b1_ppc_US.wav / b1_ppc_UK.wav  ·  Model voice 2 (young man)
+   She has been learning English.
+b2_ppc_US.wav / b2_ppc_UK.wav  ·  Model voice 1 (young woman)
+   They have been talking about the future.
+b0_fs_US.wav / b0_fs_UK.wav  ·  Model voice 1 (young woman)
+   I will work here.
+b1_fs_US.wav / b1_fs_UK.wav  ·  Model voice 2 (young man)
+   She will learn English.
+b2_fs_US.wav / b2_fs_UK.wav  ·  Model voice 1 (young woman)
+   They will talk about the future.
+b0_fc_US.wav / b0_fc_UK.wav  ·  Model voice 1 (young woman)
+   I will be working here.
+b1_fc_US.wav / b1_fc_UK.wav  ·  Model voice 2 (young man)
+   She will be learning English.
+b2_fc_US.wav / b2_fc_UK.wav  ·  Model voice 1 (young woman)
+   They will be talking about the future.
+b0_fp_US.wav / b0_fp_UK.wav  ·  Model voice 1 (young woman)
+   I will have worked here.
+b1_fp_US.wav / b1_fp_UK.wav  ·  Model voice 2 (young man)
+   She will have learned English.
+b2_fp_US.wav / b2_fp_UK.wav  ·  Model voice 1 (young woman)
+   They will have talked about the future.
+b0_fpc_US.wav / b0_fpc_UK.wav  ·  Model voice 1 (young woman)
+   I will have been working here.
+b1_fpc_US.wav / b1_fpc_UK.wav  ·  Model voice 2 (young man)
+   She will have been learning English.
+b2_fpc_US.wav / b2_fpc_UK.wav  ·  Model voice 1 (young woman)
+   They will have been talking about the future.
+
+======== TIME DETECTIVE ========
+dt0_US.wav / dt0_UK.wav  ·  Model voice 1 (young woman)
+   I've never told anyone my biggest secret.
+dt1_US.wav / dt1_UK.wav  ·  Model voice 2 (young man)
+   At midnight, I was still scrolling through my phone.
+dt2_US.wav / dt2_UK.wav  ·  Model voice 1 (young woman)
+   By the end of the year, I'll have been living here for a decade.
+dt3_US.wav / dt3_UK.wav  ·  Model voice 2 (young man)
+   My brother never tells lies, not even small ones.
+dt4_US.wav / dt4_UK.wav  ·  Model voice 1 (young woman)
+   I had never felt so free before.
+dt5_US.wav / dt5_UK.wav  ·  Model voice 2 (young man)
+   This time tomorrow, I'll be flying to Istanbul.
+dt6_US.wav / dt6_UK.wav  ·  Model voice 1 (young woman)
+   I've been trying to break this habit for months.
+dt7_US.wav / dt7_UK.wav  ·  Model voice 2 (young man)
+   Last night, I dreamed about a different version of myself.
+dt8_US.wav / dt8_UK.wav  ·  Model voice 1 (young woman)
+   Right now, millions of people are pretending to be happy online.
+dt9_US.wav / dt9_UK.wav  ·  Model voice 2 (young man)
+   By next summer, I'll have saved enough money to travel.
+dt10_US.wav / dt10_UK.wav  ·  Model voice 1 (young woman)
+   She had been feeling lonely for a long time.
+dt11_US.wav / dt11_UK.wav  ·  Model voice 2 (young man)
+   Don't worry, I'll keep your secret.
+dt12_US.wav / dt12_UK.wav  ·  Model voice 1 (young woman)
+   What were you doing at midnight?
+dt13_US.wav / dt13_UK.wav  ·  Model voice 2 (young man)
+   Has your phone ever surprised you?
+dt14_US.wav / dt14_UK.wav  ·  Model voice 1 (young woman)
+   Do you really control your habits?
+dt15_US.wav / dt15_UK.wav  ·  Model voice 2 (young man)
+   By 2050, scientists will have solved this mystery.
+
+======== SHIFTER & TIME JUMP ========
+sh0_US.wav / sh0_UK.wav  ·  Model voice 2 (young man)
+   I check my phone every morning.
+sh1_US.wav / sh1_UK.wav  ·  Model voice 1 (young woman)
+   These days, I'm trying to be more honest.
+sh2_US.wav / sh2_UK.wav  ·  Model voice 2 (young man)
+   I've never lied to my best friend.
+sh3_US.wav / sh3_UK.wav  ·  Model voice 1 (young woman)
+   I've been thinking about my future all week.
+sh4_US.wav / sh4_UK.wav  ·  Model voice 2 (young man)
+   I made a big decision last year.
+sh5_US.wav / sh5_UK.wav  ·  Model voice 1 (young woman)
+   I was walking home when I heard a strange voice.
+sh6_US.wav / sh6_UK.wav  ·  Model voice 2 (young man)
+   The film had already started by the time we arrived.
+sh7_US.wav / sh7_UK.wav  ·  Model voice 1 (young woman)
+   She had been pretending to be happy for months before she told the truth.
+sh8_US.wav / sh8_UK.wav  ·  Model voice 2 (young man)
+   I promise I'll tell you the truth.
+sh9_US.wav / sh9_UK.wav  ·  Model voice 1 (young woman)
+   This time next year, I'll be living in another city.
+sh10_US.wav / sh10_UK.wav  ·  Model voice 2 (young man)
+   By 2030, I'll have finished my degree.
+sh11_US.wav / sh11_UK.wav  ·  Model voice 1 (young woman)
+   By June, I'll have been studying English for three years.
+jp0_US.wav / jp0_UK.wav  ·  Kai (male host)
+   I ask myself big questions every day.
+jp1_US.wav / jp1_UK.wav  ·  Kai (male host)
+   I'm asking myself big questions right now.
+jp2_US.wav / jp2_UK.wav  ·  Kai (male host)
+   I've asked myself big questions many times.
+jp3_US.wav / jp3_UK.wav  ·  Kai (male host)
+   I've been asking myself big questions all morning.
+jp4_US.wav / jp4_UK.wav  ·  Kai (male host)
+   I asked myself big questions yesterday.
+jp5_US.wav / jp5_UK.wav  ·  Kai (male host)
+   I was asking myself big questions when you called.
+jp6_US.wav / jp6_UK.wav  ·  Kai (male host)
+   I had asked myself big questions before I met you.
+jp7_US.wav / jp7_UK.wav  ·  Kai (male host)
+   I had been asking myself big questions for hours before I fell asleep.
+jp8_US.wav / jp8_UK.wav  ·  Kai (male host)
+   I'll ask myself big questions tomorrow.
+jp9_US.wav / jp9_UK.wav  ·  Kai (male host)
+   This time tomorrow, I'll be asking myself big questions.
+jp10_US.wav / jp10_UK.wav  ·  Kai (male host)
+   By the end of this lesson, I'll have asked myself big questions.
+jp11_US.wav / jp11_UK.wav  ·  Kai (male host)
+   By nine o'clock, I'll have been asking myself big questions for an hour.
+
+======== ERROR CLINIC (er = wrong on purpose, ef = healthy) ========
+er0_US.wav / er0_UK.wav  ·  Model voice 2 (young man)
+   I am living in Basra since I was born.
+ef0_US.wav / ef0_UK.wav  ·  Model voice 1 (young woman)
+   I have been living in Basra since I was born.
+er1_US.wav / er1_UK.wav  ·  Model voice 2 (young man)
+   I have seen that film last week.
+ef1_US.wav / ef1_UK.wav  ·  Model voice 1 (young woman)
+   I saw that film last week.
+er2_US.wav / er2_UK.wav  ·  Model voice 2 (young man)
+   When I arrived, the class already started.
+ef2_US.wav / ef2_UK.wav  ·  Model voice 1 (young woman)
+   When I arrived, the class had already started.
+er3_US.wav / er3_UK.wav  ·  Model voice 2 (young man)
+   I will call you when I will finish.
+ef3_US.wav / ef3_UK.wav  ·  Model voice 1 (young woman)
+   I will call you when I finish.
+er4_US.wav / er4_UK.wav  ·  Model voice 2 (young man)
+   She is knowing the answer.
+ef4_US.wav / ef4_UK.wav  ·  Model voice 1 (young woman)
+   She knows the answer.
+er5_US.wav / er5_UK.wav  ·  Model voice 2 (young man)
+   How long do you know him?
+ef5_US.wav / ef5_UK.wav  ·  Model voice 1 (young woman)
+   How long have you known him?
+er6_US.wav / er6_UK.wav  ·  Model voice 2 (young man)
+   I was study when you called.
+ef6_US.wav / ef6_UK.wav  ·  Model voice 1 (young woman)
+   I was studying when you called.
+er7_US.wav / er7_UK.wav  ·  Model voice 2 (young man)
+   This time tomorrow, I will lie on the beach.
+ef7_US.wav / ef7_UK.wav  ·  Model voice 1 (young woman)
+   This time tomorrow, I will be lying on the beach.
+er8_US.wav / er8_UK.wav  ·  Model voice 2 (young man)
+   By 2030, I will finish my degree.
+ef8_US.wav / ef8_UK.wav  ·  Model voice 1 (young woman)
+   By 2030, I will have finished my degree.
+er9_US.wav / er9_UK.wav  ·  Model voice 2 (young man)
+   He don't trust his phone.
+ef9_US.wav / ef9_UK.wav  ·  Model voice 1 (young woman)
+   He doesn't trust his phone.
+er10_US.wav / er10_UK.wav  ·  Model voice 2 (young man)
+   I am agree with you.
+ef10_US.wav / ef10_UK.wav  ·  Model voice 1 (young woman)
+   I agree with you.
+er11_US.wav / er11_UK.wav  ·  Model voice 2 (young man)
+   We have been knowing each other for ten years.
+ef11_US.wav / ef11_UK.wav  ·  Model voice 1 (young woman)
+   We have known each other for ten years.
+er12_US.wav / er12_UK.wav  ·  Model voice 2 (young man)
+   I didn't went to the party.
+ef12_US.wav / ef12_UK.wav  ·  Model voice 1 (young woman)
+   I didn't go to the party.
+er13_US.wav / er13_UK.wav  ·  Model voice 2 (young man)
+   By the time she called, I had been finished my work.
+ef13_US.wav / ef13_UK.wav  ·  Model voice 1 (young woman)
+   By the time she called, I had finished my work.
+
+======== THE MIRROR ========
+mq0_US.wav / mq0_UK.wav  ·  Kai (male host)
+   Are you still the same person you were five years ago?
+ma0_US.wav / ma0_UK.wav  ·  Model voice 1 (young woman)
+   Honestly, no. Five years ago, I was shy, and I hated speaking in public. Since then, I've changed a lot. Lately, I've been working on my confidence, and now I enjoy meeting new people.
+mq1_US.wav / mq1_UK.wav  ·  Kai (male host)
+   Are your habits controlling your life, or are you in control?
+ma1_US.wav / ma1_UK.wav  ·  Model voice 2 (young man)
+   I think my habits control me a little. Every morning, I check my phone before I even get up. At the moment, I'm trying to stop that. I've already deleted two apps, and for a month, I've been reading before bed instead.
+mq2_US.wav / mq2_UK.wav  ·  Kai (male host)
+   What kind of habits have shaped who you are today?
+ma2_US.wav / ma2_UK.wav  ·  Model voice 1 (young woman)
+   Reading has shaped who I am today. When I was growing up, my father read to me every night. I was reading a novel when I realized I wanted to become a teacher. Before I turned eighteen, I had read over a hundred books.
+mq3_US.wav / mq3_UK.wav  ·  Kai (male host)
+   Are you honest with yourself when you talk to yourself?
+ma3_US.wav / ma3_UK.wav  ·  Model voice 2 (young man)
+   Not always. I usually tell myself that everything is fine. But this year, I'm learning to be more honest. Last month, I admitted a mistake to myself, and I've felt lighter ever since.
+mq4_US.wav / mq4_UK.wav  ·  Kai (male host)
+   How do you want to be remembered?
+ma4_US.wav / ma4_UK.wav  ·  Model voice 1 (young woman)
+   I hope people will remember me as someone kind. In twenty years, I'll be teaching young people. By then, I'll have helped thousands of students. And by 2050, I'll have been working with young people for almost thirty years.
+mq5_US.wav / mq5_UK.wav  ·  Kai (male host)
+   Are you trying to be normal, or something different?
+ma5_US.wav / ma5_UK.wav  ·  Model voice 2 (young man)
+   I'm trying to be myself, not normal. In school, I copied my friends all the time. Now I wear what I like, and I say what I think. I'm sure I'll keep growing in my own way.
+
+======== STORY MACHINE ========
+wq_past_US.wav / wq_past_UK.wav  ·  Zoe (female host)
+   What if you woke up in someone else's body yesterday?
+wm_past_US.wav / wm_past_UK.wav  ·  Kai (male host)
+   Yesterday, I woke up in my grandfather's body. I was lying in his old bed, and the radio was playing. I had never felt so tired! He had been working in the garden all week, and now I knew why his back hurt.
+wq_present_US.wav / wq_present_UK.wav  ·  Zoe (female host)
+   What if you were invisible for a day, and it is happening right now?
+wm_present_US.wav / wm_present_UK.wav  ·  Zoe (female host)
+   Hi, it's me, and I'm invisible right now! I'm standing in the middle of the market. People usually notice me, but today, nobody does. I've just taken a free falafel… just kidding, I've paid for it! And I've been following a cat for ten minutes.
+wq_future_US.wav / wq_future_UK.wav  ·  Zoe (female host)
+   What if you met yourself from the year 2040?
+wm_future_US.wav / wm_future_UK.wav  ·  Kai (male host)
+   Hi, I'm you, from 2040. Don't panic! Tomorrow, you'll make an important decision. This time next year, you'll be living abroad. By 2030, you'll have learned three languages. And by 2040, you'll have been teaching for fifteen years.
+
+======== TENSE ARENA QUESTIONS ========
+aq0_0_US.wav / aq0_0_UK.wav  ·  Zoe (female host)
+   What if life is actually a simulation? Would you want to know?
+aq0_1_US.wav / aq0_1_UK.wav  ·  Kai (male host)
+   What if you could erase one memory? What would you choose?
+aq0_2_US.wav / aq0_2_UK.wav  ·  Zoe (female host)
+   What if you woke up in someone else's body tomorrow?
+aq0_3_US.wav / aq0_3_UK.wav  ·  Kai (male host)
+   What if you could become invisible for a day? What would you do first?
+aq0_4_US.wav / aq0_4_UK.wav  ·  Zoe (female host)
+   What if you could read people's minds? Would you use that power?
+aq0_5_US.wav / aq0_5_UK.wav  ·  Kai (male host)
+   What if you could live forever? Would it be a gift or a curse?
+aq0_6_US.wav / aq0_6_UK.wav  ·  Zoe (female host)
+   What if you met another version of yourself? What would you ask them?
+aq0_7_US.wav / aq0_7_UK.wav  ·  Kai (male host)
+   What if your phone knew everything about you? Would that scare you?
+aq0_8_US.wav / aq0_8_UK.wav  ·  Zoe (female host)
+   What if free will is just an illusion? Does anything really matter?
+aq1_0_US.wav / aq1_0_UK.wav  ·  Kai (male host)
+   Would you lie to protect someone's feelings?
+aq1_1_US.wav / aq1_1_UK.wav  ·  Zoe (female host)
+   Would you break the law to help a close friend?
+aq1_2_US.wav / aq1_2_UK.wav  ·  Kai (male host)
+   Would you always tell the truth, even if it hurts people?
+aq1_3_US.wav / aq1_3_UK.wav  ·  Zoe (female host)
+   Would you pretend to be someone else to fit in?
+aq1_4_US.wav / aq1_4_UK.wav  ·  Kai (male host)
+   Would you choose happiness over success?
+aq1_5_US.wav / aq1_5_UK.wav  ·  Zoe (female host)
+   Would you rather regret something you did or something you didn't do?
+aq2_0_US.wav / aq2_0_UK.wav  ·  Zoe (female host)
+   Are you still the same person you were five years ago?
+aq2_1_US.wav / aq2_1_UK.wav  ·  Kai (male host)
+   Are your habits controlling your life, or are you in control?
+aq2_2_US.wav / aq2_2_UK.wav  ·  Zoe (female host)
+   Are you honest with yourself when you talk to yourself?
+aq2_3_US.wav / aq2_3_UK.wav  ·  Kai (male host)
+   Are you trying to be normal, or something different?
+aq3_0_US.wav / aq3_0_UK.wav  ·  Kai (male host)
+   Is being too honest a good or a bad thing?
+aq3_1_US.wav / aq3_1_UK.wav  ·  Zoe (female host)
+   Is privacy really dead in today's world?
+aq3_2_US.wav / aq3_2_UK.wav  ·  Kai (male host)
+   Do small things really have a big impact on your mood?
+aq3_3_US.wav / aq3_3_UK.wav  ·  Zoe (female host)
+   Does fear help people grow, or hold them back?
+aq3_4_US.wav / aq3_4_UK.wav  ·  Kai (male host)
+   Is being normal useless in today's society?
+aq4_0_US.wav / aq4_0_UK.wav  ·  Zoe (female host)
+   How do you want to be remembered?
+aq4_1_US.wav / aq4_1_UK.wav  ·  Kai (male host)
+   What matters more in life: happiness or success?
+aq4_2_US.wav / aq4_2_UK.wav  ·  Zoe (female host)
+   Which is worse: regret from action, or from inaction?
+aq4_3_US.wav / aq4_3_UK.wav  ·  Kai (male host)
+   What kind of habits have shaped who you are today?
+aq5_0_US.wav / aq5_0_UK.wav  ·  Kai (male host)
+   Your friend asks you to lie for them. What do you say?
+aq5_1_US.wav / aq5_1_UK.wav  ·  Zoe (female host)
+   You discover a way to erase painful memories. Do you tell others?
+aq5_2_US.wav / aq5_2_UK.wav  ·  Kai (male host)
+   You realize someone is pretending to fit in. Do you confront them?
+aq5_3_US.wav / aq5_3_UK.wav  ·  Zoe (female host)
+   You accidentally hear someone's thoughts. What do you do next?
