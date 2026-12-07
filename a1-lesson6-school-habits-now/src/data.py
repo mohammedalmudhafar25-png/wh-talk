@@ -111,14 +111,13 @@ WARMX = [["am / is / are", ["am", "is", "are", "i'm"]], ["a verb + ing", ["ING"]
 
 # ---------- recess game cards ----------
 RECESS = {
- "now": ["Look around the class. Say what two people are doing right now.", "What is your teacher doing now?", "What are you doing right now? Say two things.", "Look at the street picture. What is the man on the bike doing?"],
- "plan": ["What are you doing after school today?", "What are you doing tomorrow morning?", "What are you planning to do this weekend?", "Where are you going tonight?"],
- "opinion": ["Your friend says: “Let's watch a movie tonight.” Answer with sounds.", "Look at your friend's bag. Use looks.", "Your classmate is very quiet today. Use seems.", "The teacher says: “We have a test tomorrow.” Answer with sounds."],
- "prefix": ["Say the opposite of happy, then use it in a sentence.", "Say the opposite of possible, in a sentence.", "Say the opposite of agree, in a sentence.", "Say the opposite of legal, in a sentence.", "Say the opposite of correct, in a sentence.", "Say the opposite of polite, in a sentence."],
- "especially": ["I like food, especially … Finish the sentence!", "I love sports, especially … Finish the sentence!", "I enjoy school, especially … Finish the sentence!", "I like movies, especially … Finish the sentence!"],
+ "rather": ["Would you rather live in a big city or in a small village? Why?", "Would you rather have a cat or a dog? Why?", "Would you rather travel by plane or by train? Why?", "Would you rather be very rich or very famous? Why?", "Would you rather eat only pizza or only rice for one week? Why?"],
+ "story": ["Tell us about your best holiday. Where did you go, and what did you do?", "What was your favorite toy when you were a child? Describe it.", "Tell us about something funny that happened to you.", "What was the last gift you got? Who gave it to you?", "Tell us about the best meal you ever ate. Where was it?"],
+ "imagine": ["You find a magic lamp. What are your three wishes?", "You can be an animal for one day. Which animal do you want to be, and why?", "You can meet any famous person. Who do you want to meet, and what do you ask?", "You can visit any country tomorrow. Where do you want to go, and why?", "You have one million dinars. What do you want to buy first, and why?"],
+ "fav": ["What is your favorite season? Why do you like it?", "What is your favorite app on your phone? What do you do with it?", "Who is your favorite singer or actor? Why do you like them?", "What is the best place in your city? Why?", "What is your favorite food to eat with your friends?"],
+ "you": ["Describe your best friend. What does he or she look like?", "What three things are always in your bag?", "What makes you laugh?", "What do you usually do on Friday?", "What is something you can do very well?"],
 }
-RECESS_KEY = {"now": ["ING"], "plan": ["ING", "going", "planning", "tomorrow", "tonight", "after school", "weekend"], "opinion": ["sounds", "looks", "seems", "look", "sound", "seem"],
- "prefix": ["unhappy", "impossible", "disagree", "illegal", "incorrect", "impolite"], "especially": ["especially"]}
+RECESS_TIP = {"rather": "I'd rather … because …", "story": "Last year, I went … It was …", "imagine": "I want to … because …", "fav": "My favorite … is … because …", "you": "My best friend is … / I always …"}
 
 STARTER = O['starter']
 CANDO = [c for c in O['cando'] if 'ever' not in c]

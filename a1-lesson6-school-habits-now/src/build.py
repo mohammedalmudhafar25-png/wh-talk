@@ -13,7 +13,7 @@ def gem(k):
 files=[f for f in sorted(glob.glob(H+'/audio/*.mp3')) if os.path.basename(f)[:-4].rsplit('_',1)[0] in keep]+[f for f in sorted(glob.glob(H+'/real/*.mp3')) if not f.endswith('/rc.mp3')]
 for f in files:
     k=os.path.basename(f)[:-4];f=gem(k) or f;aud[k]='data:audio/mpeg;base64,'+b64(f);Dd[k]=round(dur(f),2)
-names=['HOSTS','PERIODS','DIAL','DIAL_AR','REACT','NARR','DLG','GLOSS','WORDEX','WHO','QUIZ','QKEY','PCFORMS','ING','INGUSE','BUILDER','NOWPLAN','EX4','MOVIES','DICT','SENSES','EX1','ESPC','ESPCL','EX2','OPIN','PICGAPS','PICBANK','HOT','CAFE','PREFIX','PW','EX3','WKTEXT','WKA','WKB','WKWHO','TALK1','TALK2','WARM','RECESS','RECESS_KEY','STARTER','CANDO']
+names=['HOSTS','PERIODS','DIAL','DIAL_AR','REACT','NARR','DLG','GLOSS','WORDEX','WHO','QUIZ','QKEY','PCFORMS','ING','INGUSE','BUILDER','NOWPLAN','EX4','MOVIES','DICT','SENSES','EX1','ESPC','ESPCL','EX2','OPIN','PICGAPS','PICBANK','HOT','CAFE','PREFIX','PW','EX3','WKTEXT','WKA','WKB','WKWHO','TALK1','TALK2','WARM','RECESS','RECESS_TIP','STARTER','CANDO']
 dat={k:getattr(data,k) for k in names}
 dat['IMG']={k:'data:image/webp;base64,'+b64(f'/home/claude/l6/media/i/{k}.webp') for k in ['cover','class','phone','city','cafe','bye','rory','cherry']}
 eng=open(H+'/engine.js',encoding='utf-8').read()
