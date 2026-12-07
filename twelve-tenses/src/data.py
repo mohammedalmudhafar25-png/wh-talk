@@ -5,7 +5,7 @@
 HOSTS = {'A': 'Zoe', 'B': 'Kai'}
 
 # grid order: rows = time (past, present, future), cols = aspect
-TIMES = [['a', 'Past', 'الماضي'], ['p', 'Present', 'المضارع'], ['f', 'Future', 'المستقبل']]
+TIMES = [['a', 'Past', 'الماضي'], ['p', 'Present', 'الحاضر'], ['f', 'Future', 'المستقبل']]
 ASPECTS = [
     ['s', 'Simple', 'the whole action: a fact, a habit, a complete event', 'الحدث كاملًا: حقيقة أو عادة أو حدث مكتمل'],
     ['c', 'Continuous', 'in the middle of the action at a moment', 'في منتصف الحدث عند لحظة معيّنة'],
@@ -33,14 +33,14 @@ T = {
          'للمدة: حدث بدأ في الماضي وما زال مستمرًا حتى الآن.'],
  'as':  ['Past Simple', 'الماضي البسيط', 'V2 · did + V1', 'a finished action at a finished time',
          ['yesterday', 'last night', 'ago', 'in 2020', 'when I was a child'],
-         'Five years ago, I wanted a completely different life.', 'Did you tell her the truth?',
+         'Five years ago, I wanted a completely different life.', 'Did you tell her the truth yesterday?',
          'حدث انتهى في وقت منتهٍ في الماضي.'],
  'ac':  ['Past Continuous', 'الماضي المستمر', 'was/were + V-ing', 'in progress at a past moment; background of a story',
          ['while', 'when', 'at midnight', 'at that moment', 'all evening'],
          'I was walking home when I heard a strange voice.', 'At midnight, we were still talking about free will.',
          'حدث كان مستمرًا في لحظة في الماضي، وخلفية للقصة.'],
  'ap':  ['Past Perfect', 'الماضي التام', 'had + V3', 'the earlier past: before another past point',
-         ['before', 'by the time', 'already', 'never… before', 'after'],
+         ['before', 'by the time', 'already', 'never… before', 'when… already'],
          'When I woke up, the dream had already disappeared.', 'I had never felt so free before that day.',
          'الماضي الأسبق: حدث وقع قبل حدث آخر في الماضي.'],
  'apc': ['Past Perfect Continuous', 'الماضي التام المستمر', 'had + been + V-ing', 'how long an action continued up to a past point',
@@ -99,17 +99,18 @@ DETECT = [
     ['ac',  'At midnight, I was still scrolling through my phone.', 'was still scrolling', 'At midnight'],
     ['fpc', "By the end of the year, I'll have been living here for a decade.", "'ll have been living", 'By… for'],
     ['ps',  'My brother never tells lies, not even small ones.', 'tells', 'never'],
-    ['ap',  'I had never felt so free before.', 'had never felt', 'before'],
+    ['ap',  'I had never felt so free before that day.', 'had never felt', 'before that day'],
     ['fc',  "This time tomorrow, I'll be flying to Istanbul.", "'ll be flying", 'This time tomorrow'],
     ['ppc', "I've been trying to break this habit for months.", "'ve been trying", 'for months'],
     ['as',  'Last night, I dreamed about a different version of myself.', 'dreamed', 'Last night'],
     ['pc',  'Right now, millions of people are pretending to be happy online.', 'are pretending', 'Right now'],
     ['fp',  "By next summer, I'll have saved enough money to travel.", "'ll have saved", 'By next summer'],
-    ['apc', 'She had been feeling lonely for a long time.', 'had been feeling', 'for a long time'],
-    ['fs',  "Don't worry, I'll keep your secret.", "'ll keep", 'promise / decision'],
+    ['apc', 'She had been feeling lonely for a long time before she moved here.', 'had been feeling', 'for a long time before…'],
+    ['fs',  "Don't worry, I'll keep your secret.", "'ll keep", "I'll (a promise)"],
     ['ac',  'What were you doing at midnight?', 'were… doing', 'at midnight'],
     ['pp',  'Has your phone ever surprised you?', 'Has… ever surprised', 'ever'],
-    ['ps',  'Do you really control your habits?', 'Do… control', 'habits'],
+    ['ps',  'Do you really control your habits?', 'Do… control', 'Do… (a habit)'],
+    ['as',  'I lost my keys two days ago.', 'lost', 'two days ago'],
     ['fp',  'By 2050, scientists will have solved this mystery.', 'will have solved', 'By 2050'],
 ]
 
@@ -141,7 +142,7 @@ JUMP = [
     ['apc', 'for hours, before I fell asleep', 'I had been asking myself big questions for hours before I fell asleep.'],
     ['fs',  'tomorrow', "I'll ask myself big questions tomorrow."],
     ['fc',  'this time tomorrow', "This time tomorrow, I'll be asking myself big questions."],
-    ['fp',  'by the end of this lesson', "By the end of this lesson, I'll have asked myself big questions."],
+    ['fp',  'by the end of this lesson', "By the end of this lesson, I'll have asked myself ten big questions."],
     ['fpc', 'by nine o\'clock, for an hour', "By nine o'clock, I'll have been asking myself big questions for an hour."],
 ]
 
@@ -151,33 +152,59 @@ ERRORS = [
      'With "since", connect the past to now: present perfect (continuous).', 'مع since نستخدم المضارع التام (المستمر): الحدث بدأ في الماضي ومستمر حتى الآن.'],
     ['I have seen that film last week.', 'have seen', ['I saw that film last week.'], ['as'],
      '"Last week" is a finished time, so use the past simple.', 'مع زمن منتهٍ مثل last week نستخدم الماضي البسيط وليس المضارع التام.'],
-    ['When I arrived, the class already started.', 'already started', ['When I arrived, the class had already started.'], ['ap'],
+    ['By the time I arrived, the class already started.', 'already started', ['By the time I arrived, the class had already started.', 'By the time I arrived, the class had started already.', 'By the time I arrived, the class had already begun.'], ['ap'],
      'The class started before I arrived: the earlier past needs the past perfect.', 'الحدث الأسبق في الماضي يأخذ الماضي التام: had + V3.'],
-    ['I will call you when I will finish.', 'when I will finish', ['I will call you when I finish.'], ['fs'],
+    ['I will call you when I will finish.', 'will finish', ['I will call you when I finish.', 'I will call you as soon as I finish.', 'I will call you once I finish.', 'I will call you when I have finished.'], ['fs'],
      'After "when" about the future, use the present simple, not "will".', 'بعد when عن المستقبل نستخدم المضارع البسيط وليس will.'],
     ['She is knowing the answer.', 'is knowing', ['She knows the answer.'], ['ps'],
-     '"Know" is a state verb, so it does not take -ing.', 'أفعال الحالة مثل know لا تأتي بصيغة ing.'],
+     '"Know" is a state verb, so it does not take -ing.', 'أفعال الحالة مثل know لا تأتي عادةً بصيغة ing.'],
     ['How long do you know him?', 'do you know', ['How long have you known him?'], ['pp'],
      '"How long" up to now needs the present perfect.', 'السؤال عن المدة حتى الآن بـ How long يحتاج المضارع التام.'],
     ['I was study when you called.', 'was study', ['I was studying when you called.'], ['ac'],
      'Past continuous = was/were + verb-ing.', 'الماضي المستمر = was/were + الفعل مع ing.'],
     ['This time tomorrow, I will lie on the beach.', 'will lie', ['This time tomorrow, I will be lying on the beach.'], ['fc'],
-     'In progress at a future moment: will be + verb-ing.', 'حدث مستمر في لحظة محددة في المستقبل: will be + ing.'],
-    ['By 2030, I will finish my degree.', 'will finish', ['By 2030, I will have finished my degree.'], ['fp'],
-     '"By + future time" means finished before that point: will have + V3.', 'By مع وقت مستقبلي تعني أن الحدث سيكتمل قبله: will have + V3.'],
-    ["He don't trust his phone.", "don't", ["He doesn't trust his phone."], ['ps'],
-     'With he/she/it, use "doesn\'t".', "مع he/she/it نستخدم doesn't."],
-    ['I am agree with you.', 'am agree', ['I agree with you.'], ['ps'],
-     '"Agree" is already a verb, so there is no "am".', 'agree فعل، فلا نضع قبله am.'],
-    ['We have been knowing each other for ten years.', 'have been knowing', ['We have known each other for ten years.'], ['pp'],
-     'State verbs stay simple, even in perfect tenses.', 'أفعال الحالة تبقى بالصيغة البسيطة حتى في الأزمنة التامة.'],
-    ["I didn't went to the party.", "didn't went", ["I didn't go to the party."], ['as'],
+     '"Will lie" is grammatical, but "this time tomorrow" means in progress at that moment: will be + verb-ing.', 'will lie صحيحة نحويًا، لكن This time tomorrow تعني حدثًا مستمرًا في تلك اللحظة، فنستخدم will be + ing.'],
+    ['By the time you arrive, I will finish cooking.', 'will finish', ['By the time you arrive, I will have finished cooking.'], ['fp'],
+     '"By the time…" in the future means finished before that point: will have + V3.', 'By the time مع المستقبل تعني أن الحدث سيكتمل قبل تلك النقطة: will have + V3.'],
+    ['I was cooking when the phone has rung.', 'has rung', ['I was cooking when the phone rang.'], ['as', 'ac'],
+     'The short action that interrupts a longer past action is in the past simple.', 'الحدث القصير الذي قاطع حدثًا أطول في الماضي يأتي بالماضي البسيط.'],
+    ['I have been waiting here since two hours.', 'since', ['I have been waiting here for two hours.'], ['ppc'],
+     'Use "for" with a length of time and "since" with a starting point.', 'نستخدم for مع مقدار المدة، وsince مع نقطة البداية.'],
+    ['By next June, I will be working here for five years.', 'will be working', ['By next June, I will have been working here for five years.'], ['fpc'],
+     '"By + future point" with "for + duration" needs the future perfect continuous: will have been + verb-ing.', 'By مع نقطة مستقبلية وfor مع مدة يحتاجان المستقبل التام المستمر: will have been + ing.'],
+    ["I didn't went to the party.", 'went', ["I didn't go to the party."], ['as'],
      'After "didn\'t", use the base verb.', "بعد didn't نستخدم الفعل في صيغته الأساسية."],
-    ['By the time she called, I had been finished my work.', 'had been finished', ['By the time she called, I had finished my work.'], ['ap'],
+    ['By the time she called, I had been finished my work.', 'been', ['By the time she called, I had finished my work.'], ['ap'],
      'A finished action before a past point: had + V3, with no "been".', 'حدث مكتمل قبل نقطة في الماضي: had + V3 بدون been.'],
 ]
 
 # Stop 5 · The Mirror: [question, targets, starters, model answer, role]
+# v2 step paths (icon, label, skill) and step voice lines
+STEPS = {
+    'm1': [['ear', 'The secret', 'LISTEN'], ['grid', '12 cards', 'LISTEN'], ['blocks', 'Build it', 'LEARN'], ['mic', 'Say them', 'SPEAK'], ['pen', 'Dictation', 'WRITE']],
+    'm2': [['bulb', 'Fingerprints', 'LEARN'], ['ear', 'Solve cases', 'LISTEN · SPEAK · WRITE'], ['trophy', 'Report', 'REVIEW']],
+    'm3': [['bulb', 'Clue lab', 'LEARN'], ['mic', 'Shift it', 'SPEAK'], ['pen', 'Write it', 'WRITE'], ['clock', 'Time Jump', 'CHALLENGE']],
+    'm4': [['ear', 'Diagnose', 'LISTEN'], ['mic', 'Cure it', 'SPEAK'], ['pen', 'Prescription', 'WRITE']],
+    'm5': [['ear', 'Listen', 'LISTEN'], ['bulb', 'Plan', 'THINK'], ['mic', 'Speak', 'SPEAK'], ['pen', 'Write', 'WRITE']],
+    'm6': [['ear', 'The story', 'LISTEN'], ['dice', 'Tell it', 'SPEAK'], ['pen', 'The ending', 'WRITE']],
+    'm7': [['dice', 'Question', 'LISTEN'], ['bulb', 'Plan', 'THINK'], ['mic', 'Debate', 'SPEAK'], ['pen', 'Write', 'WRITE']],
+}
+SP = {
+    'm1': [['A', 'Step one. Choose a time, then choose how you see the action, and watch the tense appear.'], ['B', 'Step two. Open the twelve cards and listen to every example.'], ['A', 'Step three. Build the tenses yourself, block by block. Remember: the first verb shows the time!'], ['B', 'Step four. Your turn to speak! Say one example for every tense.'], ['A', 'Step five. Dictation time! Listen carefully and write exactly what you hear.']],
+    'm2': [['B', 'Step one. Every tense leaves fingerprints: the helper verbs. Listen for them!'], ['A', 'Step two. Solve the cases: catch the tense, echo the sentence, then write it.'], ['B', "Case closed! Here's your detective report."]],
+    'm3': [['A', 'Step one. Time clues tell you which tense to use. Match each clue to its tense.'], ['B', 'Step two. Shift it! Say the full sentence in the right tense.'], ['A', 'Step three. Now write it. Every word, every ending.'], ['B', 'Final step: Time Jump! Twelve tenses against the clock. Ready?']],
+    'm4': [['A', "Step one. Listen to the patient and find what's wrong."], ['B', 'Step two. Say the healthy sentence out loud.'], ['A', 'Step three. Write the prescription: the correct sentence.']],
+    'm5': [['B', 'Step one. Listen to the question, then hear how a friend answers it.'], ['A', 'Step two. Plan your answer. Pick your starters and think for thirty seconds.'], ['B', 'Step three. Speak! Try to light up all four target tenses.'], ['A', 'Step four. Write your answer. The coach checks your tenses as you type.']],
+    'm6': [['A', 'Step one. Listen to how the story begins, and notice the tenses.'], ['B', 'Step two. Spin the machine and add your lines to the story.'], ['A', 'Step three. Write the ending of the story in four sentences.']],
+    'm7': [['B', 'Step one. Spin a big question and listen carefully.'], ['A', 'Step two. Plan for thirty seconds. Choose your time frames.'], ['B', 'Step three. Speak and defend your opinion. Light up the board!'], ['A', 'Step four. Now write your opinion. Every tense you type lights up too.']],
+}
+# Detective fingerprints: the helper-verb pattern you hear, and contractions
+PRINTS = {'ps': 'V1 / V1-s · do/does', 'pc': "am/is/are + -ing · I'm, she's", 'pp': "have/has + V3 · I've, she's", 'ppc': "have/has been + -ing · I've been",
+          'as': 'V2 (-ed) · did', 'ac': 'was/were + -ing', 'ap': "had + V3 · I'd (had)", 'apc': "had been + -ing · I'd been",
+          'fs': "will + V1 · I'll", 'fc': "will be + -ing · I'll be", 'fp': "will have + V3 · I'll have", 'fpc': "will have been + -ing · I'll have been"}
+# Arena plan frames
+FRAMES = [['a', ['When I was younger, I believed…', 'Before I…, I had never…']], ['p', ["These days, I'm…", "Lately, I've been…"]], ['f', ["In ten years, we'll be…", "By 2040, we'll have…"]]]
+
 MIRROR = [
     ['Are you still the same person you were five years ago?', ['as', 'pp', 'ppc', 'ps'],
      ['Five years ago, I was…', "Since then, I've…", "Lately, I've been…", 'Now I…'],
@@ -207,12 +234,12 @@ WORLDS = [
                  'how long this person had been living this life', 'the first person you met', 'what you were wearing',
                  'a secret you discovered', 'how the day ended'],
      'ar': 'العالم الماضي: احكِ القصة بأزمنة الماضي الأربعة.'},
-    {'id': 'present', 't': 'p', 'name': 'Invisible Live', 'q': 'What if you were invisible for a day, and it is happening right now?',
+    {'id': 'present', 't': 'p', 'name': 'Invisible Live', 'q': 'Imagine you are invisible right now. What is happening around you?',
      'model': "Hi, it's me, and I'm invisible right now! I'm standing in the middle of the market. People usually notice me, but today, nobody does. I've just taken a free falafel… just kidding, I've paid for it! And I've been following a cat for ten minutes.",
      'prompts': ['where you are right now', 'what people around you are doing', 'what you usually do on a normal day',
                  "something you've just seen", "how long you've been invisible", "a secret you've just heard",
                  'what you never do when people can see you', 'how you feel at this moment'],
-     'ar': 'العالم الحاضر: تكلّم كمراسل مباشر بأزمنة المضارع الأربعة.'},
+     'ar': 'العالم الحاضر: تكلّم كمراسل مباشر بأزمنة الحاضر الأربعة.'},
     {'id': 'future', 't': 'f', 'name': 'Future Me', 'q': 'What if you met yourself from the year 2040?',
      'model': "Hi, I'm you, from 2040. Don't panic! Tomorrow, you'll make an important decision. This time next year, you'll be living abroad. By 2030, you'll have learned three languages. And by 2040, you'll have been teaching for fifteen years.",
      'prompts': ["tomorrow's big decision", "where you'll be living next year", "what you'll have achieved by 2040",
@@ -245,7 +272,7 @@ ARENA = [
         'Would you pretend to be someone else to fit in?',
         'Would you choose happiness over success?',
         'Would you rather regret something you did or something you didn’t do?']],
-    ['Are you the same person…?', '#0FB5A6', [
+    ['Are you…?', '#0FB5A6', [
         'Are you still the same person you were five years ago?',
         'Are your habits controlling your life, or are you in control?',
         'Are you honest with yourself when you talk to yourself?',
@@ -279,8 +306,8 @@ DIAL = {
            ['B', 'Open all twelve cards and say every example. Then build tenses yourself, block by block!']],
     'm2': [['A', 'Stop two: Time Detective!'],
            ['B', "You'll hear a sentence, but you won't see it."],
-           ['A', 'Catch the tense. Tap it on the map, or just say its name. Then repeat the sentence like a native!']],
-    'm3': [['B', 'Welcome to the Tense Shifter!'],
+           ['A', 'Catch the tense. Tap it on the map, or just say its name. Then repeat the sentence with natural rhythm!']],
+    'm3': [['B', 'Stop three: the Tense Shifter!'],
            ['A', 'You get an idea and a time clue. Say the full sentence in the right tense.'],
            ['B', 'Then try Time Jump: one idea, twelve tenses, against the clock!']],
     'm4': [['A', 'Stop four: the Error Clinic. Our patients are sick sentences!'],
@@ -295,14 +322,14 @@ DIAL = {
     'm7': [['B', 'Final stop: the Tense Arena!'],
            ['A', 'Spin a big question, then speak and defend your opinion.'],
            ['B', "Every tense you use lights up the board. Can you light up eight? And watch out: we'll call out surprise tenses!"]],
-    'fin': [['A', 'You did it! You travelled through all twelve tenses.'],
-            ['B', "Past, present, future: they're all yours now. See you next lesson, time traveller!"]],
+    'fin': [['A', 'You did it! You traveled through all twelve tenses.'],
+            ['B', "Past, present, future: they're all yours now. See you next lesson, time traveler!"]],
 }
 DIAL_AR = {
     'hub': 'السر: سؤالان فقط يصنعان 12 زمنًا: متى؟ (ماضٍ/حاضر/مستقبل) وكيف ترى الحدث؟ (كاملًا/مستمرًا/مكتملًا قبل نقطة/مدته حتى نقطة).',
     'm1': 'اختر الزمن ثم طريقة رؤية الحدث، افتح البطاقات الـ12 وانطق الأمثلة، ثم ركّب الأزمنة بنفسك.',
     'm2': 'استمع للجملة دون أن تراها، واختر زمنها أو قل اسمه بصوتك، ثم كرّرها.',
-    'm3': 'لديك فكرة ودليل زمني: قل الجملة كاملة بالزمن الصحيح. ثم تحدّي القفز عبر 12 زمنًا.',
+    'm3': 'لديك فكرة ودليل زمني: قل الجملة كاملة بالزمن الصحيح، ثم جرّب تحدّي القفز الزمني: فكرة واحدة عبر 12 زمنًا ضد الساعة.',
     'm4': 'استمع للجملة الخاطئة، اكتشف الخطأ، وقل الجملة الصحيحة بصوتك.',
     'm5': 'أجب بصوتك عن أسئلة شخصية، وحاول استخدام الأزمنة الأربعة المطلوبة.',
     'm6': 'ثلاثة عوالم: الماضي والحاضر والمستقبل. في كل دور تحصل على زمن وتضيف جملة للقصة.',
@@ -311,8 +338,9 @@ DIAL_AR = {
 REACT = {'ok': [['A', 'Yes! Spot on!'], ['B', 'Perfect timing!'], ['A', 'Nailed it!'], ['B', "That's exactly right!"], ['A', 'Brilliant, keep going!'], ['B', 'Time master!']],
          'no': [['B', 'Not quite. Listen again.'], ['A', 'Close! Check the time clue.'], ['B', 'Hmm, think about the tense.'], ['A', 'Almost! Look at the model.']]}
 CALLS = {c: ('B' if i % 2 else 'A', 'Now, use the ' + T[c][0].lower() + '!') for i, c in enumerate(ORDER)}
-MISC = {'tleft': ['A', 'Ten seconds left!'], 'tup': ['B', "Time's up! Great effort."], 'go': ['A', 'Three, two, one… go!'],
-        'gold': ['B', 'Eight tenses! That is gold, time traveller!']}
+MISC = {'wok0': ['A', 'Perfect writing!'], 'wok1': ['B', 'Spelled like a pro!'], 'wno0': ['B', 'Almost! Check the red words.'],
+        'tleft': ['A', 'Ten seconds left!'], 'tup': ['B', "Time's up! Great effort."], 'go': ['A', 'Three, two, one… go!'],
+        'gold': ['B', 'Eight tenses! That is gold, time traveler!']}
 
 
 def clips():
@@ -349,6 +377,9 @@ def clips():
     for gi, g in enumerate(ARENA):
         for qi, q in enumerate(g[2]):
             c[f'aq{gi}_{qi}'] = ('A' if (gi + qi) % 2 == 0 else 'B', q.replace('“', '').replace('”', '').replace('’', "'"))
+    for k, d in SP.items():
+        for j, (r, t) in enumerate(d):
+            c[f'sp_{k}_{j}'] = (r, t)
     for k, (r, t) in MISC.items():
         c[k] = (r, t)
     return c

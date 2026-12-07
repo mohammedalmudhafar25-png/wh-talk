@@ -18,11 +18,11 @@ for f in sorted(glob.glob(H + '/audio/*.mp3')):
     k = os.path.basename(f)[:-4]
     if k.rsplit('_', 1)[0] not in keep: continue
     f = gem(k) or f; aud[k] = 'data:audio/mpeg;base64,' + b64(f); D[k] = round(dur(f), 2)
-dat = {k: getattr(data, k) for k in ['HOSTS', 'TIMES', 'ASPECTS', 'T', 'ORDER', 'BUILD', 'DETECT', 'SHIFT', 'JUMP_IDEA', 'JUMP', 'ERRORS', 'MIRROR', 'WORLDS', 'STARTERS', 'ARENA', 'DIAL', 'DIAL_AR', 'REACT']}
+dat = {k: getattr(data, k) for k in ['HOSTS', 'TIMES', 'ASPECTS', 'T', 'ORDER', 'BUILD', 'DETECT', 'SHIFT', 'JUMP_IDEA', 'JUMP', 'ERRORS', 'MIRROR', 'WORLDS', 'STARTERS', 'ARENA', 'DIAL', 'DIAL_AR', 'REACT', 'STEPS', 'SP', 'PRINTS', 'FRAMES']}
 s = open(H + '/shell.html', encoding='utf-8').read()
-s = s.replace('/*CSS*/', open(H + '/style.css', encoding='utf-8').read())
+s = s.replace('/*CSS*/', open(H + '/style.css', encoding='utf-8').read() + '\n' + open(H + '/style2.css', encoding='utf-8').read())
 s = s.replace('/*DETECTOR*/', open(H + '/detector.js', encoding='utf-8').read().replace("if(typeof module!=='undefined')module.exports=TZ;", ''))
-s = s.replace('/*ENGINE*/', open(H + '/engine.js', encoding='utf-8').read()).replace('/*STOPS*/', open(H + '/stops.js', encoding='utf-8').read())
+s = s.replace('/*ENGINE*/', open(H + '/engine.js', encoding='utf-8').read() + '\n' + open(H + '/engine2.js', encoding='utf-8').read()).replace('/*STOPS*/', open(H + '/stops_lib.js', encoding='utf-8').read() + '\n' + open(H + '/stops2.js', encoding='utf-8').read())
 s = s.replace('/*DATA*/', json.dumps(dat, ensure_ascii=False)).replace('/*AUD*/', json.dumps(aud)).replace('/*DUR*/', json.dumps(D))
 logo = '/home/claude/wh-talk/tools/myalm-logo.png'
 s = s.replace('LOGO_SRC', 'data:image/png;base64,' + b64(logo))
