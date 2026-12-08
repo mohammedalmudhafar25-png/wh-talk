@@ -195,3 +195,7 @@ textarea.hw:focus{border-color:#21A366}
 .popin{animation:popin .45s cubic-bezier(.2,1.5,.4,1)}@keyframes popin{from{transform:scale(.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .flashp{animation:flashp .6s}@keyframes flashp{30%{background:#FFE9A3}}
+.tbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#13233F;color:#fff;border-radius:18px;padding:10px 14px;width:100%}
+.tbox #tt{font-size:40px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.tbox #tt.low{color:#FF8A8A;animation:pulse .8s infinite}
+.tbox .btn[disabled]{opacity:.4}

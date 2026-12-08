@@ -111,13 +111,13 @@ WARMX = [["am / is / are", ["am", "is", "are", "i'm"]], ["a verb + ing", ["ING"]
 
 # ---------- recess game cards ----------
 RECESS = {
- "rather": ["Would you rather live in a big city or in a small village? Why?", "Would you rather have a cat or a dog? Why?", "Would you rather travel by plane or by train? Why?", "Would you rather be very rich or very famous? Why?", "Would you rather eat only pizza or only rice for one week? Why?"],
- "story": ["Tell us about your best holiday. Where did you go, and what did you do?", "What was your favorite toy when you were a child? Describe it.", "Tell us about something funny that happened to you.", "What was the last gift you got? Who gave it to you?", "Tell us about the best meal you ever ate. Where was it?"],
- "imagine": ["You find a magic lamp. What are your three wishes?", "You can be an animal for one day. Which animal do you want to be, and why?", "You can meet any famous person. Who do you want to meet, and what do you ask?", "You can visit any country tomorrow. Where do you want to go, and why?", "You have one million dinars. What do you want to buy first, and why?"],
- "fav": ["What is your favorite season? Why do you like it?", "What is your favorite app on your phone? What do you do with it?", "Who is your favorite singer or actor? Why do you like them?", "What is the best place in your city? Why?", "What is your favorite food to eat with your friends?"],
- "you": ["Describe your best friend. What does he or she look like?", "What three things are always in your bag?", "What makes you laugh?", "What do you usually do on Friday?", "What is something you can do very well?"],
+ "habits": ["What is the first thing you do when you wake up? Why?", "Are you a morning person or a night person? Tell us why.", "What is one good habit you have, and one bad habit you want to stop?", "How do you get to school or work every day? How long does it take?", "What time do you usually go to bed, and what do you do before you sleep?"],
+ "school": ["Which school subject do you like most, and why?", "Tell us about your favorite teacher. What makes him or her special?", "What do you usually eat at break time or for lunch?", "Do you prefer studying alone or with friends? Why?", "What do you do when a lesson feels boring?"],
+ "free": ["What was the last movie you watched? Was it good? Tell us about it.", "What do you do to relax when you are very tired?", "Which app or game takes most of your time? Is that good or bad?", "What do you usually do on the weekend with your family?", "Do you read stories or books? What was the last one?"],
+ "now": ["What is your family doing right now, do you think?", "What are you learning these days, outside school?", "What are you saving money for nowadays?", "Where are you going for your next holiday? Who are you going with?", "What is something you are trying to change in your life these days?"],
+ "feel": ["What makes you unhappy at school or at work? What can you do about it?", "Tell us about something that looked impossible, but you did it.", "When do you feel uncomfortable? Give us one example.", "What food do you dislike? Why?", "Tell us about a time you misunderstood someone. What happened?"],
 }
-RECESS_TIP = {"rather": "I'd rather … because …", "story": "Last year, I went … It was …", "imagine": "I want to … because …", "fav": "My favorite … is … because …", "you": "My best friend is … / I always …"}
+RECESS_TIP = {"habits": "Every day, I usually … because …", "school": "My favorite … is … because …", "free": "Last week, I … It was …", "now": "These days, I am … -ing …", "feel": "I feel unhappy when … / It looked impossible, but …"}
 
 STARTER = O['starter']
 CANDO = [c for c in O['cando'] if 'ever' not in c]
