@@ -25,9 +25,15 @@ const _stop0=stopAudio;stopAudio=function(){setTalk(null);return _stop0.apply(th
 async function seq(ids){const n=NAV;for(const id of ids){if(n!==NAV)return false;const ok=await play(id);if(!ok||n!==NAV)return false;await sleep(220*pace())}return true}
 /* host instruction bubble (one voiced line) */
 function hostSay(clip,pose){const [r,t]=D.AI[clip.replace('ai_','')]||[];if(!r)return'';return `<div class="hsay" data-clip="${clip}">${fig(r,pose||'present','sm')}<div class="hsb"><b>${D.HOSTS[r]}</b> ${esc(t)}<button class="play sm" data-act="say" data-id="${clip}">${ICON.play}</button></div></div>`}
-function autoSay(clip){const n=NAV;S.heard=S.heard||{};if(S.heard[clip])return;later(()=>{if(n===NAV&&!curRes){S.heard[clip]=1;save();play(clip)}},600)}
+function markIfPlaying(k){setTimeout(()=>{try{if(!AU.paused&&AU.currentTime>0){S.heard[k]=1;save()}}catch(e){}},900)}
+function autoSay(clip){const n=NAV;S.heard=S.heard||{};if(S.heard[clip])return;later(()=>{if(n===NAV&&!curRes){play(clip);markIfPlaying(clip)}},600)}
+function autoIntro(id){const n=NAV;S.heard=S.heard||{};if(S.heard[id])return;setTimeout(()=>{if(n===NAV&&!curRes){const b=$(`[data-act=dial][data-id="${id}"]`);if(b){playDial(id,b);markIfPlaying(id)}}},450)}
 /* dialogue (intro conversations) */
 function dialHTML(id){const d=D.DIAL[id];if(!d)return'';return `<div class="dial3" data-dial="${id}"><button class="play" data-act="dial" data-id="${id}">${ICON.play}</button><div class="dlines">${d.map(([r,t],j)=>`<div class="dl" data-j="${j}" data-clip="${id}_${j}">${head(r)}<span class="dtx"><b>${D.HOSTS[r]}</b> ${esc(t)}</span></div>`).join('')}${D.DIAL_AR[id]&&S.ar?`<div class="ar">${D.DIAL_AR[id]}</div>`:''}</div></div>`}
+async function playDial(id,btn){if(btn&&btn.classList.contains('on')){stopAudio();return}const d=D.DIAL[id];if(!d)return;const box=btn?btn.closest('.dial3'):$(`.dial3[data-dial="${id}"]`);const n=NAV,me=++DIALRUN;btn=btn||(box&&$('[data-act=dial]',box));
+ if(btn){btn.classList.add('on');btn.innerHTML=ICON.stop}
+ for(let j=0;j<d.length;j++){if(n!==NAV||me!==DIALRUN)break;box&&$$('.dl',box).forEach(e=>e.classList.toggle('cur',+e.dataset.j===j));const ok=await play(id+'_'+j);if(!ok||n!==NAV||me!==DIALRUN)break;await sleep(140*pace())}
+ box&&$$('.dl',box).forEach(e=>e.classList.remove('cur'));if(btn&&me===DIALRUN){btn.classList.remove('on');btn.innerHTML=ICON.play}}
 /* phases */
 const PHI={LISTEN:'ear',SPEAK:'mic',WRITE:'pen',THINK:'bulb'};
 function phasesHTML(list){return `<div class="phases">${list.map((k,i)=>`<div class="ph" data-ph="${i}" style="--k:${SKILL[k]||'#0FB5A6'}"><span>${SKI[PHI[k]]}</span><b>${i+1}. ${k[0]+k.slice(1).toLowerCase()}</b></div>${i<list.length-1?'<i class="pharr">›</i>':''}`).join('')}</div>`}
@@ -38,7 +44,7 @@ R_.hub=v=>{const tot=SID.reduce((s,x)=>s+misStars(x),0);const next=SID.find(x=>m
  v.innerHTML=`<section class="hero3"><div class="h3text"><div class="lvl"><span>LESSON 15</span><span>B2+</span><span>LEVEL 4</span></div>
  <h1>What If…?<br><em>The 12-Tense Time Machine</em></h1>
  <p class="sub">Two questions unlock all twelve English tenses. Five stops, two activities each: you listen, speak and write, step by step.</p>${S.ar?'<div class="ar" style="color:#e4dcff">سؤالان فقط يفتحان لك الأزمنة الاثني عشر: خمس محطات، في كل محطة نشاطان.</div>':''}
- <div class="row" style="margin-top:14px"><button class="btn sun big" data-act="go" data-s="${next}">${tot?'Continue':'Start the journey'} ${ICON.next}</button><span class="jstars">${tot} / 15 ★</span></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn sun big" data-act="go" data-s="${next}">${tot?'Continue':'Start the journey'} ${ICON.next}</button><span class="jstars">${tot} / 15 ★</span></div><button class="btn sm glass" style="margin-top:10px" data-act="micinfo">🎤 Test the microphone first</button></div>
  <div class="duo">${fig('A','wave','enter l')}${fig('B','wave','enter r')}</div></section>
  ${dialHTML('hub')}
  <div class="qs2"><div class="q"><b>1 · WHEN?</b><div class="row">${D.TIMES.map(([t,n,ar])=>`<span class="tp ${({a:'P',p:'N',f:'F'})[t]} lit">${n}${S.ar?` <span class="ar" style="color:#fff;font-size:12px">${ar}</span>`:''}</span>`).join('')}</div></div>
@@ -58,7 +64,7 @@ function stopView(v,s){const m=STOPS.find(x=>x[0]===s),i=SID.indexOf(s),k=ACT[s]
  later(()=>$$('.bduo .hfig').forEach(f=>{f.dataset.pose='wave';f.src=HIMG[f.dataset.r+'_wave']}),1300);
  later(()=>$$('.bduo .hfig').forEach(f=>{f.dataset.pose='stand';f.src=HIMG[f.dataset.r+'_stand']}),3600);
  openAct(s,k,true);autoIntro(s)}
-function openAct(s,k,first){ACT[s]=k;$$('.atab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const el=$('#act');if(!el)return;stopAudio();capStop(true);clearAllTimers();el.innerHTML='';AR3[s+k](el);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+function openAct(s,k,first){ACT[s]=k;$$('.atab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const el=$('#act');if(!el)return;stopAudio();capStop(true);clearAllTimers();NAV++;$$('.mic.rec').forEach(b=>b.classList.remove('rec'));el.innerHTML='';AR3[s+k](el);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
  if(!first){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:'smooth'});autoSay('ai_'+s+k)}else{S.heard=S.heard||{};if(S.heard[s])autoSay('ai_'+s+k)}}
 function nextActBtn(s,k){const i=SID.indexOf(s);return k==='a'?`<button class="btn grad" data-act="atab" data-s="${s}" data-k="b">Next: Activity 2 ${ICON.next}</button>`:i<4?`<button class="btn grad" data-act="go" data-s="${SID[i+1]}">Next stop: ${STOPS[i+1][2]} ${ICON.next}</button>`:`<button class="btn sun" data-act="cert">🎓 Certificate</button>`}
 SID.forEach(s=>R_[s]=v=>stopView(v,s));
@@ -141,8 +147,8 @@ AR3.s2b=el=>{const p=S.prog.s2.b;p.ok=p.ok||{};const N=D.ERRORS.length,i=F2.i,e=
   <details class="typeit"><summary>No microphone? Type it instead</summary>${writeHTML('f2w'+i,{target:e[2][0],alts:e[2].slice(1),tense:e[3],label:'Type the correct sentence',done:ok=>{if(ok&&!WT['f2w'+i].shown)f2Cured()}})}</details>`)}
  <div id="f2why">${F2.fixed?f2Why():''}</div></div></div>
  <div class="row center" style="margin-top:10px"><button class="btn grad ${F2.fixed?'':'hidden'}" id="f2next" data-act="f2go" data-v="1">${i+1<N?'Next sentence':'Finish'} ${ICON.next}</button></div>${cnt(p.ok)>=N?`<div class="row center" style="margin-top:8px">${nextActBtn('s2','b')}</div>`:''}`;
- TASKS.f2={tense:e[3],label:'Fix it · '+(i+1),noSound:true,custom:c=>{if(c.fail||!c.text){return {silent:!c.text&&!c.fail&&!c.noSR,parts:[],noSR:c.noSR}}const r=fixScore(c.text,e);return {parts:[],text:c.text,fix:r}},
-  fb:(R,c)=>{if(c.fail||R.silent)return fbHTML(R,c);if(R.noSR){f2Cured();return '<div class="fb">Recorded. Listen to the model and compare.</div>'}const r=R.fix;if(r.ok){f2Cured();return `<div class="fb pop"><div class="verdict ok">${ICON.ok}<span>Cured! That's correct.</span></div><div class="said"><b>I heard:</b> “${esc(c.text)}”</div></div>`}
+ TASKS.f2={tense:e[3],label:'Fix it · '+(i+1),noSound:true,custom:c=>{if(c.fail)return {fail:true,parts:[],tips:[]};if(!c.text)return (c.srUsed&&!SR_FATAL.includes(c.srErr))?{silent:true,parts:[],tips:[]}:{noSR:true,parts:[],tips:[]};const r=fixScore(c.text,e);return {parts:[],tips:[],text:c.text,fix:r}},
+  fb:(R,c)=>{if(c.fail||R.fail||R.silent)return fbHTML(R,c);if(R.noSR){f2Cured();return '<div class="fb">Recorded ✓ Now listen to the correct sentence and compare.</div>'}const r=R.fix;if(r.ok){f2Cured();return `<div class="fb pop"><div class="verdict ok">${ICON.ok}<span>Cured! That's correct.</span></div><div class="said"><b>I heard:</b> “${esc(c.text)}”</div></div>`}
    SFX.no();return `<div class="fb pop"><div class="verdict no">${ICON.no}<span>Not yet. Fix the verb and say the whole sentence.</span></div><div class="said"><b>I heard:</b> “${esc(c.text)}”</div></div>`}};
  phase(F2.found?1:0);if(!S.heard['er'+i]){S.heard['er'+i]=1;later(()=>play('er'+i),700)}};
 function f2Tap(btn){if(F2.found)return;if(btn.dataset.b==='1'){F2.found=true;$$('#f2w button[data-b="1"]').forEach(b=>b.classList.add('hit'));SFX.flat();toast('You found it! Now say it correctly.');$('#f2rest').classList.remove('locked');phase(1)}
@@ -156,7 +162,7 @@ function mqHead(){const m=D.MIRROR[M3.i];return `<div class="mframe"><div class=
 AR3.s3a=el=>{const p=S.prog.s3.a;p.q=p.q||{};const m=D.MIRROR[M3.i],r=D.MROLE[M3.i];
  TASKS.m3a={free:true,maxMs:150000,tense:m[1],minWords:40,timer:'#m3t',peer:true,label:'Mirror · Q'+(M3.i+1),
   onText:x=>{const n=TZ.names(TZ.detect(x));$$('#m3tz .tp').forEach(e=>{const on=n.includes(e.dataset.tz);if(on&&!e.classList.contains('lit'))SFX.lit();e.classList.toggle('lit',on)})},
-  done:R=>{if(R.silent||R.noSR)return;p.q[M3.i]=Math.max(p.q[M3.i]||0,R.score);save();teamAward((R.thit||[]).length);phase(3);bump('s3','a');if((R.thit||[]).length===4)confetti()}};
+  done:R=>{if(R.silent)return;if(R.noSR){p.q[M3.i]=Math.max(p.q[M3.i]||0,60);save();phase(3);bump('s3','a');return}p.q[M3.i]=Math.max(p.q[M3.i]||0,R.score);save();teamAward((R.thit||[]).length);phase(3);bump('s3','a');if((R.thit||[]).length===4)confetti()}};
  el.innerHTML=hostSay('ai_s3a')+mqTabs('a')+phasesHTML(['LISTEN','THINK','SPEAK'])+`<div class="card mirror">${mqHead()}
  ${step(1,'Listen to '+D.HOSTS[r]+"'s answer",`<div class="model2" data-clip="ma${M3.i}"><div class="row">${head(r)}<button class="play" data-act="m3listen">${ICON.play}</button><b style="flex:1">Notice the four tenses.</b><button class="btn sm sec" data-act="m3text">Show the text</button></div><div id="m3model" class="model hidden">${hlTense(m[3])}</div><div class="row">${m[1].map(c=>tp(c,'lit')).join('')}</div></div>`)}
  ${step(2,'Plan your answer',`<div class="starters" style="justify-content:flex-start">${m[2].map(s=>`<span>${esc(s)}</span>`).join('')}</div>${thinkHTML(30)}`)}
@@ -164,11 +170,11 @@ AR3.s3a=el=>{const p=S.prog.s3.a;p.q=p.q||{};const m=D.MIRROR[M3.i],r=D.MROLE[M3
  <div class="row center" style="margin-top:12px"><button class="btn sec" data-act="m3q" data-i="${(M3.i+1)%6}">Another question ${ICON.next}</button>${nextActBtn('s3','a')}</div>`;phase(0)};
 AR3.s3b=el=>{const p=S.prog.s3.b;p.w=p.w||{};p.r=p.r||{};const m=D.MIRROR[M3.i],key='m3w'+M3.i;
  el.innerHTML=hostSay('ai_s3b')+mqTabs('b')+phasesHTML(['WRITE','SPEAK'])+`<div class="card mirror">${mqHead()}
- ${step(1,'Write your answer (50+ words)',`<div class="row">${m[1].map(c=>tp(c)).join('')}</div>${writeHTML(key,{free:true,tense:m[1],minWords:50,rows:6,label:'Your answer',ph:m[2].join(' … '),done:R=>{p.w[M3.i]=Math.max(p.w[M3.i]||0,R.sc);save();bump('s3','b');if(R.sc>=60){teamAward(R.hit.length);m3Read()}}})}`)}
+ ${step(1,'Write your answer (50+ words)',`<div class="row">${m[1].map(c=>tp(c)).join('')}</div>${writeHTML(key,{free:true,tense:m[1],minWords:50,rows:6,label:'Your answer',ph:m[2].join(' … '),done:R=>{p.w[M3.i]=Math.max(p.w[M3.i]||0,R.sc);save();bump('s3','b');if(R.sc>=60)teamAward(R.hit.length);if((R.words||0)>=10||R.sc>0)m3Read()}})}`)}
  <div id="m3r" class="locked">${step(2,'Read it aloud, smoothly',`<div id="m3rb"><div class="empty">Check your writing first.</div></div>`)}</div></div>
  <div class="row center" style="margin-top:12px">${nextActBtn('s3','b')}</div>`;phase(0)};
 function m3Read(){const p=S.prog.s3.b,box=$(`.wbox[data-wk="m3w${M3.i}"] .wtx`);if(!box)return;const txt=box.value.trim();$('#m3r').classList.remove('locked');phase(1);
- TASKS.m3r={target:txt,maxMs:120000,label:'Mirror · read aloud Q'+(M3.i+1),done:R=>{if(R.noSR||R.silent)return;p.r[M3.i]=Math.max(p.r[M3.i]||0,R.score);save();bump('s3','b');phase(2)}};
+ TASKS.m3r={target:txt,maxMs:120000,label:'Mirror · read aloud Q'+(M3.i+1),done:R=>{if(R.silent)return;if(R.noSR){p.r[M3.i]=Math.max(p.r[M3.i]||0,60);save();bump('s3','b');phase(2);return}p.r[M3.i]=Math.max(p.r[M3.i]||0,R.score);save();bump('s3','b');phase(2)}};
  $('#m3rb').innerHTML=`<div class="readbox">${hlTense(txt)}</div>${micHTML('m3r',true,'Read your answer aloud. Tap ■ when you finish.')}`;$('#m3r').scrollIntoView({behavior:'smooth',block:'center'})}
 /* ================= STOP 4 · STORY MACHINE ================= */
 function worldPick(k){return `<div class="worlds">${D.WORLDS.map(w=>`<button class="world ${({a:'P',p:'N',f:'F'})[w.t]}" data-act="s4world" data-v="${w.id}" data-k="${k}"><div class="art" style="background:linear-gradient(135deg,var(--c),var(--cd))">${WART[w.id]}</div><div class="wb"><h3>${esc(w.name)}</h3><p style="margin:0 0 6px;font-size:14px">${esc(w.q)}</p><div class="row">${famOf(w.t).map(c=>tp(c)).join('')}</div></div></button>`).join('')}</div>`}
@@ -190,7 +196,7 @@ AR3.s4b=el=>{const p=S.prog.s4.b;p.w=p.w||{};
  el.innerHTML=hostSay('ai_s4b')+phasesHTML(['WRITE','LISTEN'])+`<div class="card pad">${worldTop()}
  <div class="scroll" style="max-height:200px"><p><span class="who">${D.HOSTS[D.WROLE[w.id]]}</span> ${hlTense(w.model)}</p>${ST.story.length?stStory():''}</div>
  ${step(1,'Write the ending (40+ words)',`<div class="row">${fam.map(c=>tp(c)).join('')}</div>${writeHTML(key,{free:true,tense:fam,minWords:40,rows:5,label:'The ending',ph:D.STARTERS[fam[0]]+' … '+D.STARTERS[fam[2]],done:R=>{if(R.sc>=60){p.w[w.id]=1;save();bump('s4','b');teamAward(R.hit.length);$('#s4p').classList.remove('locked');phase(1)}}})}`)}
- <div id="s4p" class="${p.w[w.id]?'':'locked'}">${step(2,'Story premiere',`<p style="margin:0 0 8px">Listen to the whole story: the opening, your class's voices, and your ending on screen.</p><button class="btn teal" data-act="s4prem">🎬 Play the premiere</button><div id="s4end"></div>`)}</div></div>
+ <div id="s4p">${step(2,'Story premiere',`<p style="margin:0 0 8px">Listen to the whole story: the opening, your class's voices, and your ending on screen.</p><button class="btn teal" data-act="s4prem">🎬 Play the premiere</button><div id="s4end"></div>`)}</div></div>
  <div class="row center" style="margin-top:12px">${nextActBtn('s4','b')}</div>`;phase(p.w[w.id]?1:0)};
 async function s4Prem(){const n=NAV,w=D.WORLDS.find(x=>x.id===ST.w);SFX.clap();await play('wm_'+w.id);for(const b of ST.recs){if(n!==NAV)return;await playBlob(b);await sleep(250)}
  const t=$(`.wbox[data-wk="s4w_${w.id}"] .wtx`);if(t&&t.value.trim()&&$('#s4end'))$('#s4end').innerHTML=`<div class="model pop" style="margin-top:10px"><b>The end:</b> ${hlTense(t.value.trim())}</div>`;SFX.win()}
@@ -211,6 +217,13 @@ function jpEnd(){const el=$('#m3v'),ok=JP.res.filter(Boolean).length,p=S.prog.s5
  el.innerHTML=`<div class="card shcard" style="--c:var(--ink)"><div class="hd" style="font-size:28px">Time Jump: ${ok} / 12</div>${starHTML(ok>=11?3:ok>=8?2:ok>=4?1:0)}<p>Best: ${p.best} / 12</p>
  <div style="text-align:left">${D.JUMP.map(([c,clue,m],k)=>`<div class="exline ${TCLS(c)}"><span>${JP.res[k]?'✅':'❌'}</span><span class="tx">${hlTense(m,[c])}</span><button class="play sm" data-act="say" data-id="jp${k}">${ICON.play}</button></div>`).join('')}</div>
  <div class="row center" style="margin-top:12px"><button class="btn cor" data-act="jpstart">⏱ Jump again</button>${nextActBtn('s5','a')}</div></div>`}
+function jpCard(c,n){return new Promise(async res=>{let done=false;const t0=Date.now(),T=JP.secs*1000;const fin=ok=>{if(done)return;done=true;clearInterval(iv);capStop(true).then(()=>res(ok))};JP.skip=()=>fin(false);
+ const iv=every(()=>{if(n!==NAV){fin(false);return}const left=Math.max(0,T-(Date.now()-t0));const r=$('#jring'),t=$('#jt');if(r)r.style.setProperty('--p',left/T*100);if(t)t.textContent=Math.ceil(left/1000);if(left<=3000&&left>2900)SFX.tick();if(left<=0)fin(false)},100);
+ const plan=micPlan();
+ if(plan==='rec'||plan==='none'){JP.self=true;const lv=$('#jlive');if(lv)lv.innerHTML=`Say the sentence aloud, then: <button class="btn sm teal" data-act="jpok">✓ I said it</button>`;JP.ok=()=>fin(true);return}
+ const c0=await capStart({free:true,maxMs:T+800,onText:x=>{const lv=$('#jlive');if(lv)lv.textContent=x;if(TZ.names(TZ.detect(x)).includes(c)&&hasRoot(x,'ask'))fin(true)}});
+ if(c0&&c0.fail){const lv=$('#jlive');if(lv)lv.innerHTML=`Say the sentence aloud, then: <button class="btn sm teal" data-act="jpok">✓ I said it</button>`;JP.ok=()=>fin(true)}
+ if(done)capStop(true)})}
 AR3.s5a=el=>{el.innerHTML=hostSay('ai_s5a')+phasesHTML(['LISTEN','SPEAK'])+`<div id="m3v"></div>`;jpIntro();phase(0)};
 function arStart(){const n=NAV,t0=Date.now(),T=AR.secs*1000;AR.lit={};$$('.cell[data-act=arcell]').forEach(c=>c.classList.remove('lit'));$('#arcount').textContent=0;$$('#arlvl span').forEach(s=>s.classList.remove('on'));let warned=false,nextCall=20000;
  AR.iv=every(()=>{if(n!==NAV)return;const el=Date.now()-t0,left=Math.max(0,T-el);const r=$('#arring'),t=$('#artime');if(r)r.style.setProperty('--p',left/T*100);if(t)t.textContent=fmt(Math.ceil(left/1000));
@@ -268,6 +281,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case 'whint':wHint(t.dataset.k);break;
  case 'wshow':wShow(t.dataset.k);break;
  case 'think':thinkRun(+t.dataset.v);t.disabled=true;break;
+ case 'micinfo':micInfo();break;
+ case 'micmode':S.mic=t.dataset.v;save();micInfo();toast('Microphone mode: '+t.textContent);break;
+ case 'selfok':selfOk(t.dataset.k);break;
  /* s1 */
  case 't1t':T1.t=t.dataset.v;if(T1.t&&T1.a)t1Pick();else AR3.s1a($('#act'));break;
  case 't1a':T1.a=t.dataset.v;if(T1.t&&T1.a)t1Pick();else AR3.s1a($('#act'));break;
@@ -306,6 +322,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case 'jpsecs':JP.secs=+t.dataset.v;$$('[data-act=jpsecs]').forEach(b=>b.classList.toggle('on',b===t));break;
  case 'jpstart':jpRun();break;
  case 'jpskip':JP.skip&&JP.skip();break;
+ case 'jpok':JP.ok&&JP.ok();break;
  case 'arcat':AR.cat=+t.dataset.v;$$('[data-act=arcat]').forEach(b=>b.classList.toggle('on',b===t));break;
  case 'arspin':stopAudio();await capStop(true);arSpin(t);break;
  case 'arsay':if(AR.q)toggleBtnPlay(t,'aq'+AR.q[0]+'_'+AR.q[1]);break;

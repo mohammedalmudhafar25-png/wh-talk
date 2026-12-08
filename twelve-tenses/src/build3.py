@@ -19,7 +19,7 @@ himg = {os.path.basename(p)[:-5]: 'data:image/webp;base64,' + b64(p) for p in gl
 s = open(H + '/shell.html', encoding='utf-8').read()
 s = s.replace('/*CSS*/', '\n'.join(open(f'{H}/{c}', encoding='utf-8').read() for c in ('style.css', 'style2.css', 'style3.css')))
 s = s.replace('/*DETECTOR*/', open(H + '/detector.js', encoding='utf-8').read().replace("if(typeof module!=='undefined')module.exports=TZ;", ''))
-eng = (open(H + '/engine.js', encoding='utf-8').read() + '\n' + open(H + '/engine2.js', encoding='utf-8').read()).replace('myalm_l15_tenses_v1', 'myalm_l15_v3')
+eng = (open(H + '/engine.js', encoding='utf-8').read() + '\n' + open(H + '/engine2.js', encoding='utf-8').read() + '\n' + open(H + '/engine_cap.js', encoding='utf-8').read()).replace('myalm_l15_tenses_v1', 'myalm_l15_v3')
 s = s.replace('/*ENGINE*/', eng)
 s = s.replace('/*STOPS*/', open(H + '/stops_lib.js', encoding='utf-8').read() + '\n' + open(H + '/stops3.js', encoding='utf-8').read().replace('/*HIMG*/{}', json.dumps(himg)))
 s = s.replace('/*DATA*/', json.dumps(dat, ensure_ascii=False)).replace('/*AUD*/', json.dumps(aud)).replace('/*DUR*/', json.dumps(DU))
