@@ -1,48 +1,48 @@
 # Lesson 7 · A1 · Alex Visiting the Doctor — built from Mohammed's "7- ..." files
 HOSTS = {"A": "Mia", "B": "Noah"}
 ROOMS = [  # id, room no., room name, subtitle, c1, c2, skills
- ["r1", "101", "Reception", "What is this called?", "#0EA5E9", "#38BDF8", ["VOCABULARY", "SPEAKING"]],
+ ["r1", "101", "Reception", "Guess the clinic words", "#0EA5E9", "#38BDF8", ["VOCABULARY", "SPEAKING"]],
  ["r2", "102", "Waiting Room", "Alex & Dr. Oliver", "#2E6BE6", "#4DA3FF", ["LISTENING", "READING"]],
- ["r3", "103", "Doctor's Office", "Act the visit", "#E2457A", "#FF7B8F", ["SPEAKING", "PRONUNCIATION"]],
- ["r4", "104", "Future Lab", "Future with WILL", "#7B5CF0", "#B06CF2", ["GRAMMAR", "WRITING"]],
+ ["r3", "103", "Doctor's Office", "Shadow & act the visit", "#E2457A", "#FF7B8F", ["SPEAKING", "PRONUNCIATION"]],
+ ["r4", "104", "Future Lab", "will: decide, promise, offer", "#7B5CF0", "#B06CF2", ["GRAMMAR", "SPEAKING"]],
  ["r5", "105", "Pharmacy", "Modal verbs", "#21A366", "#5ED16F", ["GRAMMAR", "LISTENING"]],
  ["r6", "106", "Front Desk", "Polite requests", "#E9A800", "#FFD13D", ["SPEAKING", "LISTENING"]],
  ["r7", "107", "Hearing Test", "10 movie clips", "#13233F", "#3A4E7A", ["LISTENING", "SPELLING"]],
  ["r8", "108", "X-ray Room", "over- under- super- mega- mini- micro-", "#0891B2", "#22D3EE", ["VOCABULARY", "SPELLING"]],
- ["r9", "109", "Consultation", "Talk to Mr. Mohammed", "#7A5CC8", "#A98BEA", ["SPEAKING", "FLUENCY"]],
- ["r10", "110", "Records Office", "Worksheet & writing", "#334155", "#64748B", ["WRITING", "READING"]],
- ["r11", "111", "Emergency!", "Whole-class game", "#E2343E", "#FF6B6B", ["SPEAKING", "TEAMS"]],
- ["r12", "112", "Discharge", "I can… & your chart", "#14B8A6", "#2BD9A8", ["REVIEW"]],
+ ["r9", "109", "Dr. You — LIVE", "Your own advice show", "#E2343E", "#FF8A3D", ["FREE SPEAKING", "CREATIVE"]],
+ ["r10", "110", "Consultation", "Talk to Mr. Mohammed", "#7A5CC8", "#A98BEA", ["SPEAKING", "FLUENCY"]],
+ ["r11", "111", "Emergency!", "Whole-class game", "#B91C1C", "#F05252", ["SPEAKING", "TEAMS"]],
+ ["r12", "112", "Discharge", "Diary, I can… & chart", "#14B8A6", "#2BD9A8", ["WRITING", "REVIEW"]],
 ]
 DIAL = {
- "hub": [["A", "Hello and welcome to City Clinic! I'm Nurse Mia."], ["B", "And I'm Noah from reception. Today, Alex is visiting the doctor."], ["A", "Every room in the clinic is an activity. Listen, speak, read, and write."], ["B", "Start at Reception, room one-oh-one. Get well soon!"]],
- "r1": [["B", "Welcome to Reception! What is this called?"], ["A", "Learn thirty clinic words with pictures. Listen, look, say, and spell."], ["B", "Use the action too: put on a bandage, take your medicine!"]],
- "r2": [["A", "This is the waiting room. Listen to Alex and Doctor Oliver."], ["B", "Tap a line to hear it again. Tap a blue word for its meaning."], ["A", "Then play Who said it, and the check-up quiz!"]],
- "r3": [["B", "You are in the doctor's office now."], ["A", "Echo the lines, then choose: be Alex, or be Doctor Oliver."], ["B", "After that, make your own visit with a partner!"]],
- "r4": [["A", "Welcome to the Future Lab! We use will for the future."], ["B", "Decisions, promises, offers, questions, and guesses."], ["A", "Build sentences, then find the use of will!"]],
+ "hub": [["A", "Hello and welcome to City Clinic! I'm Nurse Mia."], ["B", "And I'm Noah from reception. Today, Alex is visiting the doctor."], ["A", "First, choose how you practise: alone, with a partner, or in groups."], ["B", "Then pick a room. Every room is an activity. Let's go!"]],
+ "r1": [["B", "Welcome to Reception! Look at the picture. What is it called?"], ["A", "Say the word. Then say a sentence with it, like a real doctor!"], ["B", "In the second game, you hear the word and find the picture."]],
+ "r2": [["A", "This is the waiting room. Listen to Alex and Doctor Oliver."], ["B", "You control the player: play, pause, go back, or repeat a line."], ["A", "Then guess what comes next, and take the check-up quiz!"]],
+ "r3": [["B", "You are in the doctor's office now."], ["A", "Shadow the lines: listen, then say them the same way."], ["B", "Then act the visit. Alone, the app is your partner. In pairs, you are both actors!"]],
+ "r4": [["A", "Welcome to the Future Lab! We use will for the future."], ["B", "Decisions, promises, offers, questions, and guesses."], ["A", "In the Promise Machine, you hear a situation and answer with will!"]],
  "r5": [["B", "This is the pharmacy. Every bottle is a modal verb."], ["A", "Can, could, should, must, have to, may, might, would, shall, and ought to."], ["B", "Open the bottles, watch Mr. Mohammed's videos, then treat the patient!"]],
- "r6": [["A", "Front desk! Let's be polite."], ["B", "Can you, could you, would you mind, and I wonder if I could."], ["A", "Watch the restaurant scene, then make your own polite requests!"]],
- "r7": [["B", "Hearing test time! Listen to ten real movie clips."], ["A", "Write the missing words. Listen to how the words join together."], ["B", "Would you becomes wouldja. Could you becomes couldja!"]],
+ "r6": [["A", "Front desk! Let's be polite."], ["B", "Can you, could you, would you mind, and I wonder if I could."], ["A", "Watch the movie moment and say the lines like the actor!"]],
+ "r7": [["B", "Hearing test time! Listen to ten real movie clips."], ["A", "Write the missing words, then say the line like the actor."], ["B", "Would you becomes wouldja. Could you becomes couldja!"]],
  "r8": [["A", "The X-ray room! Look inside the words."], ["B", "Over means too much. Under means too little."], ["A", "Super, mega, mini, and micro tell us the size. Build new words!"]],
- "r9": [["B", "Consultation time! Mr. Mohammed has eight questions for you."], ["A", "Listen, start the timer, and answer."], ["B", "Your answers are saved. Send them to him!"]],
- "r10": [["A", "This is the records office."], ["B", "Find sentences in the dialogue, then write about your day."], ["A", "Good records help everyone!"]],
+ "r9": [["B", "Welcome to Doctor You, live! Today, you are the doctor on a radio show."], ["A", "A caller has a problem. Listen, ask questions, and give your best advice."], ["B", "Use should, must, might, and will. Your words become a real prescription!"]],
+ "r10": [["A", "Consultation time! Mr. Mohammed has eight questions for you."], ["B", "Listen, start the timer, and answer."], ["A", "Your answers are saved. Send them to him!"]],
  "r11": [["B", "Emergency! A game for the whole class."], ["A", "Next patient, please! The app picks a student and a card."], ["B", "Answer before the time ends and win points for your team!"]],
- "r12": [["A", "You are ready to leave the clinic!"], ["B", "Tick what you can do, and see your medical chart."], ["A", "Fully recovered! Great job, and get well soon!"]],
+ "r12": [["A", "You are ready to leave the clinic!"], ["B", "Write your health diary, tick what you can do, and see your medical chart."], ["A", "Fully recovered! Great job, and get well soon!"]],
 }
 DIAL_AR = {
- "hub": "أهلاً بك في عيادة المدينة! كل غرفة في العيادة نشاط: استمع، تكلّم، اقرأ، واكتب. ابدأ من الاستقبال.",
- "r1": "تعلّم ٣٠ كلمة طبية بالصور مع أفعالها: استمع، انظر، قل، تهجَّ.",
- "r2": "استمع إلى أليكس والدكتور أوليفر. اضغط السطر لتسمعه والكلمة الزرقاء لمعناها، ثم العب «من قالها؟» واختبار الفحص.",
- "r3": "ردّد الجمل، ثم مثّل دور أليكس أو الطبيب، ثم اصنع زيارتك الخاصة مع زميلك.",
- "r4": "نستخدم will للمستقبل: قرار، وعد، عرض مساعدة، طلب، رفض، توقّع.",
+ "hub": "أهلاً بك في عيادة المدينة! اختر طريقة التدريب: وحدك، مع زميل، أو مجموعات. ثم اختر غرفة: كل غرفة نشاط.",
+ "r1": "انظر إلى الصورة وقل اسمها، ثم قل جملة بها. في اللعبة الثانية تسمع الكلمة وتختار الصورة.",
+ "r2": "استمع إلى أليكس والدكتور أوليفر. تحكّم بالمشغّل: تشغيل، إيقاف، رجوع، تكرار. ثم خمّن الجملة التالية وحلّ اختبار الفحص.",
+ "r3": "استمع وقلّد الجمل (الظل)، ثم مثّل الزيارة: وحدك والتطبيق شريكك، أو مع زميلك وكلاكما ممثّل.",
+ "r4": "نستخدم will للمستقبل: قرار، وعد، عرض مساعدة، طلب، رفض، توقّع. في آلة الوعود تسمع موقفاً وتجيب بـ will.",
  "r5": "كل زجاجة دواء فعل مساعد (modal). افتحها، شاهد الفيديو، ثم عالج المريض بالإجابات الصحيحة.",
- "r6": "الطلبات المهذبة: Can you / Could you / Would you mind + ing / I wonder if I could.",
- "r7": "استمع إلى عشرة مقاطع حقيقية واكتب الكلمات الناقصة، ولاحظ كيف تتصل الكلمات في النطق.",
+ "r6": "الطلبات المهذبة: Can you / Could you / Would you mind + ing / I wonder if I could. شاهد المقطع وقلّد الممثّل.",
+ "r7": "استمع إلى عشرة مقاطع حقيقية، اكتب الكلمات الناقصة، ثم قل الجملة مثل الممثّل.",
  "r8": "بادئات الدرجة والحجم: over كثير جداً، under قليل جداً، super / mega كبير، mini / micro صغير.",
- "r9": "استمع لأسئلة الأستاذ محمد، شغّل المؤقت وأجب. إجاباتك محفوظة ويمكنك إرسالها.",
- "r10": "ابحث عن جمل في الحوار، ثم اكتب عن يومك وما تعلّمته.",
+ "r9": "أنت الطبيب في برنامج إذاعي مباشر! استمع للمتصل، اسأله، ثم أعطه نصيحتك بـ should / must / might / will. كلامك يصبح وصفة طبية حقيقية.",
+ "r10": "استمع لأسئلة الأستاذ محمد، شغّل المؤقت وأجب. إجاباتك محفوظة ويمكنك إرسالها.",
  "r11": "لعبة للصف كله: التطبيق يختار طالباً وبطاقة. أجب قبل انتهاء الوقت.",
- "r12": "ضع علامة على ما تستطيع فعله، وشاهد ملفك الطبي. تعافيت تماماً!",
+ "r12": "اكتب يومياتك الصحية، ضع علامة على ما تستطيع فعله، وشاهد ملفك الطبي. تعافيت تماماً!",
  "fin": "",
 }
 DIAL["fin"] = [["A", "Wow! You visited every room in the clinic!"], ["B", "You are fully recovered. See you next lesson!"]]
@@ -127,7 +127,7 @@ GLOSSEX = ["I'm glad you are here.", "I feel weak today.", "I have a sore throat
  "It helps your body fight the cold.", "Don't forget your medicine.", "My throat hurts.", "Take it after food. It's better for your stomach.", "Eat light food today.", "Heavy food makes you feel worse.", "Try not to overeat.", "I overeat when I'm stressed.",
  "Eat small meals.", "Smoking slows your recovery.", "Stay away from smoke.", "You will get better soon.", "The clinic feels calm.", "The patients feel comfortable.", "Take your medicine on time.", "Tell me your symptoms.",
  "Come back if you don't improve.", "Thanks! — Not at all.", "I feel drained.", "Follow these steps.", "Get well soon!"]
-WHO = [2, 6, 9, 13, 17, 20, 29, 35, 40, 45, 50, 65]
+NEXT = [5, 7, 11, 13, 18, 20, 26, 29, 35, 39, 49, 51, 53, 64]
 QUIZ = [  # question, options, correct index(es)
  ["Where did Alex go?", ["To school", "To the clinic", "To the market", "To the gym"], 1],
  ["Why did Alex feel weak?", ["Because he ate too much", "Because he didn't sleep well", "Because he worked too hard", "Because he ran fast"], 1],
@@ -186,7 +186,11 @@ WILLUSE = [["decision now", "قرار في اللحظة", "I'm tired. I will go 
 WILLGAME = [["It's cold in here. I will close the window.", 0], ["I promise I will call you tonight.", 1], ["Your bag looks heavy. I will carry it for you.", 2], ["Will you help me, please?", 3],
  ["I won't eat cold food today.", 4], ["I think Alex will feel better soon.", 5], ["My grandpa will tell the same story every day.", 6], ["I'm hungry. I will make a sandwich.", 0],
  ["I will be on time, I promise.", 1], ["Don't worry, I will open the door for you.", 2], ["Will you close the window, please?", 3], ["I think the doctor will check my throat.", 5]]
-WILLWRITE = [["Decision now", "I will "], ["Promise", "I will "], ["Offer help", "I will "], ["Guess", "I think "], ["Ask", "Will you "], ["Say no", "I won't "]]
+PROMISE = [["Your friend is sick in bed, and he has no food.", "offer help", "Don't worry. I will bring you some soup."], ["The doctor says: drink more water.", "promise", "I promise I will drink more water every day."],
+ ["You are very tired after work.", "decision now", "I'm so tired. I will go to bed early tonight."], ["Look at those dark clouds!", "guess", "I think it will rain soon."],
+ ["You want your brother to close the window.", "ask", "Will you close the window, please?"], ["Your friend offers you a cigarette.", "say no", "No, thanks. I won't smoke."],
+ ["Your teacher asks about your homework.", "promise", "I will finish it tonight, I promise."], ["It's your friend's birthday tomorrow.", "decision now", "I know! I will buy him a cake."],
+ ["Your grandfather can't read the small words on his medicine.", "offer help", "Let me help. I will read it for you."], ["Your sister has a sore throat. What will happen tomorrow?", "guess", "I think she will feel better tomorrow."]]
 
 # ---------- MODALS ----------
 MODALS = [
@@ -230,12 +234,14 @@ LADDER = [["Open the window.", "Can you open the window?", "Could you open the w
  ["Wait here.", "Can you wait here?", "Could you wait here, please?", "Would you mind waiting here?"]]
 MIND = [["Would you mind ___ the window? (open)", "opening"], ["Would you mind ___ the door? (close)", "closing"], ["Would you mind ___ a minute? (wait)", "waiting"], ["Would you mind ___ me with this bag? (help)", "helping"],
  ["Would you mind ___ the music down? (turn)", "turning"], ["Would you mind ___ out your cigar? (put)", "putting"], ["Would you mind ___ your name here? (write)", "writing"], ["Would you mind ___ again tomorrow? (come)", "coming"]]
-CIGARQ = [["What does the man ask the gentlemen to do?", ["Put out their cigars", "Leave the restaurant", "Pay for his steak", "Stop talking"], 0],
- ["Which polite form does he use first?", ["Would you mind putting out your cigars?", "Can you put out your cigars?", "Put out your cigars!", "May I put out your cigars?"], 0],
- ["Why does he ask them?", ["His steak tastes like cigar smoke", "He wants a cigar too", "He is the owner", "The waiter asked him"], 0],
- ["What do the men say about rules?", ["There's no rule that says they can't smoke", "Smoking is against the rules", "They will follow the rules", "They don't know the rules"], 0],
- ["What is the man's main point?", ["It is about good manners, not rules", "Rules are always right", "Steak is expensive", "Smoking is healthy"], 0],
- ["Where are they?", ["In a restaurant", "In a clinic", "In a school", "In a car"], 0]]
+CLIP9 = [["c9a", 0.0, 2.95, "Man", "Gentlemen, would you mind putting out your cigars, please?"], ["c9b", 2.95, 3.95, "Gentleman", "Come again?"],
+ ["c9c", 3.95, 6.85, "Man", "I ask, would you mind putting out your cigars, please?"], ["c9d", 6.85, 8.5, "Gentleman", "As a matter of fact, I would mind."],
+ ["c9e", 8.5, 10.6, "Man", "Please put out the cigars, okay?"], ["c9f", 19.3, 20.52, "Man", "Thank you."]]
+CLIP9Q = [["What does the man want the gentlemen to do?", ["Put out their cigars", "Leave the room", "Pay the bill", "Talk more quietly"], 0],
+ ["Which polite form does he use?", ["Would you mind putting out…?", "Can you put out…?", "You must put out…", "May I put out…?"], 0],
+ ["“Come again?” means…", ["Please say that again.", "Please come back later.", "Come here again.", "Goodbye."], 0],
+ ["“As a matter of fact, I would mind.” means…", ["No, I won't do it.", "Yes, no problem.", "I don't understand.", "Maybe later."], 0],
+ ["The man's last request, “Please put out the cigars, okay?”, is…", ["more direct", "more polite", "a question about time", "a promise"], 0]]
 SITU = [["You want to sit down in the waiting room, but a bag is on the chair.", "Could you move your bag, please?"], ["The room is too cold for the patient.", "Would you mind closing the window?"],
  ["You need to call your boss from the clinic.", "May I use your phone, please?"], ["You don't understand the doctor's instructions.", "Could you say that again, please?"],
  ["You want the nurse to bring you some warm water.", "Could you bring me some warm water, please?"], ["You want to leave work early to see a doctor.", "I wonder if I could leave early today."]]
@@ -271,12 +277,43 @@ TALKQ = ["When was the last time you visited a doctor? Why?", "What do you usual
 ROLE = {"doctor": ["Ask about symptoms: “How do you feel? How long have you felt like this?”", "Give advice with should / must / may: “You should drink warm water.”", "Say when to come back: “You can come back on…”"],
         "patient": ["Say how you feel: “I have a … and a …”", "Ask polite questions with may / could: “May I take this medicine after food?”", "Thank the doctor: “Thanks, doctor. See you.”"]}
 
-# ---------- records (worksheet) ----------
-HUNT = [["will", "Write THREE sentences with will / won't from the dialogue", r"\b(will|won't|I'll|you'll)\b"], ["polite", "THREE polite requests from the dialogue", r"\b(may i|could i|could you|can i|shall i)\b"],
- ["might", "THREE sentences with might", r"\bmight\b"], ["should", "THREE sentences with should", r"\b(should|shouldn't)\b"], ["must", "THREE sentences with must", r"\bmust\b"], ["prefix", "THREE words with a prefix", r"\b(under-slept|overeat|uncomfortable)\b"]]
+# ---------- records ----------
 CANDO = ["use will to talk about the future (positive, negative, questions)", "use can, could, should, must, have to, may, might, would, shall and ought to", "make words with over-, under-, super-, mega-, mini-, micro-",
  "make polite requests: could you, would you mind, I wonder if I could", "act a visit to the doctor: symptoms, advice and polite questions", "use medical words and new expressions"]
 STARTER = "Today, I visited the clinic in my English class. Alex had a sore throat, and the doctor said he should drink warm water. I learned that I must take my medicine on time. Tomorrow, I will practise polite requests: could you help me, please?"
+
+# ---------- Dr. You LIVE (creative free speaking) ----------
+DRQ = ["How long have you felt like this?", "Do you sleep well?", "What do you usually eat and drink?", "Do you exercise?"]
+DRQ_AR = ["منذ متى تشعر بهذا؟", "هل تنام جيداً؟", "ماذا تأكل وتشرب عادةً؟", "هل تمارس الرياضة؟"]
+CALLERS = [  # name, age, who, gender, colour, complaint, [answers to DRQ], thanks, symptoms
+ ["Sara", 19, "university student", "F", "#E2457A", "Hi, doctor! I'm Sara. I check my phone all the time, maybe two hundred times a day. I can't sleep before two in the morning, and my eyes hurt.",
+  ["Since the summer, and it's getting worse.", "No. I go to bed at midnight, but I watch videos until two.", "I drink a lot of energy drinks to stay awake.", "Not really. I sit on my bed with my phone."], "Thank you, doctor! I will put my phone away tonight. I promise!", ["phone all day", "can't sleep", "eyes hurt"]],
+ ["Omar", 25, "office worker", "M", "#2E6BE6", "Hello, doctor. I'm Omar. I drink six cups of coffee every day. My hands shake, and my heart beats really fast.",
+  ["For about two months, since I started my new job.", "Not really. I wake up three times every night.", "Coffee in the morning, coffee at lunch, and more coffee in the afternoon.", "No, I'm always too busy."], "Thanks, doctor! I will drink more water and only one coffee a day.", ["6 coffees a day", "hands shake", "fast heart"]],
+ ["Lina", 16, "high-school student", "F", "#7B5CF0", "Hi, doctor. I'm Lina. My exams start next week. I feel stressed, I can't focus, and I forget everything!",
+  ["For two weeks, since my teacher gave us the exam dates.", "No. I study until one in the morning.", "I'm too busy for real meals. I just eat chips and chocolate.", "I played basketball, but I stopped because of the exams."], "Thank you! I will make a study plan and sleep more.", ["exam stress", "can't focus", "forgets things"]],
+ ["Mr. Karim", 45, "accountant", "M", "#0E7C66", "Good morning, doctor. I'm Karim. I sit at my desk for ten hours a day. My back hurts, and my neck is stiff.",
+  ["For about a year, but it's worse now.", "Not well. My back hurts at night.", "I eat a big lunch at my desk, and I drink tea all day.", "No. I drive to work, and I sit all day."], "Thank you, doctor. I will stand up and walk every hour.", ["back pain", "stiff neck", "sits 10 hours"]],
+ ["Zaid", 21, "gamer", "M", "#F97316", "Hey, doctor. I'm Zaid. I play video games all night. Now I'm always late for class, and I have headaches.",
+  ["Since the new game came out, about a month ago.", "I sleep in the morning, from six to twelve.", "Pizza and soda, usually at three in the morning.", "Only in the game! My character exercises a lot."], "OK, doctor. I will stop playing at eleven. Well, maybe at midnight!", ["games all night", "late for class", "headaches"]],
+ ["Noor", 30, "shop owner", "F", "#E9A800", "Hello, doctor. I'm Noor. I'm very busy, so I eat fast food every day. I feel tired and slow all the time.",
+  ["For six months, since I opened my shop.", "I sleep okay, but I still feel tired in the morning.", "Burgers, fries, and sweet drinks. I don't have time to cook.", "No. I don't have time."], "Thank you, doctor. I will cook light food at the weekend for the whole week.", ["fast food", "always tired", "no time"]],
+ ["Ali", 18, "student", "M", "#0EA5E9", "Hi, doctor. I'm Ali. I want to speak English, but I'm very shy. When I speak, my heart beats fast and my face goes red.",
+  ["Since I was a child, I think.", "Yes, I sleep well, but not before English class!", "I'm never hungry before class. I only drink water.", "Yes, I play football with my friends."], "Thank you, doctor! I will speak English for five minutes every day.", ["very shy", "fast heart", "red face"]],
+ ["Huda", 27, "flight attendant", "F", "#14B8A6", "Hello, doctor. I'm Huda. I travel a lot for my job. I can't sleep on planes, and I feel drained all the time.",
+  ["For three months. I fly every week.", "No. I sleep four or five hours a night.", "Airport food, and a lot of coffee.", "Sometimes I walk around the airport. Does that count?"], "Thanks, doctor! I will try to sleep at the same time every day.", ["travels a lot", "can't sleep", "drained"]],
+ ["Yousif", 35, "teacher", "M", "#334155", "Hi, doctor. I'm Yousif. I always say yes to everyone, at work and at home. I have no time for myself, and I feel stressed.",
+  ["For a long time, maybe two years.", "Not really. I think about work in bed.", "I eat very fast, standing up. I don't enjoy my meals.", "I want to, but I have no time."], "Thank you, doctor. I will learn to say no, politely!", ["says yes to everyone", "no free time", "stressed"]],
+ ["Maryam", 22, "designer", "F", "#21A366", "Hi, doctor. I'm Maryam. I drink very little water, maybe one glass a day. In the afternoon, I get a headache, and I feel weak.",
+  ["For about three weeks.", "Yes, I sleep seven hours.", "Lots of tea and juice, but not much water.", "Yes, I go to the gym three times a week."], "Thank you, doctor. I will carry a water bottle everywhere!", ["little water", "headache", "feels weak"]]]
+DR_CHECK = [["should / shouldn't", ["should", "shouldn't", "should not"]], ["must / mustn't", ["must", "mustn't", "must not", "have to"]], ["might / may", ["might", "may"]], ["will", ["will", "won't", "i'll", "you'll", "it'll"]], ["because", ["because", "so"]]]
+DR_WHO = ["a taxi driver", "a chef", "a footballer", "a grandmother", "a YouTuber", "a pilot", "a barber", "a nurse", "a student", "a farmer"]
+DR_PROB = ["can't sleep", "has a headache every day", "has a sore throat", "has back pain", "feels stressed", "is always tired", "has a stomach ache", "has a bad cold", "has a cough", "feels weak"]
+DR_HABIT = ["plays games all night", "drinks five energy drinks a day", "eats sweets for breakfast", "works twelve hours a day", "never drinks water", "sits all day", "sleeps only four hours", "eats fast food every day", "never takes a break", "drinks cold drinks in winter"]
+MODETIP = {
+ "solo": "Solo: work at your own speed. Speak to the 🎤 to check, or tap ⏺ Rec to save your voice.",
+ "pairs": "Pairs: take turns. The banner shows whose turn it is. Help your partner, then swap!",
+ "groups": "Groups / class: teams take turns. Correct answers give points to the team whose turn it is."}
 
 # ---------- Emergency! class game ----------
 ER = {
@@ -315,6 +352,11 @@ def clips():
     for i, b in enumerate(BUILD): c[f"bw{i}"] = ("B", b[2].split(" / ")[0][0].upper() + b[2].split(" / ")[0][1:] + ".")
     for k, L in ER.items():
         for i, q in enumerate(L): c[f"er_{k}{i}"] = ("A", q.replace("“", "").replace("”", ""))
+    for i, c_ in enumerate(CALLERS):
+        c[f"c{i}c"] = (f"C{i}", c_[5]); c[f"c{i}t"] = (f"C{i}", c_[7])
+        for k, a in enumerate(c_[6]): c[f"c{i}a{k}"] = (f"C{i}", a)
+    for k, q in enumerate(DRQ): c[f"dq{k}"] = ("B", q)
+    for i, pm in enumerate(PROMISE): c[f"pm{i}"] = ("A", pm[0]); c[f"pa{i}"] = ("B", pm[2])
     c["starter"] = ("B", STARTER)
     return c
 

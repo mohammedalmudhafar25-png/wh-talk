@@ -13,7 +13,7 @@ def gem(k):
 files=[f for f in sorted(glob.glob(H+'/audio/*.mp3')) if os.path.basename(f)[:-4].rsplit('_',1)[0] in keep]+[f for f in sorted(glob.glob(H+'/real/*.mp3')) if not f.endswith('/rc.mp3')]
 for f in files:
     k=os.path.basename(f)[:-4];f=gem(k) or f;aud[k]='data:audio/mpeg;base64,'+b64(f);Dd[k]=round(dur(f),2)
-names=['HOSTS','ROOMS','DIAL','DIAL_AR','REACT','NARR','DLG','GLOSS','WHO','QUIZ','QFULL','WORDS','WILLFORM','WILLUSE','WILLGAME','WILLWRITE','MODALS','EXM','POLITE','LADDER','MIND','CIGARQ','SITU','CLIPS','CLIPFULL','PREF','PICQ','BUILD','TALKQ','ROLE','HUNT','CANDO','STARTER','ER','ER_TIP']
+names=['HOSTS','ROOMS','DIAL','DIAL_AR','REACT','NARR','DLG','GLOSS','NEXT','QUIZ','QFULL','WORDS','WILLFORM','WILLUSE','WILLGAME','PROMISE','MODALS','EXM','POLITE','LADDER','MIND','CLIP9','CLIP9Q','SITU','CLIPS','CLIPFULL','PREF','PICQ','BUILD','TALKQ','ROLE','CANDO','STARTER','ER','ER_TIP','DRQ','DRQ_AR','CALLERS','DR_CHECK','DR_WHO','DR_PROB','DR_HABIT','MODETIP']
 dat={k:getattr(data,k) for k in names};dat['WORDEX']=data.GLOSSEX
 dat['IMG']={os.path.basename(f)[:-5]:'data:image/webp;base64,'+b64(f) for f in sorted(glob.glob(H+'/img/*.webp'))}
 eng=open(H+'/engine.js',encoding='utf-8').read()
