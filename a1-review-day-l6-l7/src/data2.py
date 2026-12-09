@@ -1,19 +1,19 @@
-# Review Day v2 content. Speakers: S = Sara (story), O = Omar (story), M = Mia (host), N = Noah (host)
+# Review Day v2 content. Speakers: S = Lucy (story), O = Jack (story), M = Mia (host), N = Noah (host)
 CALL = [
  ('S', "Hello?"),
- ('O', "Hi, Sara! It's Omar. Whatcha doing?"),
- ('S', "Oh, hi, Omar! I'm cooking dolma with my mom. My little brother is watching cartoons, and my dad is sleeping on the sofa."),
+ ('O', "Hi, Lucy! It's Jack. Whatcha doing?"),
+ ('S', "Oh, hi, Jack! I'm cooking dolma with my mom. My little brother is watching cartoons, and my dad is sleeping on the sofa."),
  ('O', "Dolma? That sounds delicious!"),
  ('S', "It looks delicious too! We usually cook dolma on Fridays. It's our family tradition, especially in winter."),
  ('O', "Lucky you. I'm eating cold pizza in my room."),
- ('S', "Ha! You sound tired, Omar. Are you OK?"),
+ ('S', "Ha! You sound tired, Jack. Are you OK?"),
  ('O', "I am tired. This week was really tiring. I had three exams, and I slept only five hours a night."),
  ('S', "Oh no. So, what are you doing this weekend? Are you resting?"),
  ('O', "Well, I'm gonna visit my grandma tomorrow morning. I always visit her on Saturdays. She makes the best soup!"),
  ('S', "That sounds nice. What about Sunday?"),
  ('O', "I dunno. I sometimes play football with my friends on Sundays. But the sky looks dark. I think it will rain tomorrow."),
  ('S', "Then stay home and watch a movie!"),
- ('O', "Maybe. Actually, Sara, I have a problem."),
+ ('O', "Maybe. Actually, Lucy, I have a problem."),
  ('S', "What's wrong? Is there something I can do for you?"),
  ('O', "My sister's birthday is on Monday, and I'm forgetting everything this week! I don't have a present."),
  ('S', "Don't worry. We're going to the mall on Sunday afternoon. Come with us!"),
@@ -23,41 +23,41 @@ CALL = [
  ('S', "I am! I'm in a good mood. My cousin is coming from Baghdad tonight, and next month we're going on vacation to the north."),
  ('O', "That sounds amazing. OK, I'm gonna go now. My mom is calling me for dinner."),
  ('S', "Enjoy your cold pizza!"),
- ('O', "Ha ha! Bye, Sara!"),
+ ('O', "Ha ha! Bye, Lucy!"),
  ('S', "Bye!")]
 
 # Listening ladder. type: mc / tf / why / ex / deep.  ln = evidence line index
 LV = [
  {'k': 'catch', 'name': 'Catch it', 'ar': 'التقط المعلومة', 'pts': 1, 'tip': 'Listen and choose. Short, simple facts.', 'qs': [
-   {'t': 'mc', 'q': 'What is Sara doing when Omar calls?', 'o': ['She is cooking dolma.', 'She is watching cartoons.', 'She is sleeping on the sofa.'], 'a': 0, 'ln': 2},
-   {'t': 'mc', 'q': "What is Sara's little brother doing?", 'o': ['He is sleeping.', 'He is watching cartoons.', 'He is eating pizza.'], 'a': 1, 'ln': 2},
-   {'t': 'mc', 'q': 'What is Omar eating?', 'o': ['Dolma', 'Soup', 'Cold pizza'], 'a': 2, 'ln': 5},
-   {'t': 'mc', 'q': 'Who is Omar gonna visit tomorrow morning?', 'o': ['His sister', 'His grandma', 'His cousin'], 'a': 1, 'ln': 9}]},
+   {'t': 'mc', 'q': 'What is Lucy doing when Jack calls?', 'o': ['She is cooking dolma.', 'She is watching cartoons.', 'She is sleeping on the sofa.'], 'a': 0, 'ln': 2},
+   {'t': 'mc', 'q': "What is Lucy's little brother doing?", 'o': ['He is sleeping.', 'He is watching cartoons.', 'He is eating pizza.'], 'a': 1, 'ln': 2},
+   {'t': 'mc', 'q': 'What is Jack eating?', 'o': ['Dolma', 'Soup', 'Cold pizza'], 'a': 2, 'ln': 5},
+   {'t': 'mc', 'q': 'Who is Jack gonna visit tomorrow morning?', 'o': ['His sister', 'His grandma', 'His cousin'], 'a': 1, 'ln': 9}]},
  {'k': 'prove', 'name': 'Prove it', 'ar': 'أثبت ذلك', 'pts': 2, 'tip': 'True or false? Then find the line that proves it.', 'qs': [
-   {'t': 'tf', 'q': "Sara's family cooks dolma every day.", 'a': False, 'ln': 4, 'alt': [2, 18]},
-   {'t': 'tf', 'q': 'Omar is very tired this week.', 'a': True, 'ln': 7, 'alt': [5, 21]},
-   {'t': 'tf', 'q': 'Omar knows his plan for Sunday.', 'a': False, 'ln': 11, 'alt': [9, 16]},
-   {'t': 'tf', 'q': "Sara has a present for Omar's sister.", 'a': True, 'ln': 18, 'alt': [14, 20]}]},
+   {'t': 'tf', 'q': "Lucy's family cooks dolma every day.", 'a': False, 'ln': 4, 'alt': [2, 18]},
+   {'t': 'tf', 'q': 'Jack is very tired this week.', 'a': True, 'ln': 7, 'alt': [5, 21]},
+   {'t': 'tf', 'q': 'Jack knows his plan for Sunday.', 'a': False, 'ln': 11, 'alt': [9, 16]},
+   {'t': 'tf', 'q': "Lucy has a present for Jack's sister.", 'a': True, 'ln': 18, 'alt': [14, 20]}]},
  {'k': 'why', 'name': 'Why?', 'ar': 'لماذا؟', 'pts': 3, 'tip': 'Choose the reason. Then say it: “… because …”', 'qs': [
-   {'t': 'why', 'q': 'Omar says: “That sounds delicious!” Why “sounds”, and not “looks”?', 'o': ['Because he only hears about the dolma on the phone.', 'Because the dolma is very hot.', 'Because he is eating it now.'], 'a': 0, 'ln': 3,
+   {'t': 'why', 'q': 'Jack says: “That sounds delicious!” Why “sounds”, and not “looks”?', 'o': ['Because he only hears about the dolma on the phone.', 'Because the dolma is very hot.', 'Because he is eating it now.'], 'a': 0, 'ln': 3,
     'ex': 'sounds = from what we hear or what people tell us', 'xar': 'sounds: مبني على ما نسمعه أو ما يُقال لنا', 'say': 'He says “sounds” because he only hears about it.'},
-   {'t': 'why', 'q': 'Sara says: “It looks delicious too!” Why “looks”?', 'o': ['Because she can see the food.', 'Because she is guessing.', 'Because her mom told her.'], 'a': 0, 'ln': 4,
+   {'t': 'why', 'q': 'Lucy says: “It looks delicious too!” Why “looks”?', 'o': ['Because she can see the food.', 'Because she is guessing.', 'Because her mom told her.'], 'a': 0, 'ln': 4,
     'ex': 'looks = from what we see', 'xar': 'looks: مبني على ما نراه', 'say': 'She says “looks” because she can see the dolma.'},
-   {'t': 'why', 'q': 'Omar says: “This week was tiring. I am tired.” Why “tiring” for the week, and “tired” for Omar?', 'o': ['A thing makes you tired: tiring. A person feels: tired.', 'They mean the same thing.', 'Tiring is for the past, tired is for now.'], 'a': 0, 'ln': 7,
-    'ex': 'a tiring week (the thing) · I am tired (the person)', 'xar': 'tiring: الشيء المُتعِب · tired: الشخص التعبان', 'say': 'The week is tiring, and Omar feels tired.'},
+   {'t': 'why', 'q': 'Jack says: “This week was tiring. I am tired.” Why “tiring” for the week, and “tired” for Jack?', 'o': ['A thing makes you tired: tiring. A person feels: tired.', 'They mean the same thing.', 'Tiring is for the past, tired is for now.'], 'a': 0, 'ln': 7,
+    'ex': 'a tiring week (the thing) · I am tired (the person)', 'xar': 'tiring: الشيء المُتعِب · tired: الشخص التعبان', 'say': 'The week is tiring, and Jack feels tired.'},
    {'t': 'why', 'q': '“I think it will rain tomorrow.” Why “will”, and not “gonna”?', 'o': ['It is a guess (a prediction), not a fixed plan.', 'It is happening right now.', 'Will is more polite.'], 'a': 0, 'ln': 11,
     'ex': 'will = a prediction, a guess (about 90%) · gonna = a plan we decided (100%)', 'xar': 'will للتوقّع · gonna للخطة المؤكدة', 'say': 'He uses will because it is a guess.'},
    {'t': 'why', 'q': '“We usually cook dolma on Fridays, especially in winter.” Why “especially”, and not “specially”?', 'o': ['Because it means “more than at other times”.', 'Because it means “for a special purpose”.', 'Because it is a food word.'], 'a': 0, 'ln': 4,
     'ex': 'especially = more than others · specially = for a special purpose', 'xar': 'especially: خصوصاً · specially: خصّيصاً', 'say': 'Especially means more than at other times.'}]},
  {'k': 'example', 'name': 'Give me an example', 'ar': 'أعطني مثالاً', 'pts': 4, 'tip': 'Listen to the line, then give YOUR example. Speak!', 'qs': [
-   {'t': 'ex', 'q': "Sara's brother is watching cartoons right now. Give an example: what is someone in your family doing right now?", 'ln': 2, 'exp': [['am / is / are + -ing', ['is', 'are', 'am']], ['an -ing verb', ['ing']]], 'm': 'My sister is studying, and my mom is drinking tea.'},
-   {'t': 'ex', 'q': 'Sara usually cooks dolma on Fridays. Give an example of something you usually or always do on Fridays.', 'ln': 4, 'exp': [['usually / always / often / sometimes', ['usually', 'always', 'often', 'sometimes']], ['Friday', ['friday', 'fridays']]], 'm': 'I always visit my uncle on Fridays, and we usually eat fish.'},
-   {'t': 'ex', 'q': 'Omar is gonna visit his grandma. Give an example of your plan for this weekend.', 'ln': 9, 'exp': [['gonna / going to / planning to', ['gonna', 'going to', 'planning to', 'planning']]], 'm': "I'm gonna play football, and I'm planning to visit my friend."},
-   {'t': 'ex', 'q': 'Omar says: “The sky looks dark.” Give an example with sounds, looks or seems about something around you now.', 'ln': 11, 'exp': [['sounds / looks / seems', ['sounds', 'looks', 'seems', 'look', 'sound', 'seem']]], 'm': 'The teacher looks happy today, and the lesson seems easy.'}]},
+   {'t': 'ex', 'q': "Lucy's brother is watching cartoons right now. Give an example: what is someone in your family doing right now?", 'ln': 2, 'exp': [['am / is / are + -ing', ['is', 'are', 'am']], ['an -ing verb', ['ing']]], 'm': 'My sister is studying, and my mom is drinking tea.'},
+   {'t': 'ex', 'q': 'Lucy usually cooks dolma on Fridays. Give an example of something you usually or always do on Fridays.', 'ln': 4, 'exp': [['usually / always / often / sometimes', ['usually', 'always', 'often', 'sometimes']], ['Friday', ['friday', 'fridays']]], 'm': 'I always visit my uncle on Fridays, and we usually eat fish.'},
+   {'t': 'ex', 'q': 'Jack is gonna visit his grandma. Give an example of your plan for this weekend.', 'ln': 9, 'exp': [['gonna / going to / planning to', ['gonna', 'going to', 'planning to', 'planning']]], 'm': "I'm gonna play football, and I'm planning to visit my friend."},
+   {'t': 'ex', 'q': 'Jack says: “The sky looks dark.” Give an example with sounds, looks or seems about something around you now.', 'ln': 11, 'exp': [['sounds / looks / seems', ['sounds', 'looks', 'seems', 'look', 'sound', 'seem']]], 'm': 'The teacher looks happy today, and the lesson seems easy.'}]},
  {'k': 'deep', 'name': 'Think deeper', 'ar': 'فكّر أعمق', 'pts': 5, 'tip': 'Your opinion, with reasons and examples from the call.', 'qs': [
-   {'t': 'deep', 'q': 'Is Sara a good friend? Why? Give two reasons from the call.', 'ln': 14, 'exp': [['because', ['because']], ['a reason from the call', ['cake', 'mall', 'help', 'present', 'something i can do']]], 'm': "Yes, she is a good friend because she asks, “Is there something I can do for you?” and she is planning to make a cake for Omar's sister."},
-   {'t': 'deep', 'q': "Omar's week was tiring. What makes YOUR week tiring? Compare your week with Omar's week.", 'ln': 7, 'exp': [['tiring / tired', ['tiring', 'tired']], ['because / but', ['because', 'but']]], 'm': 'My week is tiring too, because I work and study. But I sleep more than Omar.'},
-   {'t': 'deep', 'q': 'Sara asks: “Is there something I can do for you?” When do you say this? Give a real example from your life.', 'ln': 14, 'exp': [['is there something I can do for you', ['something i can do', 'can do for you']], ['when / because', ['when', 'because']]], 'm': 'I say it when my friend looks sad. For example, yesterday my brother was tired, so I said, “Is there something I can do for you?”'}]}]
+   {'t': 'deep', 'q': 'Is Lucy a good friend? Why? Give two reasons from the call.', 'ln': 14, 'exp': [['because', ['because']], ['a reason from the call', ['cake', 'mall', 'help', 'present', 'something i can do']]], 'm': "Yes, she is a good friend because she asks, “Is there something I can do for you?” and she is planning to make a cake for Jack's sister."},
+   {'t': 'deep', 'q': "Jack's week was tiring. What makes YOUR week tiring? Compare your week with Jack's week.", 'ln': 7, 'exp': [['tiring / tired', ['tiring', 'tired']], ['because / but', ['because', 'but']]], 'm': 'My week is tiring too, because I work and study. But I sleep more than Jack.'},
+   {'t': 'deep', 'q': 'Lucy asks: “Is there something I can do for you?” When do you say this? Give a real example from your life.', 'ln': 14, 'exp': [['is there something I can do for you', ['something i can do', 'can do for you']], ['when / because', ['when', 'because']]], 'm': 'I say it when my friend looks sad. For example, yesterday my brother was tired, so I said, “Is there something I can do for you?”'}]}]
 
 # Group discussion arena (Lesson 6 + Lectures 11-12, topics NOT used in Stop 1)
 DQ = [
@@ -134,6 +134,6 @@ TOOLS = {'over-': ['too much', 'أكثر من اللازم'], 'under-': ['too li
 
 DIAL = {
  'hub': [('A', "Hi everyone! I'm Mia, and welcome to Review Day!"), ('B', "And I'm Noah. Three stops today: a listening challenge, a group discussion arena, and a Level Up game for the next lesson."), ('A', "Go in order: one, two, three. Speak a lot, and have fun!")],
- 'w': [('B', "Ring ring! Omar is calling his friend Sara on a Friday evening."), ('A', "Listen to the call. The questions start easy, and then they grow: prove it, explain why, give an example, and think deeper."), ('B', "Finish a level to unlock the next one. Ready? Let's listen!")],
+ 'w': [('B', "Ring ring! Jack is calling his friend Lucy on a Friday evening."), ('A', "Listen to the call. The questions start easy, and then they grow: prove it, explain why, give an example, and think deeper."), ('B', "Finish a level to unlock the next one. Ready? Let's listen!")],
  'r': [('A', "Welcome to the Discussion Arena! Three or four groups, one big screen."), ('B', "Every group gets a topic card. Prepare together, then your speaker talks, and another group asks a challenge question."), ('A', "Use the must-use words, give reasons and examples, and win points for your group!")],
  'p': [('B', "Level Up time! This is a sneak peek at Lesson Seven."), ('A', "Every card has a situation. Say it simply first. That's bronze. Then upgrade it with a new word for silver, and add a reason for gold!"), ('B', "Every upgrade goes into your toolbox. Let's level up your sentences!")]}

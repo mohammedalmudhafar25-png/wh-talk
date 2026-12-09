@@ -32,7 +32,7 @@ GLOSS = [[w, '', [w]] for w in ['always', 'usually', 'often', 'sometimes', 'espe
          'can', 'could', 'should', 'must', 'have to', 'might', 'may', 'shall', 'ought to', 'would you mind', 'overeat', 'megastore', 'minibus', 'superstrong', 'underpaid', 'microscopic', 'headache', 'medicine', 'cold', 'fever']]
 DIAL = {k: [[r, t] for r, t in v] for k, v in DIAL2.items()}
 DIAL_AR = {'hub': 'مرحباً! ثلاث محطات اليوم: تحدّي استماع، ساحة نقاش للمجموعات، ولعبة تطوير الجمل للدرس القادم.',
-           'w': 'عمر يتصل بصديقته سارة. استمع للمكالمة: الأسئلة تبدأ سهلة ثم تصعب: أثبت، اشرح لماذا، أعطِ مثالاً، وفكّر أعمق. أنهِ المستوى لتفتح التالي.',
+           'w': 'جاك يتصل بصديقته لوسي. استمع للمكالمة: الأسئلة تبدأ سهلة ثم تصعب: أثبت، اشرح لماذا، أعطِ مثالاً، وفكّر أعمق. أنهِ المستوى لتفتح التالي.',
            'r': 'ساحة النقاش: ٣ أو ٤ مجموعات. كل مجموعة تأخذ موضوعاً، تحضّر، يتكلم المتحدث، ثم تسأل مجموعة أخرى سؤال تحدٍّ.',
            'p': 'طوّر جملتك: برونزية بسيطة، ثم فضية بكلمة جديدة، ثم ذهبية مع سبب. كل كلمة جديدة تدخل صندوق أدواتك.'}
 REACT = {'ok': [['A' if i % 2 == 0 else 'B', t] for i, t in enumerate(["Great job!", "Yes! That's right!", "Perfect!", "Nice one!", "Excellent!"])],
