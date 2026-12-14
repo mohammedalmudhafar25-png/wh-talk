@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><!--MYALM-APP v1--><meta name="myalm-web" content="https://mohammedalmudhafar25-png.github.io/wh-talk/murder-case-ravenmoor-manor/"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1E2A5A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><script>/* MYALM App Layer v1 — makes any MYALM lesson work everywhere.
+   - Web (https): registers the offline service worker, shows "Install app" + offline-download progress,
+     asks the browser to keep the lesson's saved progress/recordings (persistent storage).
+   - Offline file (opened from WhatsApp / Files = file:// or content://): recording falls back to the
+     phone's own voice recorder, speech-check is switched off cleanly, and a small "Get the app" button
+     explains how to install the full app so it keeps working forever.
+   - Any page: if the microphone can't be opened, recording still works through the phone recorder.
+   Runs before the lesson code. Self-contained, no network needed. */
+(function () {
+  'use strict';
+  if (window.MYALM_APP) return;
+  var W = window, D = document, N = navigator;
+  var meta = function (n) { var m = D.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
+  var WEB = meta('myalm-web');
+  var proto = location.protocol;
+  var isHttp = proto === 'https:' || proto === 'http:';
+  var secure = !!W.isSecureContext;
+  var standalone = (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || N.standalone === true;
+  var isIOS = /iPad|iPhone|iPod/.test(N.userAgent) || (N.platform === 'MacIntel' && N.maxTouchPoints > 1);
+  var KEY = 'myalmApp_' + (location.pathname.replace(/[^a-z0-9]+/gi, '_').slice(-60) || 'x');
+  var ls = { get: function (k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} } };
+  var APP = W.MYALM_APP = { web: WEB, secure: secure, file: !isHttp, standalone: standalone, phoneRecorder: false };
+
+  /* ---------- 1. Speech check: switch off where it can never work (insecure page) ---------- */
+  if (!secure) {
+    ['SpeechRecognition', 'webkitSpeechRecognition'].forEach(function (k) {
+      try { Object.defineProperty(W, k, { value: undefined, configurable: true, writable: true }); } catch (e) {}
+    });
+  }
+
+  /* Lessons that record inside the page themselves opt out of the phone-recorder fallback with
+     <meta name="myalm-recorder" content="inapp"> (placed before <meta charset>). */
+  var INAPP_REC = meta('myalm-recorder') === 'inapp';
+  APP.inappRecorder = INAPP_REC;
+  if (!INAPP_REC) (function () {
+  /* ---------- 2. Recording that never fails: phone-recorder fallback ---------- */
+    var actx = null;
+    function silentStream() {
+      try {
+        var AC = W.AudioContext || W.webkitAudioContext;
+        actx = actx || new AC();
+        var dst = actx.createMediaStreamDestination();
+        var s = dst.stream; s.__myalmFake = true; return s;
+      } catch (e) {
+        var t = { kind: 'audio', enabled: true, stop: function () {} };
+        return { __myalmFake: true, active: true, getTracks: function () { return [t]; }, getAudioTracks: function () { return [t]; } };
+      }
+    }
+    var picker = null;
+    /* Opens the phone's recorder (or file picker). Resolves only when a recording comes back;
+       if the student backs out, onCancel runs and the same picker can be reopened by the next tap. */
+    function pickAudio(onCancel) {
+      return new Promise(function (resolve) {
+        if (picker && picker.parentNode) picker.parentNode.removeChild(picker);
+        var inp = picker = D.createElement('input');
+        inp.type = 'file'; inp.accept = 'audio/*'; inp.setAttribute('capture', 'user');
+        inp.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px';
+        var left = false, t = 0;
+        function cancelled() { if (!inp.files || !inp.files.length) onCancel && onCancel(); }
+        inp.addEventListener('change', function () { clearTimeout(t); if (inp.files && inp.files[0]) { cleanup(); resolve(inp.files[0]); } });
+        inp.addEventListener('cancel', function () { clearTimeout(t); cancelled(); });
+        function onBlur() { left = true; }
+        function onBack() { if (D.hidden) { left = true; return; } if (left) { left = false; clearTimeout(t); t = setTimeout(cancelled, 4000); } }
+        function cleanup() { W.removeEventListener('blur', onBlur); W.removeEventListener('focus', onBack); D.removeEventListener('visibilitychange', onBack); }
+        W.addEventListener('blur', onBlur); W.addEventListener('focus', onBack); D.addEventListener('visibilitychange', onBack);
+        (D.body || D.documentElement).appendChild(inp);
+        inp.__open = function () { try { inp.click(); } catch (e) {} };
+        inp.__open();
+      });
+    }
+    function PhoneRecorder(stream) {
+      this.stream = stream; this.state = 'inactive'; this.mimeType = ''; this._l = {};
+      this.ondataavailable = this.onstop = this.onstart = this.onerror = this.onpause = this.onresume = null;
+      this.audioBitsPerSecond = 0;
+    }
+    PhoneRecorder.prototype = {
+      addEventListener: function (t, f) { (this._l[t] = this._l[t] || []).push(f); },
+      removeEventListener: function (t, f) { var a = this._l[t] || []; var i = a.indexOf(f); if (i > -1) a.splice(i, 1); },
+      dispatchEvent: function () { return true; },
+      _emit: function (t, ev) { ev = ev || {}; ev.type = t; ev.target = this; if (typeof this['on' + t] === 'function') try { this['on' + t](ev); } catch (e) { console.error(e); }
+        (this._l[t] || []).slice().forEach(function (f) { try { f(ev); } catch (e) { console.error(e); } }); },
+      start: function () {
+        var me = this; if (me.state === 'recording') return;
+        me.state = 'recording'; me._emit('start');
+        tip('🎙 Your phone recorder opens now — record, then tap ✓ / Done.', 'سيفتح مسجّل الهاتف: سجّل صوتك ثم اضغط ✓ أو تم');
+        me._p = pickAudio(function () {
+          tip('No recording yet — tap the record / mic button again to open the recorder.', 'ما تم التسجيل بعد — اضغط زر التسجيل مرة ثانية');
+        }).then(function (f) {
+          me.mimeType = f.type || 'audio/mp4'; me._emit('dataavailable', { data: f });
+          me.state = 'inactive'; me._emit('stop');
+        });
+      },
+      stop: function () {
+        /* a tap on "Stop" gives a fresh user gesture: reopen the recorder if the phone blocked it */
+        if (this.state === 'recording' && picker && !picker.files.length && picker.__open) picker.__open();
+      },
+      pause: function () {}, resume: function () {}, requestData: function () {}
+    };
+    var RealMR = W.MediaRecorder;
+    function MR(stream, opts) {
+      if (!RealMR || (stream && stream.__myalmFake)) return new PhoneRecorder(stream);
+      return opts ? new RealMR(stream, opts) : new RealMR(stream);
+    }
+    MR.isTypeSupported = function (t) { return RealMR && RealMR.isTypeSupported ? RealMR.isTypeSupported(t) : /^audio\//.test(t || ''); };
+    if (RealMR) MR.prototype = RealMR.prototype;
+    try { W.MediaRecorder = MR; } catch (e) {}
+  
+    var md = N.mediaDevices;
+    var realGUM = md && md.getUserMedia ? md.getUserMedia.bind(md) : null;
+    function fallbackGUM(c) {
+      if (c && c.video) return Promise.reject(new Error('NotSupported'));
+      APP.phoneRecorder = true; return Promise.resolve(silentStream());
+    }
+    function gum(c) {
+      if (!realGUM || !secure) return fallbackGUM(c);
+      return realGUM(c).catch(function (err) {
+        if (c && c.video) throw err;
+        if (err && err.name === 'NotAllowedError') tip('Microphone is blocked — using your phone recorder instead.', 'الميكروفون مقفول، راح نستخدم مسجّل الهاتف');
+        return fallbackGUM(c);
+      });
+    }
+    try {
+      if (!md) Object.defineProperty(N, 'mediaDevices', { value: { getUserMedia: gum, enumerateDevices: function () { return Promise.resolve([]); } }, configurable: true });
+      else md.getUserMedia = gum;
+    } catch (e) {}
+    /* very old API some lessons may call */
+    if (!N.getUserMedia) N.getUserMedia = function (c, ok, bad) { gum(c).then(ok, bad); };
+  
+    })();
+  /* ---------- 3. UI: small toast + install / get-the-app sheet ---------- */
+  var css = '.myalm-tip{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:2147483600;background:#1E2A5A;color:#fff;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:88vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}'
+    + '.myalm-tip.on{opacity:1}.myalm-tip .myalm-ar,.myalm-sh .myalm-ar{display:block;direction:rtl;font-weight:500;color:inherit;opacity:1;margin-top:2px;font-size:inherit}'
+    + '.myalm-fab{position:fixed;left:12px;bottom:12px;z-index:2147483500;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 13px 8px 10px;background:#0FB5A6;color:#fff;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 18px rgba(15,181,166,.45);cursor:pointer;opacity:.95}'
+    + '.myalm-fab svg{width:18px;height:18px;flex:none}.myalm-fab .pc{font-weight:700;opacity:.9}.myalm-fab.mini{padding:9px}.myalm-fab.mini .lb{display:none}'
+    + '.myalm-sh{position:fixed;inset:0;z-index:2147483550;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
+    + '.myalm-sh .b{background:#fff;color:#1E2A5A;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 20px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.2);max-height:88vh;overflow:auto}'
+    + '.myalm-sh h3{margin:0 0 6px;font-size:19px}.myalm-sh ol{margin:8px 0 12px;padding-left:22px}.myalm-sh li{margin:6px 0}'
+    + '.myalm-sh .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.myalm-sh button,.myalm-sh a.btn{flex:1;min-width:130px;border:0;border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}'
+    + '.myalm-sh .go{background:#0FB5A6;color:#fff}.myalm-sh .no{background:#EEF2F7;color:#1E2A5A}.myalm-sh .note{background:#FFF7E0;border-radius:12px;padding:8px 12px;font-size:13.5px;margin-top:10px}'
+    + '.myalm-sh .k{display:inline-block;background:#EEF2F7;border-radius:6px;padding:0 6px;font-weight:700}';
+  function addCss() { if (D.getElementById('myalm-app-css')) return; var s = D.createElement('style'); s.id = 'myalm-app-css'; s.textContent = css; (D.head || D.documentElement).appendChild(s); }
+  var tipEl = null, tipT = 0;
+  function tip(en, ar, ms) {
+    if (!D.body) return;
+    addCss();
+    if (!tipEl) { tipEl = D.createElement('div'); tipEl.className = 'myalm-tip'; D.body.appendChild(tipEl); }
+    tipEl.innerHTML = en + (ar ? '<span class="myalm-ar">' + ar + '</span>' : '');
+    tipEl.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(function () { tipEl.classList.remove('on'); }, ms || 4200);
+  }
+  APP.tip = tip;
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>';
+  var fab = null, deferred = null, pct = -1, offlineReady = ls.get('ready') === '1';
+
+  function sheet(html) {
+    addCss();
+    var s = D.createElement('div'); s.className = 'myalm-sh';
+    s.innerHTML = '<div class="b" role="dialog" aria-modal="true">' + html + '</div>';
+    s.addEventListener('click', function (e) { if (e.target === s || (e.target.closest && e.target.closest('[data-close]'))) s.remove(); });
+    D.body.appendChild(s); return s;
+  }
+  function steps() {
+    if (isIOS) return '<ol><li>Open this link in <b>Safari</b>.</li><li>Tap <span class="k">Share ⬆</span> then <span class="k">Add to Home Screen</span>.</li><li>Open the lesson from its icon. It works without internet.</li></ol>'
+      + '<p class="myalm-ar">افتح الرابط بسفاري ← زر المشاركة ⬆ ← «إضافة إلى الشاشة الرئيسية». بعدها افتح الدرس من الأيقونة، ويشتغل بدون إنترنت.</p>';
+    return '<ol><li>Open this link in <b>Chrome</b>.</li><li>Tap <span class="k">Install</span> below, or <span class="k">⋮</span> → <span class="k">Add to Home screen / Install app</span>.</li><li>Open the lesson from its icon. It works without internet.</li></ol>'
+      + '<p class="myalm-ar">افتح الرابط بكروم ← اضغط «تثبيت» أو ⋮ ← «إضافة إلى الشاشة الرئيسية». بعدها افتح الدرس من الأيقونة، ويشتغل بدون إنترنت.</p>';
+  }
+  function openInstall() {
+    if (deferred) { var d = deferred; deferred = null; d.prompt(); (d.userChoice || Promise.resolve()).then(function (r) { if (r && r.outcome === 'accepted') hideFab(); }); return; }
+    var s = sheet('<h3>📲 Save this lesson as an app</h3><p>One time only. Then it opens like an app, works <b>offline</b>, records your voice, checks your speaking and keeps your progress.</p>' + steps()
+      + (pct >= 0 && pct < 100 ? '<div class="note">Downloading for offline use: <b>' + pct + '%</b> — keep this page open until it says “Ready offline”.</div>' : '')
+      + (offlineReady ? '<div class="note">✓ Ready offline on this phone. <span class="myalm-ar">✓ جاهز بدون إنترنت على هذا الجهاز</span></div>' : '')
+      + '<div class="row"><button class="no" data-close>OK</button></div>');
+    return s;
+  }
+  function openGetApp() {
+    var link = WEB ? '<a class="btn go" href="' + WEB + '" target="_blank" rel="noopener">Open the app link</a>' : '';
+    sheet('<h3>📲 Get the full app (free)</h3>'
+      + '<p>You opened the <b>file copy</b>. Phones only lend a file from WhatsApp for a short time, so it can stop opening later (“page can’t be reached”), and the microphone check is blocked.</p>'
+      + '<p class="myalm-ar">إنت فاتح نسخة الملف. الواتساب يسمح بفتح الملف لفترة قصيرة، فممكن بعدين يطلع «لا يمكن الوصول للصفحة»، والميكروفون ما يشتغل بالكامل.</p>'
+      + '<p><b>Best:</b> open the app link once and install it — it then works forever, even offline.</p>'
+      + '<p class="myalm-ar"><b>الأفضل:</b> افتح رابط التطبيق مرة وحدة وثبّته — بعدها يشتغل دائماً حتى بدون إنترنت.</p>'
+      + (WEB ? '' : '<div class="note">Ask your teacher for the app link. <span class="myalm-ar">اطلب رابط التطبيق من الأستاذ</span></div>')
+      + (INAPP_REC ? '<div class="note">🎙 To record your voice inside the lesson, open the app link above in Chrome or Safari and allow the microphone.<span class="myalm-ar">لتسجيل صوتك داخل الدرس افتح رابط التطبيق في Chrome أو Safari واسمح باستخدام الميكروفون</span></div>' : ''
+      + '<div class="note">In this file copy, 🎙 recording still works: your phone’s recorder opens, you record, then tap ✓.<span class="myalm-ar">بهذي النسخة التسجيل يشتغل عن طريق مسجّل الهاتف: سجّل ثم اضغط ✓</span></div>')
+      + '<div class="row">' + link + '<button class="no" data-close>Continue here</button></div>');
+  }
+  function hideFab() { if (fab) { fab.remove(); fab = null; } }
+  function makeFab(label, onClick) {
+    if (!D.body) return; addCss(); hideFab();
+    fab = D.createElement('button'); fab.type = 'button'; fab.className = 'myalm-fab';
+    fab.innerHTML = ICON + '<span class="lb">' + label + '</span><span class="pc"></span>';
+    fab.addEventListener('click', onClick); D.body.appendChild(fab);
+    setTimeout(function () { if (fab) fab.classList.add('mini'); }, 9000);
+  }
+  function setPct(p) {
+    pct = p; if (!fab) return;
+    var el = fab.querySelector('.pc'); if (el) el.textContent = p >= 0 && p < 100 ? p + '%' : '';
+  }
+
+  function onReady() {
+    if (!isHttp || !secure) {
+      /* file copy (WhatsApp / Files / USB) or an insecure page: always offer the app; open the explanation automatically the first time */
+      makeFab('Get the app', openGetApp);
+      if (ls.get('seen') !== '1') { ls.set('seen', '1'); setTimeout(openGetApp, 900); }
+      return;
+    }
+    if (standalone) return; /* already installed */
+    makeFab('Install', openInstall);
+    if (offlineReady) setPct(-1);
+  }
+
+  /* ---------- 4. Offline service worker (web only) ---------- */
+  if (isHttp && secure && 'serviceWorker' in N && meta('myalm-sw') !== 'off') {
+    W.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    W.addEventListener('appinstalled', function () { hideFab(); tip('✓ Installed! Open it from your home screen.', '✓ تم التثبيت! افتحه من الشاشة الرئيسية'); });
+    N.serviceWorker.addEventListener('message', function (e) {
+      var m = e.data || {};
+      if (m.type === 'myalm-progress') setPct(Math.floor(100 * m.done / Math.max(1, m.total)));
+      if (m.type === 'myalm-ready') {
+        setPct(-1);
+        if (!offlineReady) { offlineReady = true; ls.set('ready', '1'); tip('✓ Ready offline — this lesson now works without internet.', '✓ جاهز بدون إنترنت — الدرس يشتغل الآن بدون نت'); }
+      }
+    });
+    W.addEventListener('load', function () {
+      N.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW', e); });
+      /* ask the worker to finish downloading any lesson files still missing (resumes after a bad connection) */
+      N.serviceWorker.ready.then(function (reg) { try { reg.active && reg.active.postMessage({ type: 'myalm-check' }); } catch (e) {} });
+      N.serviceWorker.addEventListener('controllerchange', function () {
+        N.serviceWorker.ready.then(function (reg) { try { reg.active && reg.active.postMessage({ type: 'myalm-check' }); } catch (e) {} });
+      });
+      if (N.storage && N.storage.persist) N.storage.persist().catch(function () {});
+    });
+  }
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', onReady); else onReady();
+})();
+</script><!--/MYALM-APP--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case File: The Ravenmoor Manor Murder</title>
+<style>
+:root{--bg:#0f0b0d;--card:#1b1418;--line:#3a2a30;--red:#a3202f;--gold:#c9a45c;--tx:#eadfd3;--mu:#9a8a85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#241519,#0f0b0d 70%);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.w{max-width:900px;margin:auto;padding:16px}
+h1,h2,h3{font-weight:normal;letter-spacing:.04em;margin:.3em 0}h1{color:var(--gold);text-align:center;font-size:1.9em}
+.sub{text-align:center;color:var(--mu);font-style:italic;margin-bottom:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+nav button{background:none;border:1px solid var(--line);color:var(--mu);padding:6px 10px;border-radius:20px;font:inherit;font-size:.82em;cursor:pointer}
+nav button.on{background:var(--red);color:#fff;border-color:var(--red)}nav button:disabled{opacity:.3;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.card h3{color:var(--gold)}.tag{display:inline-block;font-size:.72em;text-transform:uppercase;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:1px 8px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.sus{position:relative}.sus .ic{font-size:2.2em}.sus.out{opacity:.35;filter:grayscale(1)}.sus.out::after{content:"ELIMINATED";position:absolute;top:10px;right:10px;color:var(--red);font-size:.75em;border:1px solid var(--red);padding:2px 6px;transform:rotate(6deg)}
+.b{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:6px;font:inherit;cursor:pointer;margin:6px 6px 0 0}.b:hover{background:#c0283a}.b.g{background:none;border:1px solid var(--gold);color:var(--gold)}.b:disabled{opacity:.4;cursor:not-allowed}
+.clue{border-left:3px solid var(--gold)}.q{color:var(--gold);font-style:italic}
+textarea{width:100%;min-height:80px;background:#120d10;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+.ok{color:#7fd48a}.bad{color:#ff7a7a}.c{text-align:center}
+</style></head><body><div class="w">
+<h1>🕯️ The Ravenmoor Manor Murder</h1>
+<div class="sub">Victorian Gothic · Case #001 · Every case hides a lie.</div>
+<nav id="nav"></nav><div id="v"></div></div>
+<script>
+const SUS=[
+{id:'con',n:'Lady Constance Blackwood',r:'The wife',i:'👗',m:'She inherits the estate and is tired of a cold marriage.',a:'Playing the piano in the music room all evening. The maid heard the music, but it stopped for a while.'},
+{id:'fin',n:'Dr. Harold Finch',r:'Family physician',i:'🩺',m:'He is in debt and loved by the whole village.',a:'Visiting a sick patient, Mrs. Dunn, in the village. He returned at 10:30 pm.'},
+{id:'sil',n:'Silas Crane',r:'The butler',i:'🗝️',m:'Lord Blackwood dismissed him this morning after 30 years of service.',a:'Working in the wine cellar, alone, until 9:30 pm.'},
+{id:'bea',n:'Miss Beatrice Holloway',r:'The secretary',i:'✒️',m:'She knows every secret in the house and was passed over for a raise.',a:'Typing letters in the study next door.'},
+{id:'jul',n:'Captain Julian Blackwood',r:'The nephew',i:'🎩',m:'He owes £2,000 in gambling debts and wants his uncle\'s money.',a:'Smoking on the terrace in the cold.'},
+{id:'agn',n:'Mrs. Agnes Pike',r:'The cook',i:'🍲',m:'Lord Blackwood was going to cut the kitchen staff.',a:'In the kitchen preparing tomorrow\'s bread.'}];
+const KILLER='fin';
+const R=[
+{t:'Round 1 · The Scene',c:[['🥃 The Brandy','A half-empty decanter and a glass stand on the desk. Silas brought the brandy at 8:45 pm.'],['✉️ The Letter','In Lord Blackwood\'s pocket: a dismissal letter for Silas, dated today.'],['🧹 Cellar Dust','Grey cellar dust is on the library carpet. Silas\'s cellar keys are missing from his belt.']],q:'Who had the means and the anger? Do the clues point too easily at one person?'},
+{t:'Round 2 · Secrets',c:[['💷 The IOU','A £2,000 IOU signed by Julian is in the desk. The servants heard them shouting at 7 pm.'],['🕰️ The Clock','The library clock stopped at 9:10 pm. Lord Blackwood fell against it.'],['🔥 Burnt Paper','Beatrice saw Lord Blackwood burn a letter marked "Hospital Fund" that afternoon.']],q:'Who else wanted him silent? Why would he burn a letter about the hospital?'},
+{t:'Round 3 · The Turn',c:[['🧪 Police Chemist','The brandy and the glass are CLEAN. There is no poison in either.'],['🛏️ Mrs. Dunn','The patient says Dr. Finch left her house at 8:00 pm, not 10:00 pm.'],['💊 The Medicine','Lord Blackwood\'s nightly heart medicine bottle has Dr. Finch\'s handwriting. The pills smell of foxglove (digitalis).']],q:'What does the clean brandy change? Who prepared the medicine?'},
+{t:'Round 4 · The Proof',c:[['📒 The Ledger','£3,000 is missing from the Hospital Fund. Lord Blackwood wrote: "Finch — confront on Thursday." Today is Thursday.'],['🐴 The Stable Boy','At 9:00 pm a doctor\'s horse was standing sweating in the yard.'],['👜 The Black Bag','An empty bottle of foxglove tincture was found in the doctor\'s bag.']],q:'Time to decide. Who lied, and what did they lie about?'}];
+let st=0,un=0,out=[],voted={},acc=null,esc=null,notes='';
+const N=['Case File','Suspects','Round 1','Round 2','Round 3','Round 4','Accusation','Verdict'];
+const $=id=>document.getElementById(id),act=()=>SUS.filter(s=>!out.includes(s.id));
+function go(i){st=i;un=Math.max(un,i);draw()}
+function nav(){$('nav').innerHTML=N.map((n,i)=>`<button class="${i==st?'on':''}" ${i>un||esc?'disabled':''} onclick="go(${i})">${n}</button>`).join('')}
+function card(s,btn){return `<div class="card sus ${out.includes(s.id)?'out':''}"><div class="ic">${s.i}</div><h3>${s.n}</h3><span class="tag">${s.r}</span><p><b>Motive:</b> ${s.m}</p><p><b>Alibi:</b> ${s.a}</p>${btn||''}</div>`}
+function vote(id){const s=SUS.find(x=>x.id==id);if(!confirm('Eliminate '+s.n+'?\nIf this person is the killer, they escape!'))return;
+ if(id==KILLER){esc=s;draw();return}out.push(id);voted[st]=id;draw()}
+function notesBox(){return `<div class="card"><h3>📝 Detective Notes</h3><textarea oninput="notes=this.value" placeholder="Write your theories here...">${notes}</textarea></div>`}
+function draw(){nav();let h='';
+if(esc){h=`<div class="card c"><h2 class="bad">🏃 The killer escaped!</h2><p>You eliminated <b>${esc.n}</b>... and that was the real murderer. They slip out into the fog and are never seen again.</p><button class="b" onclick="location.reload()">Start Over</button></div>`}
+else if(st==0){h=`<div class="card"><span class="tag">Case File</span><h2>Ravenmoor Manor, 1887</h2><p>On a stormy Thursday night, <b>Lord Edmund Blackwood</b> was found dead on the library floor at Ravenmoor Manor. The doors were locked from inside the house; the killer is one of the six people who lived or worked there tonight.</p><p>⏱️ Time of death: about <b>9:10 pm</b> · 📍 Place: the library · ⚰️ Cause: <i>unknown poison</i></p></div>
+<div class="card"><h3>How to play</h3><p>1️⃣ Study the six suspects. 2️⃣ Read the clues in four rounds and discuss in your group. 3️⃣ After Rounds 1–3, vote to eliminate one innocent suspect — but if you vote out the real killer, <b>they escape</b>! 4️⃣ Make your final accusation.</p><p class="q">⚠️ Every case contains a Plottwyst — the first clues point confidently in the wrong direction.</p></div><button class="b" onclick="go(1)">Meet the Suspects →</button>`}
+else if(st==1){h=`<div class="grid">${SUS.map(s=>card(s)).join('')}</div>${notesBox()}<button class="b g" onclick="go(0)">← Back</button><button class="b" onclick="go(2)">Begin Round 1 →</button>`}
+else if(st<=5){const k=st-2,r=R[k];
+ h=`<h2>${r.t}</h2>${r.c.map(c=>`<div class="card clue"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}<p class="q">💬 Discuss: ${r.q}</p>${notesBox()}`;
+ if(k<3){if(voted[st]){const s=SUS.find(x=>x.id==voted[st]);h+=`<div class="card"><p class="ok">✅ ${s.n} is eliminated — innocent. The killer is still among the rest.</p></div><button class="b" onclick="go(${st+1})">Next Round →</button>`}
+ else h+=`<div class="card"><h3>🗳️ Vote: eliminate one suspect</h3><div class="grid">${act().map(s=>`<button class="b g" onclick="vote('${s.id}')">${s.i} ${s.n}</button>`).join('')}</div></div>`}
+ else h+=`<button class="b" onclick="go(6)">Make Final Accusation →</button>`;
+ h+=`<button class="b g" onclick="go(${st-1})">← Back</button>`}
+else if(st==6){h=`<h2>⚖️ Final Accusation</h2><p>Who killed Lord Blackwood? Choose carefully — you only have one chance.</p><div class="grid">${act().map(s=>card(s,`<button class="b" onclick="acc='${s.id}';go(7)">Accuse ${s.n.split(' ')[0]==='Dr.'?'the Doctor':s.n.split(' ')[0]}</button>`)).join('')}</div>`}
+else{const k=SUS.find(x=>x.id==KILLER),w=acc==KILLER;
+ h=`<div class="card c"><h2 class="${w?'ok':'bad'}">${w?'🎉 Case Solved!':'❌ Wrong accusation!'}</h2><p>${w?'You named the murderer correctly.':'The real killer was <b>'+k.n+'</b>.'}</p></div>
+<div class="card"><span class="tag">The Truth</span><h3>🩺 ${k.n}</h3><p>Dr. Finch had stolen £3,000 from the Hospital Fund. Lord Blackwood found out and planned to confront him that Thursday. To silence him, the doctor replaced Lord Blackwood's nightly heart pills with a foxglove (digitalis) mixture, then left Mrs. Dunn at 8:00 pm to make sure the heart medicine was taken. Lord Blackwood collapsed at 9:10 pm; the doctor was back in the village by 10:30 pm with a perfect "alibi".</p></div>
+<div class="card"><span class="tag">The Plottwyst</span><p>The brandy, the dismissal letter and the cellar dust all pointed at <b>Silas the butler</b> — but they were just noise. The poison was never in the drink. It was in the medicine the victim trusted, prescribed by the one man nobody suspected.</p></div>
+<button class="b" onclick="location.reload()">Play Again</button>`}
+$('v').innerHTML=h;window.scrollTo(0,0)}
+draw();
+</script></body></html>
