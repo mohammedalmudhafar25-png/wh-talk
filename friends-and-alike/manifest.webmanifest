@@ -1,13 +1,13 @@
 {
- "name": "Everyone Hates Emily — FRIENDS | MYALM Education",
- "short_name": "Emily Lesson",
+ "name": "Everyone Hates Emily & Alike | MYALM Education",
+ "short_name": "MYALM Lesson",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#FFFFFF",
- "theme_color": "#1E2A5A",
+ "theme_color": "#141C3F",
  "description": "MYALM Education interactive lesson",
  "icons": [
   {
