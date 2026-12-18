@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><!--MYALM-APP v1--><meta name="myalm-web" content="https://mohammedalmudhafar25-png.github.io/wh-talk/murder-case-palm-bay/"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1E2A5A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><script>/* MYALM App Layer v1 — makes any MYALM lesson work everywhere.
+<html lang="en"><head><meta charset="utf-8"><!--MYALM-APP v1--><meta name="myalm-web" content="https://mohammedalmudhafar25-png.github.io/wh-talk/murder-case-palm-bay/"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><script>/* MYALM App Layer v1 — makes any MYALM lesson work everywhere.
    - Web (https): registers the offline service worker, shows "Install app" + offline-download progress,
      asks the browser to keep the lesson's saved progress/recordings (persistent storage).
    - Offline file (opened from WhatsApp / Files = file:// or content://): recording falls back to the
@@ -236,66 +236,1225 @@
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', onReady); else onReady();
 })();
-</script><!--/MYALM-APP--><meta name="viewport" content="width=device-width,initial-scale=1">
+</script><!--/MYALM-APP--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Case File: Death at Palm Bay</title>
-<style>
-:root{--bg:#0f0b0d;--card:#1b1418;--line:#3a2a30;--red:#a3202f;--gold:#c9a45c;--tx:#eadfd3;--mu:#9a8a85}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(#241519,#0f0b0d 70%);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-.w{max-width:900px;margin:auto;padding:16px}
-h1,h2,h3{font-weight:normal;letter-spacing:.04em;margin:.3em 0}h1{color:var(--gold);text-align:center;font-size:1.9em}
-.sub{text-align:center;color:var(--mu);font-style:italic;margin-bottom:12px}
-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-nav button{background:none;border:1px solid var(--line);color:var(--mu);padding:6px 10px;border-radius:20px;font:inherit;font-size:.82em;cursor:pointer}
-nav button.on{background:var(--red);color:#fff;border-color:var(--red)}nav button:disabled{opacity:.3;cursor:not-allowed}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
-.card h3{color:var(--gold)}.tag{display:inline-block;font-size:.72em;text-transform:uppercase;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:1px 8px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.sus{position:relative}.sus .ic{font-size:2.2em}.sus.out{opacity:.35;filter:grayscale(1)}.sus.out::after{content:"ELIMINATED";position:absolute;top:10px;right:10px;color:var(--red);font-size:.75em;border:1px solid var(--red);padding:2px 6px;transform:rotate(6deg)}
-.b{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:6px;font:inherit;cursor:pointer;margin:6px 6px 0 0}.b:hover{background:#c0283a}.b.g{background:none;border:1px solid var(--gold);color:var(--gold)}
-.clue{border-left:3px solid var(--gold)}.q{color:var(--gold);font-style:italic}
-textarea{width:100%;min-height:80px;background:#120d10;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
-.ok{color:#7fd48a}.bad{color:#ff7a7a}.c{text-align:center}
-</style></head><body><div class="w">
-<h1>🌴 Death at Palm Bay</h1>
-<div class="sub">Tropical Paradise · Case #002 · Every case hides a lie.</div>
-<nav id="nav"></nav><div id="v"></div></div>
-<script>
-const SUS=[
+<meta name="theme-color" content="#1E2A5A">
+<link rel="preload" as="image" href="assets/bg_title_resort.jpg">
+<style>@font-face{font-family:'Nunito';src:url('assets/Nunito.woff2') format('woff2');font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'Fredoka';src:url('assets/Fredoka.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--bf);font-size:var(--fs);line-height:1.55;color:var(--fg);background:#000;overflow-x:hidden}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+b{font-weight:700}
+
+/* ---------- scene ---------- */
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000}
+#scene .bg{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;filter:var(--bgf)}
+#scene .bg.show{opacity:1}
+#scene .bg.kb{animation:kb 46s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+#scene .grade{position:absolute;inset:0;background:var(--grade)}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene .flash{position:absolute;inset:0;background:#eef2ff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#scene .flash.go{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0}4%{opacity:calc(var(--fl,1)*.6)}9%{opacity:.05}14%{opacity:calc(var(--fl,1)*.42)}100%{opacity:0}}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2vw,22px);background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.cnum{font-family:var(--tf);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2)}
+.ctitle{font-family:var(--hf);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hfg)}
+.ctrls{display:flex;gap:6px}
+.ctl{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;color:var(--fg);font-size:.82rem;transition:background .2s,opacity .2s}
+.ctl:hover{background:rgba(255,255,255,.08)}
+.ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctl.off{opacity:.42}
+.ctl.off svg{stroke-dasharray:2 3}
+.ctl[data-act=rec] svg{stroke:var(--rec)}
+.logo{background:#fff;border-radius:12px;padding:4px 10px;display:flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.logo img{height:34px;width:auto;display:block}
+@media(max-width:760px){.ctl span{display:none}.ctl #accL{display:inline;font-size:.72rem}.ctl{padding:7px}.ctitle{font-size:.92rem}.logo img{height:28px}}
+@media(max-width:420px){.ctitle{display:none}.brand{flex:0 1 auto}.ctrls{flex:1;justify-content:flex-end}}
+
+/* ---------- trail ---------- */
+#trail{max-width:1100px;margin:8px auto 0;padding:0 10px}
+.string{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:6px 4px 2px;background:linear-gradient(var(--str),var(--str)) 0 17px/100% 2px no-repeat}
+.string::-webkit-scrollbar{display:none}
+.knot{flex:1 0 auto;min-width:78px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;cursor:pointer;padding:0 4px;color:var(--fg)}
+.knot i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),var(--pin);box-shadow:0 2px 4px rgba(0,0,0,.6);transition:transform .25s}
+.knot span{font-family:var(--tf);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 3px #000}
+.knot.on i{transform:scale(1.45);box-shadow:0 0 0 4px var(--glow),0 2px 6px #000}
+.knot.on span{color:var(--accent2)}
+.knot:disabled{opacity:.32;cursor:not-allowed}
+
+/* ---------- layout ---------- */
+main#v{max-width:1100px;margin:0 auto;padding:10px clamp(12px,3vw,26px) 70px}
+h1,h2,h3{font-family:var(--hf);font-weight:400;margin:.2em 0 .4em;line-height:1.15}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+h3{font-size:1.3rem}
+.tag{display:inline-block;font-family:var(--tf);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tagc);border:1px solid currentColor;padding:2px 10px;border-radius:var(--tagr)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;align-items:center}
+.actions.center{justify-content:center}
+.ok{color:var(--okc)} .bad{color:var(--badc)}
+
+/* buttons */
+.mbtn{cursor:pointer;border:0;padding:12px 22px;font-family:var(--btf);font-size:1rem;letter-spacing:.04em;background:var(--btn);color:var(--btnfg);border-radius:var(--btnr);box-shadow:var(--btnsh);transition:transform .15s,filter .2s}
+.mbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mbtn:active{transform:translateY(1px)}
+.mbtn.g{background:transparent;color:var(--gfg);box-shadow:inset 0 0 0 1.5px var(--gfg)}
+.mbtn.big{font-size:1.15rem;padding:15px 30px}
+
+/* sheets */
+.sheet{position:relative;background:var(--paper);color:var(--ink);padding:clamp(18px,3vw,30px);border-radius:var(--rad);box-shadow:var(--sh);margin:18px 0;transform:rotate(var(--r,0deg))}
+.sheet::before{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:var(--edge)}
+.sheet .tag{color:var(--tagink)}
+.reveal{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.reveal.d2{animation-delay:.25s}.reveal.d3{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotate(var(--r,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+
+/* glossary words */
+.gw{background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;border-bottom:2px dotted var(--gwc);line-height:1.1}
+.gw:hover{background:var(--gwbg)}
+
+/* ---------- hero / case file ---------- */
+.hero{text-align:center;padding:5vh 0 0}
+.hero:not(.opened){min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-title{font-size:clamp(2.3rem,7vw,4.8rem);margin:0;color:var(--titc);text-shadow:var(--tits)}
+.hero .sub{font-style:italic;color:var(--subc);margin:.4em 0 1.4em;text-shadow:0 1px 4px #000;font-size:1.05rem}
+.folder-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.folder{width:min(330px,68vw);filter:drop-shadow(0 24px 30px rgba(0,0,0,.65));transform:rotate(-4deg);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:rotate(-3deg) translateY(-6px)}}
+.folder.deco{height:220px;background:linear-gradient(135deg,#17121a,#0b080c);border:2px solid #D4AF37;outline:1px solid #D4AF37;outline-offset:-10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--hf);color:#D4AF37}
+.folder.deco span{font-family:var(--tf);letter-spacing:.4em;text-transform:uppercase;color:#E0323C;border:2px solid #E0323C;padding:4px 12px;transform:rotate(-6deg)}
+.folder.deco b{font-weight:400;font-size:1.6rem}
+.casefile{display:flow-root}
+.victim{float:right;width:min(190px,38%);margin:0 0 12px 18px;position:relative;transform:rotate(2deg)}
+.victim img{display:block;width:100%;background:var(--vbg);filter:var(--vicf);border:var(--vframe);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.victim figcaption{font-family:var(--tf);font-size:.78rem;text-align:center;margin-top:4px;letter-spacing:.06em}
+.victim .clip{position:absolute;top:-12px;left:22px;width:16px;height:46px;border:3px solid #9aa0a6;border-radius:9px;z-index:2;box-shadow:1px 1px 2px rgba(0,0,0,.4)}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;clear:both}
+.facts li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--rad2)}
+.facts svg,.where svg,.warn svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.howto ol{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.howto li{counter-increment:s;position:relative;padding:6px 0 6px 52px;min-height:42px}
+.howto li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--hf);font-size:1.25rem;background:var(--numbg);color:var(--numfg)}
+.warn{display:flex;gap:10px;align-items:flex-start;font-style:italic;color:var(--accent);margin:12px 0 0}
+.credit{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:40px 0 10px;font-size:.78rem;letter-spacing:.28em;text-shadow:0 1px 3px #000}
+.credit .c1{color:#b9bcc2}.credit .c2{color:#6aa5ff}.credit .c3{color:#e0b85c}.credit .sep{color:#777}
+
+/* ---------- boards & dossiers ---------- */
+.board{background:var(--board) center/cover;padding:clamp(18px,3vw,34px);border-radius:10px;box-shadow:inset 0 0 0 10px var(--frame),inset 0 0 50px rgba(0,0,0,.45),0 20px 50px rgba(0,0,0,.55);margin:14px 0}
+.grid.dossiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 22px}
+.dossier{position:relative;background:var(--paper);color:var(--ink);border-radius:var(--rad2);box-shadow:var(--sh);padding:14px 14px 16px;transform:rotate(var(--r));transition:transform .25s}
+.dossier:hover{transform:rotate(0deg) translateY(-3px)}
+.dossier::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--edge);pointer-events:none}
+.tack{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),var(--pin);box-shadow:0 3px 4px rgba(0,0,0,.55);z-index:3}
+.photo{position:relative;background:var(--pbg);border:var(--pframe);padding:var(--ppad);box-shadow:var(--psh);overflow:hidden}
+.photo img{display:block;width:100%;height:230px;object-fit:contain;object-position:center bottom;background:var(--pimg)}
+.photo.big img{height:300px}
+.dmeta h3{margin:12px 0 4px}
+.dossier .tag{color:var(--tagink)}
+.dmeta p{margin:.45em 0;font-size:.97em}
+.loc{margin:10px 0 0;display:flex;align-items:center;gap:10px;transform:rotate(-1.2deg)}
+.loc img{width:96px;height:58px;object-fit:cover;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);flex:none}
+.loc figcaption{font-family:var(--tf);font-size:.78rem;letter-spacing:.06em;opacity:.85}
+.dossier .mbtn{width:100%;margin-top:12px}
+.dossier.out .photo img,.dossier.out .loc img{filter:grayscale(1) brightness(.8);opacity:.6}
+.dossier.out .dmeta{opacity:.6}
+.stamp{position:absolute;left:50%;top:36%;width:88%;transform:translate(-50%,-50%) rotate(-13deg);pointer-events:none;z-index:4;mix-blend-mode:multiply;opacity:.92}
+.th-owl .stamp{mix-blend-mode:normal}
+.stamp.slam{animation:slam .55s cubic-bezier(.2,.9,.25,1.25) both}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-24deg) scale(2.6)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(.94)}100%{opacity:.92;transform:translate(-50%,-50%) rotate(-13deg) scale(1)}}
+
+/* notebook */
+.notebook{position:relative;margin:22px 0;padding:18px 20px 16px;border-radius:var(--rad2);background:var(--note);color:var(--noteink);box-shadow:var(--sh)}
+.notebook h3{margin:0 0 6px}
+.notebook textarea{width:100%;min-height:150px;resize:vertical;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:1.02rem;line-height:32px;padding:0 4px 0 var(--margin);background-image:var(--lines);background-attachment:local}
+.rec-inline{display:inline-flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;border:1px solid var(--rule);background:transparent;border-radius:999px;padding:7px 14px;color:inherit}
+.rec-inline svg{width:18px;height:18px;fill:none;stroke:var(--rec);stroke-width:1.9;stroke-linecap:round}
+
+/* ---------- rounds ---------- */
+.roundhead{text-align:center;margin:10px auto 6px;padding:18px 20px;max-width:760px;background:var(--plaque);border:1px solid var(--line);border-radius:var(--rad2);color:var(--hfg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.roundhead .tag{color:var(--accent2)}
+.roundhead h2{margin:.25em 0 .1em;font-size:clamp(2rem,5vw,3rem);color:var(--titc)}
+.where{display:inline-flex;align-items:center;gap:6px;margin:0;font-style:italic;opacity:.9}
+.where svg{stroke:var(--accent2)}
+.lead{margin:.4em 0 0;font-size:1.1rem}
+.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:22px;margin:22px 0}
+.exhibit{position:relative;background:var(--paper);color:var(--ink);border-radius:var(--rad2);box-shadow:var(--sh);overflow:hidden;transform:rotate(var(--r));animation:deal .7s cubic-bezier(.2,.8,.25,1) var(--d) both;display:flex;flex-direction:column}
+.exhibit::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--edge);pointer-events:none;z-index:2}
+@keyframes deal{from{opacity:0;transform:translateY(-40px) rotate(-7deg)}to{opacity:1;transform:rotate(var(--r))}}
+.ex-img{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:230px;border:0;padding:12px 12px 0;cursor:zoom-in;background:var(--exbg);border-bottom:1px solid var(--rule)}
+.ex-img img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));transition:transform .4s}
+.ex-img:not(:has(img+img)) img{padding-bottom:12px}
+.exhibit.witness .ex-img img{padding-bottom:0}
+.ex-img img+img{max-width:50%}
+.ex-img img:only-of-type{max-width:100%}
+.ex-img:hover img{transform:scale(1.05)}
+.lensbtn{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--lensbg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.lensbtn svg{width:20px;height:20px;fill:none;stroke:var(--lensfg);stroke-width:2;stroke-linecap:round}
+.ex-body{padding:14px 18px 18px}
+.exno{display:inline-block;font-family:var(--tf);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;background:var(--exno);color:var(--exnofg);padding:3px 12px 3px 10px;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+.ex-body h3{margin:8px 0 4px}
+.ex-body p{margin:0}
+.discuss{margin:6px auto 0;max-width:820px;text-align:center;font-size:1.15rem;font-style:italic;padding:16px 22px;background:var(--plaque);color:var(--hfg);border-left:4px solid var(--accent2);border-right:4px solid var(--accent2);border-radius:var(--rad2)}
+.discuss span{font-family:var(--tf);font-style:normal;letter-spacing:.16em;text-transform:uppercase;font-size:.8em;color:var(--accent2);margin-right:6px}
+.vote h3{margin-top:0}
+.ballot{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.cand{cursor:pointer;background:transparent;border:0;padding:0;text-align:center;transition:transform .2s}
+.cand:hover{transform:translateY(-4px) rotate(-1deg)}
+.cand .photo img{height:150px}
+.cand span{display:block;margin-top:6px;font-family:var(--hf);font-size:1rem;color:var(--ink)}
+.result{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.result .mini{position:relative;width:140px}
+.result .mini .photo img{height:170px;filter:grayscale(1)}
+.result .stamp{width:118%;top:46%}
+.result p{flex:1;min-width:200px;font-size:1.25rem;margin:0}
+.result .mini .stamp{width:150%}
+
+/* ---------- overlays ---------- */
+#layer{position:fixed;inset:0;z-index:50;display:none}
+#layer.show{display:block}
+.cine{position:absolute;inset:0;background:#000;cursor:pointer;animation:fadein .4s both}
+.cine.out{animation:fadeout .5s both}
+@keyframes fadein{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+.cine-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:var(--bgf) brightness(.75);animation:cinezoom 4s ease-out both}
+@keyframes cinezoom{from{transform:scale(1.18);opacity:0}25%{opacity:1}to{transform:scale(1.04)}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:13vh;background:#000;animation:bars .8s ease-out both}
+.bars::before{top:0}.bars::after{bottom:0}
+@keyframes bars{from{height:0}}
+.cine-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;text-shadow:0 2px 18px #000}
+.cine-txt span{font-family:var(--tf);letter-spacing:.45em;text-transform:uppercase;color:var(--accent2);animation:rise .8s .3s both}
+.cine-txt h2{font-size:clamp(2.6rem,9vw,6rem);margin:.1em 0;color:var(--titc);animation:rise 1s .5s both}
+.cine-txt p{font-style:italic;font-size:1.3rem;color:#fff;background:rgba(0,0,0,.45);padding:4px 16px;border-radius:4px;animation:rise 1s .8s both}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:fadein .3s both}
+.modal.dark{background:rgba(0,0,0,.9)}
+.confirm{width:min(440px,94vw);text-align:center;animation:rise .4s both}
+.confirm .photo{width:200px;margin:0 auto 10px}
+.confirm .photo img{height:220px}
+.confirm.pending{animation:tremble .12s linear infinite}
+@keyframes tremble{25%{transform:translate(1px,-1px) rotate(.3deg)}75%{transform:translate(-1px,1px) rotate(-.3deg)}}
+.accused{text-align:center;color:#fff;animation:pulse .8s ease-in-out infinite}
+.accused .photo{width:240px;margin:auto}
+.accused h3{font-size:1.8rem;color:var(--titc)}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.exam{position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:60px clamp(16px,4vw,50px) 30px;overflow:auto;animation:fadein .35s both}
+.exam-bg{position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(10px) brightness(.3) saturate(.8);z-index:-1}
+.exam-stage{text-align:center;position:relative}
+.exam-stage::before{content:"";position:absolute;inset:6% 10%;background:radial-gradient(closest-side,var(--spot),transparent);z-index:-1}
+.exam-obj{position:relative;display:inline-block;touch-action:none;cursor:none}
+.exam-obj img{max-height:64vh;max-width:100%;display:block;filter:drop-shadow(0 26px 34px rgba(0,0,0,.7));animation:objin .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes objin{from{opacity:0;transform:scale(.8) rotate(-4deg)}}
+.lens{position:absolute;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;border:6px solid var(--brass);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 14px 30px rgba(0,0,0,.6),inset 0 0 22px rgba(0,0,0,.4);background-repeat:no-repeat;background-color:var(--lensbg2)}
+.exam-thumbs{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.exam-thumbs button{width:72px;height:72px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.08);cursor:pointer;padding:4px}
+.exam-thumbs button.on{border-color:var(--accent2)}
+.exam-thumbs img{width:100%;height:100%;object-fit:contain}
+.exam-card{background:var(--paper);color:var(--ink);padding:22px 24px;border-radius:var(--rad2);box-shadow:var(--sh);position:relative}
+.exam-card h3{font-size:1.6rem;margin:8px 0}
+.hint{display:flex;gap:8px;align-items:center;font-size:.85rem;opacity:.7;margin-top:14px}
+.hint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3}
+.x svg{width:20px;height:20px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+@media(max-width:820px){.exam{grid-template-columns:1fr;align-content:start;padding-top:64px}.exam-obj img{max-height:44vh}}
+
+/* glossary card */
+#gpop{position:fixed;inset:0;z-index:70;pointer-events:none}
+.gcard{pointer-events:auto;position:fixed;width:320px;background:var(--paper);color:var(--ink);border-radius:var(--rad2);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:18px 20px 16px;animation:rise .3s both;border-top:5px solid var(--accent)}
+.gcard .x{width:32px;height:32px;right:8px;top:8px}
+.gcard .x svg{width:16px;height:16px}
+.ghead{display:flex;align-items:baseline;gap:10px;padding-right:30px}
+.ghead b{font-family:var(--hf);font-weight:400;font-size:1.6rem}
+.ghead i{opacity:.7}
+.gcard p{margin:.4em 0 .8em}
+.gplay{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--btn);color:var(--btnfg);border-radius:var(--btnr);padding:7px 14px;font-size:.9rem}
+.gplay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:640px){.gcard{left:10px!important;right:10px;bottom:12px;top:auto!important;width:auto}}
+
+/* recorder */
+#rec{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);z-index:60;transform:translateX(104%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#rec.open{transform:none}
+.rec-panel{height:100%;overflow:auto;background:var(--paper);color:var(--ink);padding:22px 20px;box-shadow:-20px 0 50px rgba(0,0,0,.6);position:relative}
+.rec-panel .x{background:rgba(0,0,0,.35)}
+.rec-top{display:flex;gap:14px;align-items:center;padding-right:40px}
+.dev{width:110px;flex:none}
+.rec-top h3{margin:0}
+.rec-now{margin:.2em 0 0;font-family:var(--tf);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+#meter{width:100%;height:90px;margin:16px 0 8px;border-radius:10px;background:var(--meter)}
+.rec-ctl{display:flex;align-items:center;gap:18px}
+.recbtn{width:78px;height:78px;border-radius:50%;border:4px solid var(--ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.recbtn i{width:40px;height:40px;border-radius:50%;background:#d2232a;transition:all .25s}
+.recbtn.on{animation:recpulse 1.2s ease-in-out infinite}
+.recbtn.on i{border-radius:6px;width:30px;height:30px}
+@keyframes recpulse{50%{box-shadow:0 0 0 12px rgba(210,35,42,.25)}}
+.rec-time{font-family:var(--tf);font-size:1.6rem}
+.rec-msg{color:#b3261e;min-height:1em;font-size:.9rem}
+.takes{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
+.takes li{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;padding:10px;border:1px solid var(--rule);border-radius:var(--rad2)}
+.takes li.empty{display:block;font-style:italic;opacity:.7}
+.tk{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.tk span{font-family:var(--tf);font-size:.78rem;opacity:.75}
+.takes audio{width:100%;height:36px}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;background:transparent;cursor:pointer;color:inherit}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* verdict */
+.verdict-sheet{text-align:center}
+.v-portrait{position:relative;width:min(250px,70vw);margin:4px auto 10px}
+.v-portrait .stamp{width:130%;top:52%}
+.verdict-sheet h2{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0}
+.verdict-sheet p{font-size:1.15rem}
+.win .photo{box-shadow:0 0 0 4px #2f9e44,0 0 40px rgba(47,158,68,.55)}
+.lose .photo{filter:grayscale(.6)}
+.escape .photo img{filter:grayscale(1) contrast(1.1)}
+.truth-row{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;margin-top:8px}
+.truth-row .photo img{height:190px}
+.strip{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}
+.strip img{height:96px;width:96px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.herrings figure{margin:0;display:flex;flex-direction:column;align-items:center;position:relative}
+.herrings img{filter:grayscale(.7) drop-shadow(0 6px 8px rgba(0,0,0,.35));opacity:.85}
+.herrings figcaption{font-family:var(--tf);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--badc);border:1px solid currentColor;padding:1px 6px;transform:rotate(-6deg);display:inline-block;margin-top:-10px;background:var(--paper)}
+@media(max-width:560px){.truth-row{grid-template-columns:1fr}.truth-row .photo{width:160px;margin:auto}.victim{width:44%}}
+
+@media(prefers-reduced-motion:reduce){#scene .bg.kb,.folder,.accused{animation:none}}
+
+/* =================== THEMES =================== */
+.th-raven{--fs:19px;--bf:'EB Garamond',Georgia,serif;--hf:'IM Fell English SC','IM Fell English',Georgia,serif;--tf:'Special Elite','Courier New',monospace;--btf:'IM Fell English SC',Georgia,serif;
+  --fg:#efe3c8;--hfg:#f3e6c6;--titc:#e9cf92;--tits:0 2px 0 #3b1c0e,0 0 30px rgba(0,0,0,.9),0 0 60px rgba(120,20,30,.5);--subc:#d9c7a1;
+  --accent:#7a1622;--accent2:#d8b06a;--ink:#2b1d13;--paper:#e9dcbd var(--paperimg) center/420px;--rad:3px;--rad2:4px;
+  --sh:0 2px 0 rgba(0,0,0,.25),0 22px 40px -14px rgba(0,0,0,.85);--edge:inset 0 0 60px rgba(95,60,20,.45),inset 0 0 0 1px rgba(80,50,20,.25);
+  --bar:rgba(18,10,8,.78);--line:rgba(216,176,106,.25);--str:#7a1622;--pin:#8c1a26;--glow:rgba(216,176,106,.45);
+  --bgf:sepia(.3) saturate(.9) brightness(.62) contrast(1.05);--grade:radial-gradient(ellipse at center,transparent 30%,rgba(20,8,4,.85) 100%),linear-gradient(rgba(30,14,6,.2),rgba(10,4,2,.5));
+  --tagc:#d8b06a;--tagink:#7a1622;--tagr:2px;--okc:#2f6b2a;--badc:#8c1a26;
+  --btn:linear-gradient(#7d1b27,#5a0f19);--btnfg:#f6e7c5;--btnr:3px;--btnsh:0 0 0 1px #c9a45c inset,0 6px 14px rgba(0,0,0,.5);--gfg:#e9cf92;
+  --gwc:#7a1622;--gwbg:rgba(122,22,34,.1);--rule:rgba(80,50,20,.3);--numbg:#7a1622;--numfg:#f3e3c0;
+  --vbg:radial-gradient(ellipse at 50% 40%,#efe2c4,#c7ae80);--vicf:sepia(.55) grayscale(.2);--vframe:8px solid #d8c49a;
+  --frame:#3a2414;--pbg:#d9c59c;--pframe:1px solid #8a6a3a;--ppad:10px;--psh:inset 0 0 0 4px #e9dcbd,0 4px 10px rgba(0,0,0,.35);--pimg:radial-gradient(ellipse 60% 70% at 50% 55%,#f1e5c8 40%,#b99d6c 100%);
+  --note:#efe4c6 var(--paperimg) center/420px;--noteink:#2b1d13;--lines:repeating-linear-gradient(transparent 0 31px,rgba(122,22,34,.22) 31px 32px);--margin:6px;
+  --plaque:rgba(20,10,6,.72);--exbg:radial-gradient(ellipse at 50% 70%,#5a3a26,#24140c 80%);--lensbg:#e9dcbd;--lensfg:#5a0f19;--exno:#2b1d13;--exnofg:#e9cf92;
+  --spot:rgba(255,220,160,.28);--brass:#b48a3c;--lensbg2:#e9dcbd;--meter:#2b1d13;--rec:#e0434b}
+.th-raven .hero-title{letter-spacing:.02em}
+
+.th-palm{--fs:17.5px;--bf:'Nunito',system-ui,sans-serif;--hf:'Fredoka','Nunito',sans-serif;--tf:'Fredoka','Nunito',sans-serif;--btf:'Fredoka',sans-serif;
+  --fg:#fff;--hfg:#fff;--titc:#fff;--tits:0 3px 0 #FF5A5F,0 6px 0 #1E2A5A,0 10px 30px rgba(0,0,0,.45);--subc:#fff;
+  --accent:#FF5A5F;--accent2:#FFC23C;--ink:#1E2A5A;--paper:#fff7e6 var(--paperimg) center/500px;--rad:18px;--rad2:16px;
+  --sh:0 2px 0 rgba(30,42,90,.12),0 20px 36px -14px rgba(20,20,60,.55);--edge:inset 0 0 0 1px rgba(30,42,90,.08);
+  --bar:rgba(30,42,90,.72);--line:rgba(255,255,255,.22);--str:#FFC23C;--pin:#FF5A5F;--glow:rgba(255,194,60,.55);
+  --bgf:saturate(1.05) brightness(.85);--grade:linear-gradient(180deg,rgba(30,42,90,.25),rgba(30,42,90,.05) 30%,rgba(30,42,90,.55));
+  --tagc:#FFC23C;--tagink:#0FB5A6;--tagr:999px;--okc:#0e8f6e;--badc:#e0434b;
+  --btn:linear-gradient(#ff6b6f,#f0474d);--btnfg:#fff;--btnr:999px;--btnsh:0 5px 0 #b8323a,0 12px 20px rgba(0,0,0,.25);--gfg:#fff;
+  --gwc:#0FB5A6;--gwbg:rgba(15,181,166,.12);--rule:rgba(30,42,90,.15);--numbg:#0FB5A6;--numfg:#fff;
+  --vbg:linear-gradient(#ffd8a8,#ff9a6b);--vicf:grayscale(.65);--vframe:10px solid #fff;
+  --frame:#c98a4a;--pbg:#fff;--pframe:0;--ppad:10px 10px 30px;--psh:0 6px 14px rgba(0,0,0,.25);--pimg:linear-gradient(#ffcf9a,#ff8a5c 60%,#0FB5A6 61%,#0b8c80);
+  --note:#fffdf5;--noteink:#1E2A5A;--lines:linear-gradient(90deg,transparent 30px,rgba(255,90,95,.5) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,rgba(15,181,166,.3) 31px 32px);--margin:42px;
+  --plaque:rgba(30,42,90,.62);--exbg:linear-gradient(#fde8c8,#f7d3a6);--lensbg:#1E2A5A;--lensfg:#FFC23C;--exno:#0FB5A6;--exnofg:#fff;
+  --spot:rgba(255,200,120,.35);--brass:#FFC23C;--lensbg2:#fff;--meter:#1E2A5A;--rec:#FF5A5F}
+.th-palm .sheet::after,.th-palm .dossier::after{content:"";position:absolute;top:-10px;left:50%;width:110px;height:24px;margin-left:-55px;background:rgba(255,194,60,.55);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.th-palm .dossier .tack{display:none}
+.th-palm .hero-title{font-weight:600}
+
+.th-owl{--fs:17.5px;--bf:'Josefin Sans',system-ui,sans-serif;--hf:'Limelight',Georgia,serif;--tf:'Poiret One','Josefin Sans',sans-serif;--btf:'Josefin Sans',sans-serif;
+  --fg:#efe3c8;--hfg:#efe3c8;--titc:#ffe2b0;--tits:0 0 6px #ff4b55,0 0 18px #E0323C,0 0 40px #E0323C,0 2px 0 #000;--subc:#e8d6ae;
+  --accent:#E0323C;--accent2:#D4AF37;--ink:#efe3c8;--paper:linear-gradient(160deg,#1b151d,#0e0a0f);--rad:2px;--rad2:2px;
+  --sh:0 24px 40px -14px rgba(0,0,0,.9);--edge:inset 0 0 0 1px #D4AF37,inset 0 0 0 6px #0e0a0f,inset 0 0 0 7px rgba(212,175,55,.45);
+  --bar:rgba(8,6,9,.82);--line:rgba(212,175,55,.3);--str:#D4AF37;--pin:#E0323C;--glow:rgba(224,50,60,.5);
+  --bgf:brightness(.55) contrast(1.12) saturate(1.05);--grade:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.85) 100%);
+  --tagc:#D4AF37;--tagink:#D4AF37;--tagr:0;--okc:#6fd08c;--badc:#ff6b73;
+  --btn:#0e0a0f;--btnfg:#D4AF37;--btnr:0;--btnsh:inset 0 0 0 1.5px #D4AF37,inset 0 0 0 5px #0e0a0f,inset 0 0 0 6px rgba(212,175,55,.5),0 8px 18px rgba(0,0,0,.6);--gfg:#efe3c8;
+  --gwc:#D4AF37;--gwbg:rgba(212,175,55,.12);--rule:rgba(212,175,55,.3);--numbg:transparent;--numfg:#D4AF37;
+  --vbg:radial-gradient(ellipse at 50% 40%,#5a1a20,#120a0c);--vicf:grayscale(1) contrast(1.1);--vframe:3px solid #D4AF37;
+  --frame:#120c10;--pbg:#0e0a0f;--pframe:2px solid #D4AF37;--ppad:6px;--psh:0 0 0 4px #0e0a0f,0 0 0 5px rgba(212,175,55,.5),0 10px 20px rgba(0,0,0,.6);--pimg:radial-gradient(ellipse 55% 60% at 50% 45%,#6b1c24,#140a0d 85%);
+  --note:linear-gradient(#151017,#0f0b11);--noteink:#efe3c8;--lines:repeating-linear-gradient(transparent 0 31px,rgba(212,175,55,.22) 31px 32px);--margin:6px;
+  --plaque:rgba(8,6,9,.78);--exbg:radial-gradient(ellipse at 50% 30%,#3a1a22,#0b080c 75%);--lensbg:#0e0a0f;--lensfg:#D4AF37;--exno:#D4AF37;--exnofg:#0e0a0f;
+  --spot:rgba(224,50,60,.25);--brass:#D4AF37;--lensbg2:#0e0a0f;--meter:#000;--rec:#ff4b55}
+.th-owl .howto li::before{border:1.5px solid #D4AF37}
+.th-owl .tag,.th-owl .exno,.th-owl .knot span,.th-owl .cnum,.th-owl .loc figcaption,.th-owl .rec-now{font-weight:700;font-family:'Josefin Sans',sans-serif}
+.th-owl .tag,.th-owl .exno{font-size:.7rem}
+.th-owl h1,.th-owl .roundhead h2,.th-owl .cine-txt h2{letter-spacing:.03em}
+.th-owl .hero-title.flick{animation:neon 1s steps(1) both}
+@keyframes neon{0%,22%,40%,100%{opacity:1}10%,30%{opacity:.35;text-shadow:none}}
+.th-owl .mbtn{text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;font-weight:600}
+.th-owl .exhibit .ex-img{border-bottom-color:rgba(212,175,55,.4)}
+.myalm-sh h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.3}
+
+.th-palm{--paperimg:url('assets/ui_paper_texture.jpg')}
+</style></head>
+<body class="th-palm">
+<script>window.CASE_ID="palm";window.ASSETS={"bg_beach.jpg": "assets/bg_beach.jpg", "bg_boathouse.jpg": "assets/bg_boathouse.jpg", "bg_escape_boat.jpg": "assets/bg_escape_boat.jpg", "bg_guest_room.jpg": "assets/bg_guest_room.jpg", "bg_kitchen.jpg": "assets/bg_kitchen.jpg", "bg_office.jpg": "assets/bg_office.jpg", "bg_staff_path.jpg": "assets/bg_staff_path.jpg", "bg_title_resort.jpg": "assets/bg_title_resort.jpg", "char_ben.webp": "assets/char_ben.webp", "char_mia.webp": "assets/char_mia.webp", "char_nora.webp": "assets/char_nora.webp", "char_sam.webp": "assets/char_sam.webp", "char_victim_leo.webp": "assets/char_victim_leo.webp", "obj_anchor.webp": "assets/obj_anchor.webp", "obj_boat_engine.webp": "assets/obj_boat_engine.webp", "obj_broken_watch.webp": "assets/obj_broken_watch.webp", "obj_note_fire_sam.webp": "assets/obj_note_fire_sam.webp", "obj_open_safe.webp": "assets/obj_open_safe.webp", "obj_phone_message.webp": "assets/obj_phone_message.webp", "obj_red_apron.webp": "assets/obj_red_apron.webp", "obj_staff_only_sign.webp": "assets/obj_staff_only_sign.webp", "obj_two_keys.webp": "assets/obj_two_keys.webp", "obj_wet_shirt_shoes.webp": "assets/obj_wet_shirt_shoes.webp", "ui_case_folder.webp": "assets/ui_case_folder.webp", "ui_corkboard_bg.jpg": "assets/ui_corkboard_bg.jpg", "ui_paper_texture.jpg": "assets/ui_paper_texture.jpg", "ui_stamp_eliminated.webp": "assets/ui_stamp_eliminated.webp", "ui_stamp_solved.webp": "assets/ui_stamp_solved.webp", "ui_stamp_wrong.webp": "assets/ui_stamp_wrong.webp", "logo.png": "assets/logo.png", "Nunito.woff2": "assets/Nunito.woff2", "Fredoka.woff2": "assets/Fredoka.woff2"};window.AUDIO={"alibi_US.mp3": "audio/alibi_US.mp3", "alibi_UK.mp3": "audio/alibi_UK.mp3", "motive_US.mp3": "audio/motive_US.mp3", "motive_UK.mp3": "audio/motive_UK.mp3", "suspect_US.mp3": "audio/suspect_US.mp3", "suspect_UK.mp3": "audio/suspect_UK.mp3", "clue_US.mp3": "audio/clue_US.mp3", "clue_UK.mp3": "audio/clue_UK.mp3", "eliminate_US.mp3": "audio/eliminate_US.mp3", "eliminate_UK.mp3": "audio/eliminate_UK.mp3", "accusation_US.mp3": "audio/accusation_US.mp3", "accusation_UK.mp3": "audio/accusation_UK.mp3", "red_herring_US.mp3": "audio/red_herring_US.mp3", "red_herring_UK.mp3": "audio/red_herring_UK.mp3", "escape_US.mp3": "audio/escape_US.mp3", "escape_UK.mp3": "audio/escape_UK.mp3", "innocent_US.mp3": "audio/innocent_US.mp3", "innocent_UK.mp3": "audio/innocent_UK.mp3", "lie_US.mp3": "audio/lie_US.mp3", "lie_UK.mp3": "audio/lie_UK.mp3", "resort_US.mp3": "audio/resort_US.mp3", "resort_UK.mp3": "audio/resort_UK.mp3", "boatman_US.mp3": "audio/boatman_US.mp3", "boatman_UK.mp3": "audio/boatman_UK.mp3", "boathouse_US.mp3": "audio/boathouse_US.mp3", "boathouse_UK.mp3": "audio/boathouse_UK.mp3", "manager_US.mp3": "audio/manager_US.mp3", "manager_UK.mp3": "audio/manager_UK.mp3", "chef_US.mp3": "audio/chef_US.mp3", "chef_UK.mp3": "audio/chef_UK.mp3", "fire_US.mp3": "audio/fire_US.mp3", "fire_UK.mp3": "audio/fire_UK.mp3", "safe_US.mp3": "audio/safe_US.mp3", "safe_UK.mp3": "audio/safe_UK.mp3", "fingerprints_US.mp3": "audio/fingerprints_US.mp3", "fingerprints_UK.mp3": "audio/fingerprints_UK.mp3", "apron_US.mp3": "audio/apron_US.mp3", "apron_UK.mp3": "audio/apron_UK.mp3", "stain_US.mp3": "audio/stain_US.mp3", "stain_UK.mp3": "audio/stain_UK.mp3", "anchor_US.mp3": "audio/anchor_US.mp3", "anchor_UK.mp3": "audio/anchor_UK.mp3", "sale_US.mp3": "audio/sale_US.mp3", "sale_UK.mp3": "audio/sale_UK.mp3", "hidden_US.mp3": "audio/hidden_US.mp3", "hidden_UK.mp3": "audio/hidden_UK.mp3", "engine_US.mp3": "audio/engine_US.mp3", "engine_UK.mp3": "audio/engine_UK.mp3", "shouting_US.mp3": "audio/shouting_US.mp3", "shouting_UK.mp3": "audio/shouting_UK.mp3", "argue_US.mp3": "audio/argue_US.mp3", "argue_UK.mp3": "audio/argue_UK.mp3", "staff_US.mp3": "audio/staff_US.mp3", "staff_UK.mp3": "audio/staff_UK.mp3", "guilty_US.mp3": "audio/guilty_US.mp3", "guilty_UK.mp3": "audio/guilty_UK.mp3"};
+window.SUS=[
 {id:'sam',n:'Sam Reed',r:'The boatman',i:'⚓',m:'Leo planned to fire him tomorrow.',a:'Fixing a boat engine alone on the beach. He found the body at 10:30 pm.'},
 {id:'mia',n:'Mia Torres',r:'The manager',i:'💼',m:'Money is missing from the resort. Leo blamed her.',a:'Working in her office, alone, with the light on.'},
 {id:'ben',n:'Ben Hart',r:'The chef',i:'🔪',m:'Leo did not pay him for three months.',a:'Cooking dinner in the kitchen. He took a break at 8:50 pm.'},
 {id:'nor',n:'Nora Lane',r:'A hotel guest',i:'🕶️',m:'She wants to buy the resort. Leo said no.',a:'Reading a book in her room. She arrived yesterday.'}];
-const KILLER='nor';
-const R=[
+window.KILLER='nor';
+window.R=[
 {t:'Round 1 · The Boathouse',c:[['🌊 Wet Shirt','Sam found Leo on the boathouse floor at 10:30 pm. Sam\'s shirt and shoes were wet.'],['🔑 Two Keys','Only two keys open the boathouse: Leo\'s key and Sam\'s key.'],['📝 Leo\'s Note','A note in Leo\'s desk says: "Fire Sam tomorrow."']],q:'Who looks guilty? Is it too easy?'},
 {t:'Round 2 · The Staff',c:[['🔓 The Safe','Mia\'s fingerprints are on the office safe. It is empty. Mia says Leo told her to open it at 8:00 pm.'],['🍅 Red Stain','Ben has a red mark on his apron. He says it is tomato sauce. Staff saw him until 8:50 and again at 9:20.'],['⌚ Broken Watch','Leo\'s watch is broken. It stopped at 9:00 pm.']],q:'Who had no alibi at 9:00 pm? Who has a strange story?'},
 {t:'Round 3 · The Lie',c:[['📱 Leo\'s Phone','At 8:45 pm Leo sent a message: "Meet me at the boathouse. We talk about the sale." The name was hidden.'],['🗣️ Nora\'s Story','Nora told the police: "I heard Leo shouting in the boathouse at 9:30 pm." But Leo died at 9:00.'],['🪧 The Sign','The boathouse is behind trees. A sign says "Staff Only". Guests never go there.']],q:'Who knew too much? Who told a lie?'}];
-let st=0,un=0,out=[],voted={},acc=null,esc=null,notes='';
-const N=['Case File','Suspects','Round 1','Round 2','Round 3','Accusation','Verdict'];
-const $=id=>document.getElementById(id),act=()=>SUS.filter(s=>!out.includes(s.id));
-function go(i){st=i;un=Math.max(un,i);draw()}
-function nav(){$('nav').innerHTML=N.map((n,i)=>`<button class="${i==st?'on':''}" ${i>un||esc?'disabled':''} onclick="go(${i})">${n}</button>`).join('')}
-function card(s,btn){return `<div class="card sus ${out.includes(s.id)?'out':''}"><div class="ic">${s.i}</div><h3>${s.n}</h3><span class="tag">${s.r}</span><p><b>Motive:</b> ${s.m}</p><p><b>Alibi:</b> ${s.a}</p>${btn||''}</div>`}
-function vote(id){const s=SUS.find(x=>x.id==id);if(!confirm('Eliminate '+s.n+'?\nIf this person is the killer, they escape!'))return;
- if(id==KILLER){esc=s;draw();return}out.push(id);voted[st]=id;draw()}
-function notesBox(){return `<div class="card"><h3>📝 Detective Notes</h3><textarea oninput="notes=this.value" placeholder="Write your ideas here...">${notes}</textarea></div>`}
-function draw(){nav();let h='';
-if(esc){h=`<div class="card c"><h2 class="bad">🏃 The killer escaped!</h2><p>You eliminated <b>${esc.n}</b> — and that was the real killer. They leave on the next boat and are never seen again.</p><button class="b" onclick="location.reload()">Start Over</button></div>`}
-else if(st==0){h=`<div class="card"><span class="tag">Case File</span><h2>Palm Bay Resort</h2><p>On a hot Saturday night, <b>Leo Marsh</b>, the owner of Palm Bay Resort, was found dead in the old boathouse. Someone hit him on the head.</p><p>⏱️ Time of death: about <b>9:00 pm</b> · 📍 Place: the boathouse · 👥 Suspects: four</p></div>
-<div class="card"><h3>How to play</h3><p>1️⃣ Read about the four suspects. 2️⃣ Read the clues in three rounds and talk with your group. 3️⃣ After Round 1, vote to eliminate one suspect. If you choose the real killer, <b>they escape</b>! 4️⃣ Make your final accusation.</p><p class="q">⚠️ Be careful! The first clues point in the wrong direction.</p></div><button class="b" onclick="go(1)">Meet the Suspects →</button>`}
-else if(st==1){h=`<div class="grid">${SUS.map(s=>card(s)).join('')}</div>${notesBox()}<button class="b g" onclick="go(0)">← Back</button><button class="b" onclick="go(2)">Begin Round 1 →</button>`}
-else if(st<=4){const k=st-2,r=R[k];
- h=`<h2>${r.t}</h2>${r.c.map(c=>`<div class="card clue"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}<p class="q">💬 Discuss: ${r.q}</p>${notesBox()}`;
- if(k==0){if(voted[st]){const s=SUS.find(x=>x.id==voted[st]);h+=`<div class="card"><p class="ok">✅ ${s.n} is eliminated and is innocent. The killer is still here.</p></div><button class="b" onclick="go(3)">Next Round →</button>`}
- else h+=`<div class="card"><h3>🗳️ Vote: eliminate one suspect</h3><div class="grid">${act().map(s=>`<button class="b g" onclick="vote('${s.id}')">${s.i} ${s.n}</button>`).join('')}</div></div>`}
- else h+=`<button class="b" onclick="go(${st+1})">${k==2?'Make Final Accusation':'Next Round'} →</button>`;
- h+=`<button class="b g" onclick="go(${st-1})">← Back</button>`}
-else if(st==5){h=`<h2>⚖️ Final Accusation</h2><p>Who killed Leo Marsh? You only have one chance.</p><div class="grid">${act().map(s=>card(s,`<button class="b" onclick="acc='${s.id}';go(6)">Accuse ${s.n.split(' ')[0]}</button>`)).join('')}</div>`}
-else{const k=SUS.find(x=>x.id==KILLER),w=acc==KILLER;
- h=`<div class="card c"><h2 class="${w?'ok':'bad'}">${w?'🎉 Case Solved!':'❌ Wrong accusation!'}</h2><p>${w?'You found the killer.':'The real killer was <b>'+k.n+'</b>.'}</p></div>
-<div class="card"><span class="tag">The Truth</span><h3>🕶️ ${k.n}</h3><p>Nora wanted to buy the resort, but Leo said no. At 8:45 pm Leo sent her a message to meet at the boathouse to talk about the sale. They argued, and at 9:00 pm Nora hit him with a heavy anchor. Later she told the police she "heard" him at 9:30 pm — but a guest could not know about the secret boathouse, and Leo was already dead.</p></div>
-<div class="card"><span class="tag">The Plottwyst</span><p>Sam's wet shirt, the missing money and the red stain were all <b>red herrings</b>. Sam was wet because he was fixing a boat engine in the sea, just as he said. The killer was the quiet guest nobody watched. Her own lie gave her away.</p></div>
-<button class="b" onclick="location.reload()">Play Again</button>`}
-$('v').innerHTML=h;window.scrollTo(0,0)}
+
+window.TRUTH="Nora wanted to buy the resort, but Leo said no. At 8:45 pm Leo sent her a message to meet at the boathouse to talk about the sale. They argued, and at 9:00 pm Nora hit him with a heavy anchor. Later she told the police she \"heard\" him at 9:30 pm \u2014 but a guest could not know about the secret boathouse, and Leo was already dead.";window.TWIST="Sam's wet shirt, the missing money and the red stain were all <b>red herrings</b>. Sam was wet because he was fixing a boat engine in the sea, just as he said. The killer was the quiet guest nobody watched. Her own lie gave her away.";window.GLOSS={"alibi": [["alibi", "alibis"], "noun", "proof that you were in another place when a crime happened"], "motive": [["motive"], "noun", "the reason why someone does something, especially a crime"], "suspect": [["suspect", "suspects"], "noun", "a person who may have done a crime"], "clue": [["clue", "clues"], "noun", "a piece of information that helps you find the answer to a mystery"], "eliminate": [["eliminate", "eliminated"], "verb", "to remove someone from a list, so they are no longer part of the game"], "accusation": [["accusation"], "noun", "a statement that says someone did something wrong"], "red herring": [["red herrings", "red herring"], "noun", "a clue that leads you in the wrong direction"], "escape": [["escape", "escaped"], "verb", "to get away from a place or a danger"], "innocent": [["innocent"], "adjective", "not guilty; did not do the crime"], "lie": [["lie"], "noun", "something you say that you know is not true"], "resort": [["resort"], "noun", "a hotel or place where people go on holiday"], "boatman": [["boatman"], "noun", "a man whose job is to look after boats or drive them"], "boathouse": [["boathouse"], "noun", "a building by the water where boats are kept"], "manager": [["manager"], "noun", "a person who controls a business or a team of workers"], "chef": [["chef"], "noun", "a professional cook in a restaurant or hotel"], "fire": [["fire"], "verb", "to tell someone that they must leave their job"], "safe": [["safe"], "noun", "a strong metal box with a lock, for keeping money safe"], "fingerprints": [["fingerprints"], "noun", "marks left by the lines on the ends of your fingers"], "apron": [["apron"], "noun", "a piece of cloth you wear over your clothes to keep them clean when you cook"], "stain": [["stain"], "noun", "a dirty mark that is hard to remove"], "anchor": [["anchor"], "noun", "a heavy metal object dropped into the water to stop a boat from moving"], "sale": [["sale"], "noun", "the act of selling something"], "hidden": [["hidden"], "adjective", "kept secret; not shown"], "engine": [["engine"], "noun", "the machine that makes a boat or a car move"], "shouting": [["shouting"], "verb", "speaking very loudly, often because you are angry"], "argue": [["argued"], "verb", "to speak angrily to someone because you do not agree"], "staff": [["Staff"], "noun", "the people who work for a company or a hotel"], "guilty": [["guilty"], "adjective", "having done something wrong or against the law"]};</script>
+<script>// Display mapping for each case. Story text (suspects, clues, questions) is pulled
+// unchanged from the original files at build time (SUS, R, KILLER).
+window.CASES = {
+raven: {
+  theme: 'raven', num: 'Case #001', title: 'The Ravenmoor Manor Murder',
+  sub: 'Victorian Gothic · Case #001 · Every case hides a lie.',
+  place: 'Ravenmoor Manor, 1887',
+  intro: 'On a stormy Thursday night, <b>Lord Edmund Blackwood</b> was found dead on the library floor at Ravenmoor Manor. The doors were locked from inside the house; the killer is one of the six people who lived or worked there tonight.',
+  facts: [['clock', 'Time of death: about <b>9:10 pm</b>'], ['pin', 'Place: the library'], ['vial', 'Cause: <i>unknown poison</i>']],
+  howto: ['Study the six suspects.', 'Read the clues in four rounds and discuss in your group.', 'After Rounds 1–3, vote to eliminate one innocent suspect — but if you vote out the real killer, <b>they escape</b>!', 'Make your final accusation.'],
+  warn: 'Every case contains a Plottwyst — the first clues point confidently in the wrong direction.',
+  victim: { n: 'Lord Edmund Blackwood', img: 'char_victim_lord_blackwood.webp' },
+  nav: ['Case File', 'Suspects', 'Round 1', 'Round 2', 'Round 3', 'Round 4', 'Accusation', 'Verdict'],
+  voteRounds: [0, 1, 2],
+  placeholder: 'Write your theories here...',
+  innocentMsg: n => `${n} is eliminated — innocent. The killer is still among the rest.`,
+  escapeMsg: n => `You eliminated <b>${n}</b>... and that was the real murderer. They slip out into the fog and are never seen again.`,
+  accuseQ: 'Who killed Lord Blackwood? Choose carefully — you only have one chance.',
+  accuseLabel: s => 'Accuse ' + ({ con: 'Lady Constance', fin: 'the Doctor', sil: 'Silas', bea: 'Miss Holloway', jul: 'Captain Julian', agn: 'Mrs. Pike' }[s.id]),
+  rightMsg: 'You named the murderer correctly.',
+  lastBtn: k => 'Make Final Accusation',
+  bg: { title: 'bg_title_manor.jpg', suspects: 'bg_library.jpg', accuse: 'bg_library.jpg', verdict: 'bg_title_manor.jpg', escape: 'bg_escape_fog.jpg' },
+  board: 'ui_corkboard_bg.jpg', paper: 'ui_paper_texture.jpg', folder: 'ui_case_folder.webp',
+  stamps: { out: 'ui_stamp_eliminated.webp', solved: 'ui_stamp_solved.webp', wrong: 'ui_stamp_wrong.webp' },
+  sus: {
+    con: { img: 'char_constance.webp', loc: ['bg_music_room.jpg', 'The music room'] },
+    fin: { img: 'char_finch.webp', loc: ['bg_cottage.jpg', "Mrs. Dunn's cottage"] },
+    sil: { img: 'char_silas.webp', loc: ['bg_wine_cellar.jpg', 'The wine cellar'] },
+    bea: { img: 'char_beatrice.webp', loc: ['bg_study.jpg', 'The study'] },
+    jul: { img: 'char_julian.webp', loc: ['bg_terrace.jpg', 'The terrace'] },
+    agn: { img: 'char_agnes.webp', loc: ['bg_kitchen.jpg', 'The kitchen'] }
+  },
+  rounds: [
+    { bg: 'bg_library.jpg', where: 'The library', clues: [
+      { img: 'obj_brandy_decanter.webp', sfx: 'brandy' },
+      { img: 'obj_dismissal_letter.webp', sfx: 'letter' },
+      { img: 'obj_cellar_dust.webp', extra: ['obj_cellar_keys.webp'], sfx: 'dust' }] },
+    { bg: 'bg_study.jpg', where: 'The study', clues: [
+      { img: 'obj_iou.webp', sfx: 'paper' },
+      { img: 'obj_library_clock.webp', sfx: 'clockstop' },
+      { img: 'obj_burnt_letter.webp', sfx: 'burn' }] },
+    { bg: 'bg_cottage.jpg', where: "Mrs. Dunn's cottage, the village", clues: [
+      { img: 'obj_chemist_report.webp', sfx: 'chemist' },
+      { img: 'char_mrs_dunn.webp', witness: true, sfx: 'knock' },
+      { img: 'obj_medicine_bottle.webp', extra: ['obj_foxglove.webp'], sfx: 'medicine' }] },
+    { bg: 'bg_terrace.jpg', where: 'The terrace and the stable yard', clues: [
+      { img: 'obj_ledger.webp', sfx: 'ledger' },
+      { img: 'obj_horse_in_yard.webp', extra: ['char_stable_boy.webp'], sfx: 'horse' },
+      { img: 'obj_doctor_bag.webp', sfx: 'bag' }] }
+  ],
+  truthItems: ['obj_medicine_bottle.webp', 'obj_foxglove.webp', 'obj_doctor_bag.webp', 'obj_ledger.webp'],
+  herrings: ['obj_brandy_decanter.webp', 'obj_dismissal_letter.webp', 'obj_cellar_dust.webp'],
+  recorder: 'phonograph'
+},
+palm: {
+  theme: 'palm', num: 'Case #002', title: 'Death at Palm Bay',
+  sub: 'Tropical Paradise · Case #002 · Every case hides a lie.',
+  place: 'Palm Bay Resort',
+  intro: 'On a hot Saturday night, <b>Leo Marsh</b>, the owner of Palm Bay Resort, was found dead in the old boathouse. Someone hit him on the head.',
+  facts: [['clock', 'Time of death: about <b>9:00 pm</b>'], ['pin', 'Place: the boathouse'], ['people', 'Suspects: four']],
+  howto: ['Read about the four suspects.', 'Read the clues in three rounds and talk with your group.', 'After Round 1, vote to eliminate one suspect. If you choose the real killer, <b>they escape</b>!', 'Make your final accusation.'],
+  warn: 'Be careful! The first clues point in the wrong direction.',
+  victim: { n: 'Leo Marsh', img: 'char_victim_leo.webp' },
+  nav: ['Case File', 'Suspects', 'Round 1', 'Round 2', 'Round 3', 'Accusation', 'Verdict'],
+  voteRounds: [0],
+  placeholder: 'Write your ideas here...',
+  innocentMsg: n => `${n} is eliminated and is innocent. The killer is still here.`,
+  escapeMsg: n => `You eliminated <b>${n}</b> — and that was the real killer. They leave on the next boat and are never seen again.`,
+  accuseQ: 'Who killed Leo Marsh? You only have one chance.',
+  accuseLabel: s => 'Accuse ' + s.n.split(' ')[0],
+  rightMsg: 'You found the killer.',
+  lastBtn: k => (k == 2 ? 'Make Final Accusation' : 'Next Round'),
+  bg: { title: 'bg_title_resort.jpg', suspects: 'bg_title_resort.jpg', accuse: 'bg_boathouse.jpg', verdict: 'bg_title_resort.jpg', escape: 'bg_escape_boat.jpg' },
+  board: 'ui_corkboard_bg.jpg', paper: 'ui_paper_texture.jpg', folder: 'ui_case_folder.webp',
+  stamps: { out: 'ui_stamp_eliminated.webp', solved: 'ui_stamp_solved.webp', wrong: 'ui_stamp_wrong.webp' },
+  sus: {
+    sam: { img: 'char_sam.webp', loc: ['bg_beach.jpg', 'The beach'] },
+    mia: { img: 'char_mia.webp', loc: ['bg_office.jpg', "The manager's office"] },
+    ben: { img: 'char_ben.webp', loc: ['bg_kitchen.jpg', 'The kitchen'] },
+    nor: { img: 'char_nora.webp', loc: ['bg_guest_room.jpg', 'Her hotel room'] }
+  },
+  rounds: [
+    { bg: 'bg_boathouse.jpg', where: 'The boathouse', clues: [
+      { img: 'obj_wet_shirt_shoes.webp', sfx: 'wet' },
+      { img: 'obj_two_keys.webp', sfx: 'keys' },
+      { img: 'obj_note_fire_sam.webp', sfx: 'paper' }] },
+    { bg: 'bg_office.jpg', where: "The manager's office and the kitchen", clues: [
+      { img: 'obj_open_safe.webp', sfx: 'safe' },
+      { img: 'obj_red_apron.webp', sfx: 'sizzle' },
+      { img: 'obj_broken_watch.webp', sfx: 'watch' }] },
+    { bg: 'bg_staff_path.jpg', where: 'The path to the boathouse', clues: [
+      { img: 'obj_phone_message.webp', sfx: 'phone' },
+      { img: 'char_nora.webp', witness: true, sfx: 'liar' },
+      { img: 'obj_staff_only_sign.webp', sfx: 'sign' }] }
+  ],
+  truthItems: ['obj_phone_message.webp', 'obj_anchor.webp', 'obj_staff_only_sign.webp'],
+  herrings: ['obj_wet_shirt_shoes.webp', 'obj_open_safe.webp', 'obj_red_apron.webp', 'obj_boat_engine.webp'],
+  recorder: 'cassette'
+},
+owl: {
+  theme: 'owl', num: 'Case #003', title: 'The Velvet Owl Murder',
+  sub: '1920s Noir · Case #003 · Hard · Every case hides a lie.',
+  place: 'The Velvet Owl, 1928',
+  intro: 'It is a rainy Saturday night at the Velvet Owl jazz club. The band is playing. At 11:40 pm a loud bang comes from the office of the owner, <b>Vincent "Vinnie" Calloway</b>. When the door is broken down, Vinnie is dead.',
+  facts: [['pin', 'Place: the locked office'], ['people', 'Suspects: six'], ['warn', 'Difficulty: <b>hard</b>']],
+  howto: ['Study the six suspects.', 'Read the clues in four rounds and discuss.', 'After Rounds 1, 2 and 3, vote to eliminate one suspect. If you choose the real killer, <b>they escape</b>!', 'Make your final accusation.'],
+  warn: 'Nothing is what it seems. Check every time and every alibi.',
+  victim: { n: 'Vincent "Vinnie" Calloway', img: 'char_victim_vinnie.webp' },
+  nav: ['Case File', 'Suspects', 'Round 1', 'Round 2', 'Round 3', 'Round 4', 'Accusation', 'Verdict'],
+  voteRounds: [0, 1, 2],
+  placeholder: 'Timeline, theories, lies...',
+  innocentMsg: n => `${n} is eliminated and is innocent. The killer is still among the rest.`,
+  escapeMsg: n => `You eliminated <b>${n}</b> — and that was the real killer. They disappear into the smoky night.`,
+  accuseQ: 'Who killed Vinnie Calloway? You only have one chance.',
+  accuseLabel: s => 'Accuse ' + s.n.split(' ')[0].replace('Detective', 'Detective Boyd'),
+  rightMsg: 'You found the killer.',
+  lastBtn: k => 'Make Final Accusation',
+  bg: { title: 'bg_title_street.jpg', suspects: 'bg_club_stage.jpg', accuse: 'bg_office_locked.jpg', verdict: 'bg_title_street.jpg', escape: 'bg_escape_night.jpg' },
+  board: 'ui_corkboard_bg.jpg', paper: 'ui_paper_texture.jpg', folder: null,
+  stamps: { out: 'ui_stamp_eliminated.webp', solved: 'ui_stamp_solved.webp', wrong: 'ui_stamp_wrong.webp' },
+  sus: {
+    ros: { img: 'char_rosa.webp', loc: ['bg_club_stage.jpg', 'On stage'] },
+    fra: { img: 'char_frank.webp', loc: ['bg_club_stage.jpg', 'At the piano'] },
+    luc: { img: 'char_lucille.webp', loc: ['bg_back_room.jpg', 'The back room'] },
+    boy: { img: 'char_boyd.webp', loc: ['bg_back_room.jpg', 'The card table'] },
+    ted: { img: 'char_teddy.webp', loc: ['bg_bar.jpg', 'The bar'] },
+    glo: { img: 'char_gloria.webp', loc: ['bg_powder_room.jpg', 'The powder room'] }
+  },
+  rounds: [
+    { bg: 'bg_club_stage.jpg', where: 'The club, 11:40 pm', bang: true, clues: [
+      { img: 'obj_band_instruments.webp', sfx: 'bang' },
+      { img: 'obj_office_door_key.webp', sfx: 'lock' },
+      { img: 'obj_letter_opener.webp', sfx: 'blade' }] },
+    { bg: 'bg_office_locked.jpg', where: "Vinnie's office", clues: [
+      { img: 'char_dr_ames.webp', witness: true, sfx: 'cold' },
+      { img: 'obj_lipstick_glass.webp', sfx: 'glass' },
+      { img: 'obj_torn_contract.webp', extra: ['obj_police_gun_holster.webp'], sfx: 'rip' }] },
+    { bg: 'bg_back_room.jpg', where: 'The back room', clues: [
+      { img: 'obj_ice_receipt.webp', extra: ['char_barmaid.webp'], sfx: 'ice' },
+      { img: 'char_lucille.webp', pair: 'char_teddy.webp', witness: true, sfx: 'clash' },
+      { img: 'char_rosa.webp', pair: 'char_frank.webp', witness: true, sfx: 'lick' }] },
+    { bg: 'bg_hallway.jpg', where: 'The hallway and the prop cabinet', clues: [
+      { img: 'obj_firework_paper.webp', extra: ['obj_prop_cabinet_keys.webp'], sfx: 'fuse' },
+      { img: 'obj_spare_key_ring.webp', sfx: 'keys' },
+      { img: 'obj_ledger_torn_page.webp', extra: ['obj_ink_cuff.webp'], sfx: 'ledger' }] }
+  ],
+  truthItems: ['obj_letter_opener.webp', 'obj_spare_key_ring.webp', 'obj_firework_paper.webp', 'obj_ledger_torn_page.webp'],
+  herrings: ['obj_police_gun_holster.webp', 'obj_lipstick_glass.webp', 'obj_torn_contract.webp'],
+  recorder: 'ribbon'
+}};
+</script>
+<script>// Procedural sound design (Web Audio API). No audio files: every sound is built live.
+const SND = (() => {
+  let ctx = null, master, amb, sfx, mus, musLP, rev, revIn, theme = 'raven';
+  let on = { amb: true, sfx: true }, scene = '', tension = 0, timers = [], beds = {}, director = null;
+  let jazz = null, heart = null, clockOn = false, clockT = 0;
+  const N = {};
+  try { const s = JSON.parse(localStorage.getItem('mc_sound') || '{}'); if (s.amb === false) on.amb = false; if (s.sfx === false) on.sfx = false; } catch (e) {}
+
+  function init(th) {
+    theme = th;
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0.8;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 12; comp.knee.value = 6; comp.attack.value = .003; comp.release.value = .25;
+    master.connect(comp); comp.connect(ctx.destination);
+    amb = ctx.createGain(); sfx = ctx.createGain(); mus = ctx.createGain();
+    musLP = ctx.createBiquadFilter(); musLP.type = 'lowpass'; musLP.frequency.value = 9000;
+    mus.connect(musLP); musLP.connect(master); amb.connect(master); sfx.connect(master);
+    amb.gain.value = on.amb ? 1 : 0; mus.gain.value = on.amb ? 1 : 0; sfx.gain.value = on.sfx ? 1 : 0;
+    rev = ctx.createConvolver(); revIn = ctx.createGain(); revIn.connect(rev);
+    const rg = ctx.createGain(); rg.gain.value = 0.55; rev.connect(rg); rg.connect(master);
+    rev.buffer = impulse({ raven: 3.4, palm: 1.2, owl: 2.0 }[th] || 2, { raven: 2.2, palm: 4, owl: 3 }[th] || 3);
+    N.white = noiseBuf('white'); N.pink = noiseBuf('pink'); N.brown = noiseBuf('brown');
+    document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+  }
+  function impulse(sec, decay) {
+    const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return b;
+  }
+  function noiseBuf(kind) {
+    const len = ctx.sampleRate * 3, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (kind === 'white') d[i] = w;
+      else if (kind === 'pink') { b0 = .99765 * b0 + w * .099; b1 = .963 * b1 + w * .2965; b2 = .57 * b2 + w * 1.0526; d[i] = (b0 + b1 + b2 + w * .1848) * .2; }
+      else { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+    }
+    return b;
+  }
+  const now = () => ctx ? ctx.currentTime : 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // ---------- primitives ----------
+  function out(node, dest, opt = {}) {
+    let n = node;
+    if (opt.pan !== undefined && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = opt.pan; n.connect(p); n = p; }
+    n.connect(dest || sfx);
+    if (opt.wet) { const w = ctx.createGain(); w.gain.value = opt.wet; n.connect(w); w.connect(revIn); }
+  }
+  function tone(o) {
+    if (!ctx) return;
+    const t = o.t ?? now(), osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(o.f, t);
+    if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + (o.glide || o.dur || .3));
+    if (o.detune) osc.detune.value = o.detune;
+    const a = o.a ?? .005, d = o.dur ?? .3, v = o.v ?? .3;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    let n = osc; osc.connect(g); n = g;
+    if (o.lp) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = o.q || .7; g.connect(f); n = f; }
+    out(n, o.dest, o); osc.start(t); osc.stop(t + a + d + .05);
+    return osc;
+  }
+  function fm(o) { // bell / steel drum / electric piano
+    if (!ctx) return;
+    const t = o.t ?? now(), c = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+    c.frequency.value = o.f; m.frequency.value = o.f * (o.ratio || 2);
+    mg.gain.setValueAtTime(o.f * (o.index || 2), t); mg.gain.exponentialRampToValueAtTime(o.f * .05 + 1, t + (o.dur || .8) * .6);
+    m.connect(mg); mg.connect(c.frequency); c.connect(g);
+    const v = o.v ?? .25, d = o.dur ?? .8;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (o.a || .004)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    let n = g; if (o.lp) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; g.connect(f); n = f; }
+    out(n, o.dest, o); c.start(t); m.start(t); c.stop(t + d + .05); m.stop(t + d + .05);
+  }
+  function noise(o) {
+    if (!ctx) return;
+    const t = o.t ?? now(), s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = N[o.kind || 'white']; s.loop = true;
+    const a = o.a ?? .005, d = o.dur ?? .2, v = o.v ?? .3;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    let n = s;
+    if (o.f) {
+      const f = ctx.createBiquadFilter(); f.type = o.ft || 'bandpass'; f.frequency.setValueAtTime(o.f, t); f.Q.value = o.q ?? 1;
+      if (o.f2) f.frequency.exponentialRampToValueAtTime(o.f2, t + a + d); n.connect(f); n = f;
+    }
+    n.connect(g); out(g, o.dest, o);
+    s.start(t, Math.random() * 2); s.stop(t + a + d + .05);
+  }
+  // looping bed with live gain + filter
+  function bed(name, kind, ft, f, q, vol) {
+    if (beds[name]) { beds[name].fl.frequency.setTargetAtTime(f, now(), .8); fade(beds[name].g, vol); return beds[name]; }
+    const s = ctx.createBufferSource(); s.buffer = N[kind]; s.loop = true;
+    const fl = ctx.createBiquadFilter(); fl.type = ft; fl.frequency.value = f; fl.Q.value = q;
+    const g = ctx.createGain(); g.gain.value = 0.0001;
+    s.connect(fl); fl.connect(g); g.connect(amb); s.start(0, Math.random() * 2);
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .07 + Math.random() * .06; lg.gain.value = f * .25;
+    lfo.connect(lg); lg.connect(fl.frequency); lfo.start();
+    beds[name] = { s, fl, g, lfo, lg }; fade(g, vol); return beds[name];
+  }
+  function fade(g, v, sec = 1.6) { const t = now(); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(g.gain.value, .0001), t); g.gain.exponentialRampToValueAtTime(Math.max(v, .0001), t + sec); }
+  function bedOff(name) { const b = beds[name]; if (!b) return; fade(b.g, .0001, 1.4); setTimeout(() => { try { b.s.stop(); b.lfo.stop(); } catch (e) {} }, 1600); delete beds[name]; }
+  function allBedsOff(keep = []) { Object.keys(beds).forEach(k => { if (!keep.includes(k)) bedOff(k); }); }
+
+  // ---------- shared one-shots ----------
+  const S = {};
+  S.paper = (t = now(), v = .22) => { noise({ t, kind: 'white', f: 2400, f2: 5200, q: .6, dur: .22, a: .03, v }); noise({ t: t + .05, kind: 'pink', f: 900, q: .5, dur: .15, v: v * .6 }); };
+  S.page = () => { const t = now(); S.paper(t, .25); noise({ t: t + .12, kind: 'white', f: 5000, f2: 2500, q: .8, dur: .12, v: .12 }); };
+  S.flap = () => { const t = now(); noise({ t, kind: 'pink', f: 500, f2: 180, q: .7, dur: .25, a: .02, v: .5 }); S.paper(t + .08, .3); tone({ t: t + .2, f: 90, f2: 50, dur: .18, v: .35, type: 'sine' }); };
+  S.pin = () => { const t = now(); noise({ t, kind: 'white', f: 3500, q: 3, dur: .03, v: .3 }); tone({ t: t + .01, f: 180, f2: 90, dur: .08, v: .25 }); };
+  S.stamp = () => {
+    const t = now();
+    noise({ t, kind: 'white', f: 1200, f2: 300, q: .5, dur: .06, v: .5 });
+    tone({ t, f: 120, f2: 38, dur: .45, v: .7, type: 'sine', wet: .4 });
+    tone({ t, f: 70, f2: 30, dur: .6, v: .6, type: 'triangle' });
+    noise({ t: t + .03, kind: 'brown', f: 260, ft: 'lowpass', dur: .35, v: .7, wet: .3 });
+    noise({ t: t + .09, kind: 'pink', f: 1800, q: 2, dur: .09, v: .12 }); // ink squelch
+  };
+  S.heartbeat = (t = now(), v = .7) => {
+    tone({ t, f: 62, f2: 40, dur: .16, v, type: 'sine' }); noise({ t, kind: 'brown', f: 120, ft: 'lowpass', dur: .1, v: v * .5 });
+    tone({ t: t + .23, f: 55, f2: 36, dur: .2, v: v * .8, type: 'sine' }); noise({ t: t + .23, kind: 'brown', f: 110, ft: 'lowpass', dur: .12, v: v * .4 });
+  };
+  S.keys = (t = now()) => { for (let i = 0; i < 7; i++) { const tt = t + i * rnd(.035, .09); fm({ t: tt, f: rnd(2600, 4800), ratio: 3.7, index: 1.2, dur: rnd(.12, .35), v: .07 + Math.random() * .05 }); } };
+  S.glass = (t = now()) => { fm({ t, f: 2350, ratio: 2.76, index: 1.5, dur: 1.6, v: .18, wet: .3 }); fm({ t: t + .002, f: 3520, ratio: 1.5, index: .6, dur: 1.1, v: .08 }); };
+  S.rip = (t = now()) => { for (let i = 0; i < 14; i++) noise({ t: t + i * .028, kind: 'white', f: rnd(1500, 4500), q: 1.5, dur: .03, v: .22 }); noise({ t, kind: 'pink', f: 2000, q: .4, dur: .4, v: .15 }); };
+  S.lockRattle = (t = now()) => { for (let i = 0; i < 6; i++) { noise({ t: t + i * .09, kind: 'white', f: 2200, q: 4, dur: .03, v: .3 }); tone({ t: t + i * .09, f: 300, f2: 180, dur: .05, v: .15, type: 'square', lp: 900 }); } tone({ t: t + .65, f: 160, f2: 80, dur: .15, v: .5, type: 'square', lp: 700, wet: .2 }); };
+  S.footsteps = (t = now(), n = 10, surface = 'wood') => {
+    for (let i = 0; i < n; i++) { const tt = t + i * .32 * (1 - i * .025), v = .5 * (1 - i / n) + .02, pan = -.2 + i / n * .9;
+      noise({ t: tt, kind: 'brown', f: surface === 'wood' ? 300 : 500, ft: 'lowpass', dur: .1, v, pan, wet: .3 });
+      noise({ t: tt + .01, kind: 'white', f: surface === 'wet' ? 2500 : 1400, q: 1, dur: .05, v: v * .4, pan }); }
+  };
+  S.door = (t = now()) => { // creak + slam
+    const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); o.frequency.linearRampToValueAtTime(170, t + .5); o.frequency.linearRampToValueAtTime(95, t + 1);
+    f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 8; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .1); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+    o.connect(f); f.connect(g); out(g, sfx, { wet: .3 }); o.start(t); o.stop(t + 1.2);
+    tone({ t: t + 1.15, f: 90, f2: 40, dur: .5, v: .9, wet: .6 }); noise({ t: t + 1.15, kind: 'brown', f: 400, ft: 'lowpass', dur: .4, v: .7, wet: .5 });
+  };
+  S.drumroll = (dur = 2.4, kind = theme) => {
+    if (!ctx) return; const t = now();
+    if (kind === 'raven') { for (let i = 0; i < dur / .055; i++) { const tt = t + i * .055, v = .08 + .35 * i * .055 / dur; tone({ t: tt, f: 98, f2: 70, dur: .1, v, type: 'sine', wet: .25 }); noise({ t: tt, kind: 'brown', f: 300, ft: 'lowpass', dur: .06, v: v * .7 }); } }
+    else if (kind === 'palm') { for (let i = 0; i < dur / .09; i++) { const tt = t + i * .09, v = .05 + .2 * i * .09 / dur; noise({ t: tt, kind: 'white', f: 7000, q: 1.5, dur: .05, v, pan: (i % 2 ? .3 : -.3) }); if (i % 4 == 0) tone({ t: tt, f: 160, f2: 110, dur: .12, v: v * 1.5 }); } }
+    else { for (let i = 0; i < dur / .045; i++) { const tt = t + i * .045, v = .03 + .22 * i * .045 / dur; noise({ t: tt, kind: 'white', f: 3500, q: .7, dur: .05, v }); } }
+    return dur;
+  };
+
+  // ---------- theme palettes ----------
+  const MINOR = [220, 261.63, 293.66, 329.63, 349.23, 440, 523.25, 587.33, 659.25];
+  const PENTA = [392, 440, 523.25, 587.33, 659.25, 784, 880, 1046.5];
+  let tapIx = 0;
+  const T = {
+    raven: {
+      tap() { const f = MINOR[(tapIx++ * 3) % MINOR.length] * 2; fm({ f, ratio: 3.5, index: 1.1, dur: 1.4, v: .07, wet: .5 }); fm({ f: f * 2.01, ratio: 2, index: .5, dur: .6, v: .03 }); },
+      solved() { const t = now(); [[220, 277.18, 329.63], [246.94, 311.13, 369.99], [293.66, 369.99, 440], [329.63, 415.3, 493.88, 659.25]].forEach((ch, i) => ch.forEach(f => { organ(t + i * .55, f, i === 3 ? 2.6 : .6); })); bell(t + 1.65, 196); bell(t + 2.4, 196); },
+      wrong() { const t = now(); [[220, 261.63, 311.13], [207.65, 246.94, 293.66], [196, 233.08, 277.18], [164.81, 196, 246.94]].forEach((ch, i) => ch.forEach(f => organ(t + i * .6, f / 2, i === 3 ? 2.4 : .65))); bell(t + 2, 98); },
+      escape() { const t = now(); S.footsteps(t, 12, 'wet'); S.door(t + 3.2); horseAway(t + 4.4); },
+      sting() { const t = now(); bell(t, 130.81); tone({ t, f: 65.4, dur: 2.6, a: .3, v: .3, type: 'sawtooth', lp: 260, wet: .5 }); thunder(false); },
+      innocent() { const t = now(); [329.63, 440, 554.37].forEach((f, i) => fm({ t: t + i * .12, f, ratio: 3.5, index: 1, dur: 1.6, v: .09, wet: .6 })); tone({ t: t + .5, f: 55, dur: 2, a: .4, v: .25, type: 'sawtooth', lp: 220 }); },
+    },
+    palm: {
+      tap() { const f = PENTA[(tapIx++ * 2) % PENTA.length]; marimba(now(), f, .16); },
+      solved() { const t = now(); [523.25, 659.25, 784, 1046.5, 784, 1046.5, 1318.5].forEach((f, i) => pan(t + i * .13, f, i > 4 ? .3 : .22)); [261.63, 329.63, 392].forEach(f => pan(t + .95, f, .2)); noise({ t: t + .95, kind: 'white', f: 8000, q: .7, dur: .8, v: .1 }); },
+      wrong() { const t = now(); [392, 349.23, 311.13, 261.63].forEach((f, i) => pan(t + i * .32, f, .2)); tone({ t: t + 1.3, f: 98, f2: 82, dur: 1.4, v: .3, type: 'triangle', lp: 400 }); },
+      escape() { const t = now(); S.footsteps(t, 8, 'wood'); boatAway(t + 2.4); },
+      sting() { const t = now(); [293.66, 349.23, 440, 415.3].forEach((f, i) => marimba(t + i * .22, f, .16)); tone({ t, f: 73.42, dur: 2, a: .2, v: .2, type: 'triangle', lp: 300 }); },
+      innocent() { const t = now(); [523.25, 659.25, 784].forEach((f, i) => marimba(t + i * .1, f, .14)); tone({ t: t + .4, f: 110, dur: 1.6, a: .3, v: .18, type: 'triangle', lp: 300 }); },
+    },
+    owl: {
+      tap() { const ch = jazzChord(); fm({ f: pick(ch) * 2, ratio: 1, index: 1.4, dur: .9, v: .09, lp: 2600, wet: .25 }); },
+      solved() { const t = now(); brass(t, [392, 493.88, 587.33, 739.99], .22); brass(t + .26, [415.3, 523.25, 622.25, 783.99], .22); brass(t + .52, [440, 554.37, 659.25, 830.61], 1.8); noise({ t: t + .52, kind: 'white', f: 6000, ft: 'highpass', dur: 2.2, v: .2, wet: .3 }); tone({ t: t + .52, f: 110, dur: 1.6, v: .4, type: 'triangle' }); },
+      wrong() { const t = now(); [466.16, 440, 415.3, 392].forEach((f, i) => muted(t + i * .45, f, i === 3 ? 1.6 : .4)); },
+      escape() { const t = now(); S.footsteps(t, 9, 'wet'); carAway(t + 2.8); },
+      sting() { CLUE.clash(); tone({ t: now(), f: 49, dur: 2.4, a: .2, v: .25, type: 'sawtooth', lp: 240, wet: .4 }); },
+      innocent() { const t = now(); fm({ t, f: 261.63, ratio: 1, index: 1.4, dur: 1.4, v: .1, lp: 2400 }); fm({ t: t + .05, f: 329.63, ratio: 1, index: 1.4, dur: 1.4, v: .09, lp: 2400 }); fm({ t: t + .1, f: 440, ratio: 1, index: 1.4, dur: 1.4, v: .08, lp: 2400 }); },
+    }
+  };
+  function organ(t, f, d) { [1, 2, 3, 4].forEach((h, i) => tone({ t, f: f * h, dur: d, a: .06, v: .05 / (i + 1), type: i ? 'sine' : 'sawtooth', lp: 1800, wet: .6 })); }
+  function bell(t, f) { fm({ t, f, ratio: 2.76, index: 3, dur: 4, v: .22, wet: .8 }); fm({ t, f: f * 2.4, ratio: 1.4, index: 1, dur: 2.5, v: .06, wet: .8 }); }
+  function marimba(t, f, v) { tone({ t, f, dur: .5, v, type: 'sine' }); tone({ t, f: f * 4, dur: .08, v: v * .3, type: 'sine' }); }
+  function pan(t, f, v) { fm({ t, f, ratio: 1.68, index: 1.3, dur: .9, v, wet: .2 }); tone({ t, f, dur: .5, v: v * .4, type: 'sine' }); }
+  function brass(t, ch, d) { ch.forEach(f => { [-8, 8].forEach(dt => { const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; fl.type = 'lowpass'; fl.frequency.setValueAtTime(400, t); fl.frequency.exponentialRampToValueAtTime(3200, t + .06); fl.frequency.exponentialRampToValueAtTime(1200, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(fl); fl.connect(g); out(g, sfx, { wet: .3 }); o.start(t); o.stop(t + d + .1); }); }); }
+  function muted(t, f, d) { const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); if (d > 1) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5.5; lg.gain.value = 8; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + d); } fl.type = 'bandpass'; fl.Q.value = 6; fl.frequency.setValueAtTime(500, t); fl.frequency.linearRampToValueAtTime(1400, t + .15); fl.frequency.linearRampToValueAtTime(600, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(fl); fl.connect(g); out(g, sfx, { wet: .3 }); o.start(t); o.stop(t + d + .05); }
+  function horseAway(t) { for (let i = 0; i < 16; i++) { const tt = t + i * .19 + (i % 2) * .06, v = .4 * (1 - i / 16); noise({ t: tt, kind: 'white', f: 1800, q: 2, dur: .04, v, pan: i / 16 }); tone({ t: tt, f: 140, f2: 90, dur: .06, v: v * .6 }); } }
+  function boatAway(t) { const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(), l = ctx.createOscillator(), lg = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = 55; l.frequency.value = 11; lg.gain.value = .5; l.connect(lg); lg.connect(g.gain); f.type = 'lowpass'; f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(200, t + 5); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .6); g.gain.exponentialRampToValueAtTime(.0001, t + 5.5); o.connect(f); f.connect(g); out(g, sfx); o.start(t); l.start(t); o.stop(t + 5.6); l.stop(t + 5.6); noise({ t, kind: 'pink', f: 600, q: .4, dur: 5, a: .5, v: .15 }); }
+  function carAway(t) { const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(38, t); o.frequency.linearRampToValueAtTime(70, t + 1.2); o.frequency.linearRampToValueAtTime(52, t + 1.5); o.frequency.linearRampToValueAtTime(85, t + 3); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(150, t + 4.5); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + 4.8); o.connect(f); f.connect(g); out(g, sfx, { wet: .3 }); o.start(t); o.stop(t + 5); noise({ t, kind: 'pink', f: 1200, q: .3, dur: 4.5, v: .1 }); tone({ t: t - .3, f: 340, dur: .25, v: .15, type: 'square', lp: 1500 }); tone({ t: t - .05, f: 300, dur: .3, v: .15, type: 'square', lp: 1500 }); }
+
+  // ---------- clue signatures ----------
+  const CLUE = {
+    brandy() { const t = now(); noise({ t, kind: 'pink', f: 700, q: 3, f2: 1500, dur: .9, a: .08, v: .2 }); S.glass(t + 1); },
+    letter() { const t = now(); tone({ t, f: 900, f2: 300, dur: .05, v: .3, type: 'square', lp: 2000 }); S.paper(t + .05, .3); S.paper(t + .35, .25); },
+    dust() { const t = now(); for (let i = 0; i < 4; i++) noise({ t: t + i * .22, kind: 'white', f: 3000, f2: 6000, q: .5, dur: .18, a: .05, v: .14 }); S.keys(t + 1.0); },
+    paper() { S.page(); },
+    clockstop() { const t = now(); for (let i = 0; i < 5; i++) tick(t + i * .5, i % 2, .5 - i * .06); tone({ t: t + 2.6, f: 80, f2: 35, dur: .5, v: .8, wet: .5 }); noise({ t: t + 2.6, kind: 'brown', f: 300, ft: 'lowpass', dur: .4, v: .6 }); [523.25, 554.37, 493.88].forEach((f, i) => bell(t + 2.75 + i * .03, f)); },
+    burn() { const t = now(); noise({ t, kind: 'pink', f: 400, f2: 1500, q: .4, dur: 1.4, a: .3, v: .3 }); for (let i = 0; i < 24; i++) noise({ t: t + rnd(0, 2), kind: 'white', f: rnd(2000, 6000), q: 3, dur: .015, v: rnd(.1, .3) }); },
+    chemist() { const t = now(); [0, .14, .3].forEach((d, i) => fm({ t: t + d, f: 1800 + i * 420, ratio: 2.76, index: 1.2, dur: .7, v: .12, wet: .3 })); fm({ t: t + .8, f: 1567.98, ratio: 2, index: .4, dur: 1.4, v: .16, wet: .4 }); },
+    knock() { const t = now(); [0, .22, .44].forEach(d => { tone({ t: t + d, f: 140, f2: 90, dur: .1, v: .6, wet: .3 }); noise({ t: t + d, kind: 'brown', f: 600, ft: 'lowpass', dur: .06, v: .5 }); }); S.door(t + .9); },
+    medicine() { const t = now(); for (let i = 0; i < 9; i++) noise({ t: t + i * .07, kind: 'white', f: rnd(3000, 5000), q: 6, dur: .03, v: .2 }); const gaps = [.85, .9, 1.0, 1.15, 1.4, 1.75, 2.3]; let tt = t + 1; gaps.forEach((g, i) => { S.heartbeat(tt, .75 - i * .07); tt += g; }); },
+    ledger() { const t = now(); for (let i = 0; i < 3; i++) S.paper(t + i * .18, .18); for (let i = 0; i < 10; i++) noise({ t: t + .7 + i * .06, kind: 'white', f: 5000, q: 2, dur: .04, v: .08 }); },
+    horse() { horseAway(now()); noise({ t: now() + 1.8, kind: 'pink', f: 600, f2: 300, q: 2, dur: .5, a: .05, v: .3 }); },
+    bag() { const t = now(); tone({ t, f: 1200, f2: 600, dur: .04, v: .3, type: 'square', lp: 3000 }); tone({ t: t + .06, f: 900, f2: 500, dur: .04, v: .25, type: 'square', lp: 3000 }); for (let i = 0; i < 6; i++) fm({ t: t + .5 + i * .14, f: 2000 - i * 90, ratio: 2.4, index: .8, dur: .2, v: .1 }); },
+    wet() { const t = now(); noise({ t, kind: 'pink', f: 900, q: .6, dur: .8, a: .1, v: .25 }); for (let i = 0; i < 9; i++) drip(t + .6 + i * rnd(.18, .35)); },
+    keys() { S.keys(); },
+    safe() { const t = now(); for (let i = 0; i < 8; i++) noise({ t: t + i * .11, kind: 'white', f: 4200, q: 6, dur: .02, v: .25 }); S.door(t + 1); },
+    sizzle() { const t = now(); noise({ t, kind: 'white', f: 6000, ft: 'highpass', dur: 1.6, a: .05, v: .18 }); for (let i = 0; i < 20; i++) noise({ t: t + rnd(0, 1.6), kind: 'white', f: rnd(3000, 8000), q: 4, dur: .01, v: .2 }); },
+    watch() { const t = now(); for (let i = 0; i < 6; i++) noise({ t: t + i * .25, kind: 'white', f: 6500, q: 8, dur: .012, v: .35 }); fm({ t: t + 1.6, f: 3400, ratio: 2.3, index: 2, dur: .3, v: .2 }); noise({ t: t + 1.6, kind: 'white', f: 4000, q: 1, dur: .12, v: .3 }); },
+    phone() { const t = now(); [0, .55].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 150; const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 30; lg.gain.value = .06; l.connect(lg); lg.connect(g.gain); g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.06, t + d + .02); g.gain.setValueAtTime(.06, t + d + .35); g.gain.exponentialRampToValueAtTime(.0001, t + d + .4); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400; o.connect(f); f.connect(g); out(g); o.start(t + d); l.start(t + d); o.stop(t + d + .45); l.stop(t + d + .45); }); fm({ t: t + 1.2, f: 1318.5, ratio: 2, index: .5, dur: .3, v: .15 }); fm({ t: t + 1.33, f: 1760, ratio: 2, index: .5, dur: .5, v: .15 }); },
+    liar() { const t = now(); for (let i = 0; i < 4; i++) noise({ t: t + i * .25, kind: 'white', f: 6500, q: 8, dur: .012, v: .3 }); tone({ t: t + 1.1, f: 233.08, dur: 1.4, v: .14, type: 'sawtooth', lp: 900, wet: .4 }); tone({ t: t + 1.1, f: 246.94, dur: 1.4, v: .14, type: 'sawtooth', lp: 900, wet: .4 }); },
+    sign() { const t = now(); const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.linearRampToValueAtTime(90, t + .7); o.frequency.linearRampToValueAtTime(150, t + 1.4); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 10; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + 1.5); o.connect(f); f.connect(g); out(g); o.start(t); o.stop(t + 1.6); noise({ t, kind: 'pink', f: 1000, q: .3, dur: 1.5, a: .4, v: .12 }); },
+    bang() { bang(); },
+    lock() { S.lockRattle(); },
+    blade() { const t = now(); noise({ t, kind: 'white', f: 6000, f2: 9000, q: 3, dur: .5, a: .01, v: .25 }); fm({ t, f: 2800, ratio: 3.1, index: 2, dur: 1.4, v: .1, wet: .4 }); tone({ t: t + .2, f: 98, dur: 2, a: .6, v: .2, type: 'sawtooth', lp: 300 }); },
+    cold() { const t = now(); tone({ t, f: 880, dur: 2.6, a: .02, v: .08, type: 'sine', wet: .3 }); tone({ t: t + .1, f: 55, dur: 2.5, a: .3, v: .25, type: 'sawtooth', lp: 200 }); },
+    glass() { S.glass(); fm({ t: now() + .4, f: 329.63, ratio: 1, index: 1.4, dur: 1.4, v: .08, lp: 2400 }); fm({ t: now() + .45, f: 466.16, ratio: 1, index: 1.4, dur: 1.4, v: .07, lp: 2400 }); },
+    rip() { S.rip(); },
+    ice() { const t = now(); for (let i = 0; i < 6; i++) fm({ t: t + i * rnd(.05, .12), f: rnd(2200, 3800), ratio: 2.9, index: 1.6, dur: .25, v: .12 }); tone({ t: t + .9, f: 2093, dur: .7, v: .14, type: 'sine', wet: .2 }); tone({ t: t + .9, f: 2637, dur: .6, v: .08 }); },
+    clash() { const t = now(); fm({ t, f: 261.63, ratio: 1, index: 1.5, dur: 1.6, v: .14, lp: 2400, pan: -.6 }); fm({ t: t + .5, f: 277.18, ratio: 1, index: 1.5, dur: 1.6, v: .14, lp: 2400, pan: .6 }); },
+    lick() { const t = now(); [392, 466.16, 523.25, 587.33, 622.25, 587.33, 523.25, 466.16, 392].forEach((f, i) => fm({ t: t + i * .13 + (i % 2) * .04, f, ratio: 1, index: 1.3, dur: .35, v: .12, lp: 2600 })); },
+    fuse() { const t = now(); noise({ t, kind: 'white', f: 5000, q: .6, dur: 2.2, a: .05, v: .2 }); for (let i = 0; i < 30; i++) noise({ t: t + rnd(0, 2.2), kind: 'white', f: rnd(3000, 9000), q: 5, dur: .01, v: .25 }); bang(t + 2.3, .55); },
+  };
+  function tick(t, hi, v = .35) { noise({ t, kind: 'white', f: hi ? 2900 : 2300, q: 5, dur: .025, v, wet: .25 }); tone({ t, f: hi ? 1400 : 1100, f2: 500, dur: .03, v: v * .3, type: 'triangle' }); }
+  function drip(t) { tone({ t, f: rnd(900, 1400), f2: rnd(400, 600), dur: .06, v: .2, wet: .3 }); }
+  function bang(t = now(), v = .75) { noise({ t, kind: 'white', f: 2000, q: .3, dur: .08, v: v * .9 }); noise({ t, kind: 'brown', f: 500, ft: 'lowpass', dur: 1.4, v, wet: .9 }); tone({ t, f: 90, f2: 30, dur: .8, v: v * .9, wet: .6 }); for (let i = 0; i < 10; i++) noise({ t: t + .3 + rnd(0, .9), kind: 'white', f: rnd(3000, 7000), q: 2, dur: .02, v: v * .15 }); }
+  function thunder(close) { const t = now(); if (close) { noise({ t, kind: 'white', f: 3000, q: .3, dur: .15, v: .5 }); } noise({ t: t + (close ? .05 : .6), kind: 'brown', f: close ? 500 : 200, ft: 'lowpass', a: .3, dur: rnd(3, 5), v: close ? .9 : .5, dest: amb, wet: .6 }); window.dispatchEvent(new CustomEvent('lightning', { detail: close ? 1 : .4 })); }
+
+  // ---------- generative jazz (owl) ----------
+  const PROG = [[130.81, [155.56, 233.08, 293.66]], [174.61, [207.65, 261.63, 311.13]], [146.83, [174.61, 207.65, 261.63]], [196, [246.94, 293.66, 349.23]]]; // Cm7 Fm7 Dm7b5 G7
+  let bar = 0;
+  function jazzChord() { return PROG[bar % 4][1]; }
+  function jazzStart(mode) {
+    if (jazz) { jazz.mode = mode; return; }
+    jazz = { mode, next: now() + .1, beat: 0 };
+    const beatLen = 60 / 112;
+    jazz.timer = setInterval(() => {
+      if (!ctx || !jazz) return;
+      while (jazz.next < now() + .3) {
+        const t = jazz.next, b = jazz.beat % 4; bar = Math.floor(jazz.beat / 4);
+        const [root, ch] = PROG[bar % 4];
+        if (jazz.mode === 'tense') { if (b === 0 || b === 2) tone({ t, f: 98, dur: .5, v: .28, type: 'triangle', dest: mus, lp: 500 }); }
+        else {
+          const walk = [root, root * 1.189, root * 1.335, root * (b === 3 ? .944 : 1.498)][b];
+          tone({ t, f: walk / 2, dur: beatLen * .9, v: .3, type: 'triangle', dest: mus, lp: 700 });
+          noise({ t, kind: 'white', f: 8000, ft: 'highpass', dur: .12, v: .03, dest: mus });
+          noise({ t: t + beatLen * .66, kind: 'white', f: 8000, ft: 'highpass', dur: .06, v: .02, dest: mus });
+          if (b === 1 || b === 3) noise({ t, kind: 'white', f: 2500, q: .6, a: .02, dur: .16, v: .05, dest: mus });
+          if (Math.random() < .45) { const tt = t + (Math.random() < .5 ? beatLen * .66 : 0); ch.forEach(f => fm({ t: tt, f, ratio: 1, index: 1.2, dur: .6, v: .045, lp: 2200, dest: mus })); }
+        }
+        jazz.beat++; jazz.next += beatLen;
+      }
+    }, 100);
+  }
+  function jazzStop() { if (jazz) { clearInterval(jazz.timer); jazz = null; } }
+
+  // ---------- scene director ----------
+  function every(fn, min, max) { let id; const go = () => { id = setTimeout(() => { fn(); go(); }, rnd(min, max) * 1000); timers.push(id); }; go(); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; if (heart) { clearInterval(heart); heart = null; } if (clockOn) { clearInterval(clockOn); clockOn = false; } }
+  function heartbeat(rate, v) { if (heart) clearInterval(heart); heart = setInterval(() => on.amb && S.heartbeat(now(), v), 60000 / rate); }
+  function clock(v = .3) { let hi = 0; clockOn = setInterval(() => { if (on.amb) tick(now(), hi ^= 1, v); }, 1000); }
+  function drone(level) {
+    if (!beds.drone) {
+      const g = ctx.createGain(); g.gain.value = .0001; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 260;
+      const base = { raven: 55, palm: 73.42, owl: 49 }[theme] || 55;
+      const os = [base, base * 1.498, base * 1.005].map((fr, i) => { const o = ctx.createOscillator(); o.type = i ? 'sine' : 'sawtooth'; o.frequency.value = fr; o.connect(f); o.start(); return o; });
+      f.connect(g); g.connect(amb); beds.drone = { g, s: { stop: () => os.forEach(o => o.stop()) }, lfo: { stop() {} } };
+    }
+    fade(beds.drone.g, .02 + level * .05, 2.5);
+  }
+
+  function setScene(name, t = 0) {
+    if (!ctx) return; scene = name; tension = t; clearTimers();
+    const th = theme;
+    if (th === 'raven') {
+      const outside = ['title', 'r4', 'verdict', 'escape'].includes(name);
+      bed('rain', 'pink', 'bandpass', outside ? 2600 : 1200, .5, outside ? .22 : .1);
+      bed('wind', 'brown', 'bandpass', 450, 1.2, outside ? .3 : .08);
+      if (['suspects', 'r1', 'r3', 'accuse'].includes(name)) { bed('fire', 'brown', 'lowpass', 180, .7, .25); every(() => on.amb && noise({ kind: 'white', f: rnd(1500, 5000), q: 2, dur: .012, v: rnd(.05, .18), dest: amb }), .05, .4); } else bedOff('fire');
+      if (['suspects', 'r1'].includes(name)) clock(.22);
+      if (name === 'accuse') clock(.45);
+      every(() => on.amb && thunder(Math.random() < (outside ? .45 : .15)), outside ? 14 : 24, outside ? 30 : 45);
+      if (name === 'r3') heartbeat(52, .25); if (name === 'r4') heartbeat(64, .32); if (name === 'accuse') heartbeat(84, .45);
+      drone(t);
+    } else if (th === 'palm') {
+      const near = ['title', 'r3', 'verdict', 'escape', 'suspects'].includes(name);
+      bed('waves', 'brown', 'lowpass', near ? 700 : 350, .6, near ? .35 : .15);
+      bed('foam', 'white', 'bandpass', 2500, .4, near ? .025 : .008);
+      if (beds.waves) { beds.waves.lfo.frequency.value = .11; beds.waves.lg.gain.value = 300; }
+      bed('breeze', 'pink', 'bandpass', 1300, .4, .05);
+      every(() => { if (!on.amb) return; const t0 = now(); for (let i = 0; i < 6; i++) tone({ t: t0 + i * .06, f: 4300, dur: .025, v: .025, dest: amb }); }, .8, 2.2);
+      if (name === 'title') every(() => on.amb && tone({ f: 1900, f2: 1300, glide: .35, dur: .4, v: .04, dest: amb, wet: .3 }), 7, 15);
+      if (name === 'r1' || name === 'accuse') { every(() => { if (!on.amb) return; const t0 = now(); const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(rnd(80, 110), t0); o.frequency.linearRampToValueAtTime(rnd(120, 160), t0 + .8); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 9; g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.05, t0 + .2); g.gain.exponentialRampToValueAtTime(.0001, t0 + 1); o.connect(f); f.connect(g); g.connect(amb); o.start(t0); o.stop(t0 + 1.1); }, 5, 11); every(() => on.amb && drip(now()), 1.5, 4); }
+      if (name === 'r2') { bed('fan', 'pink', 'lowpass', 300, .8, .08); if (beds.fan) { beds.fan.lfo.frequency.value = 3.2; beds.fan.lg.gain.value = 120; } } else bedOff('fan');
+      if (['title', 'suspects'].includes(name)) every(() => { if (!on.amb) return; const t0 = now(); for (let i = 0; i < 3; i++) marimba(t0 + i * .35, pick(PENTA) / 2, .035); }, 6, 12);
+      if (name === 'accuse') heartbeat(80, .4); if (name === 'r3') heartbeat(58, .22);
+      drone(t);
+    } else {
+      const inClub = ['suspects', 'r1'].includes(name);
+      bed('rain', 'white', 'bandpass', 3200, .4, ['title', 'escape', 'verdict'].includes(name) ? .1 : .03);
+      every(() => on.amb && noise({ kind: 'white', f: rnd(2000, 5000), q: 4, dur: .01, v: rnd(.03, .1), dest: amb }), .05, .3);
+      if (inClub || name === 'r3') bed('crowd', 'pink', 'bandpass', 600, .7, name === 'r1' ? .14 : .07); else bedOff('crowd');
+      if (['title', 'r4'].includes(name)) { if (!beds.neon) { const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 120; f.type = 'bandpass'; f.frequency.value = 240; f.Q.value = 3; o.connect(f); f.connect(g); g.connect(amb); g.gain.value = .0001; o.start(); beds.neon = { g, s: o, lfo: { stop() {} } }; } fade(beds.neon.g, .02); every(() => { if (!on.amb) return; window.dispatchEvent(new Event('neonflicker')); noise({ kind: 'white', f: 3000, q: 1, dur: .05, v: .06, dest: amb }); }, 3, 9); } else bedOff('neon');
+      if (name === 'r1') { jazzStop(); }
+      else if (name === 'accuse') jazzStart('tense');
+      else jazzStart('swing');
+      const lp = { title: 900, suspects: 9000, r1: 9000, r2: 650, r3: 1200, r4: 480, accuse: 2000, verdict: 1400, escape: 500 }[name] || 1500;
+      musLP.frequency.setTargetAtTime(lp, now(), .6);
+      mus.gain.setTargetAtTime(on.amb ? ({ suspects: .9, title: .7 }[name] || .55) : 0, now(), .5);
+      if (name === 'r3') every(() => { if (!on.amb) return; const t0 = now(); for (let i = 0; i < 12; i++) noise({ t: t0 + i * .02, kind: 'white', f: 3000, q: 1, dur: .015, v: .05, dest: amb }); }, 6, 12);
+      if (name === 'accuse') heartbeat(80, .42);
+      drone(t);
+    }
+  }
+
+  function setOn(k, v) {
+    on[k] = v; try { localStorage.setItem('mc_sound', JSON.stringify(on)); } catch (e) {}
+    if (!ctx) return;
+    if (k === 'amb') { fade(amb, v ? 1 : .0001, .6); mus.gain.setTargetAtTime(v ? .6 : 0, now(), .3); }
+    else fade(sfx, v ? 1 : .0001, .2);
+  }
+  function play(name) { if (!ctx || !on.sfx) return; const fn = CLUE[name] || S[name] || (T[theme] && T[theme][name]); if (fn) try { fn(); } catch (e) { console.warn(e); } }
+  return { init, setScene, play, setOn, get on() { return on; }, get ready() { return !!ctx; }, drumroll: d => on.sfx && S.drumroll(d), stopAll() { clearTimers(); allBedsOff(); jazzStop(); }, duck(v) { if (ctx) fade(amb, on.amb ? v : .0001, .4); } };
+})();
+</script>
+<script>(() => {
+const C = window.CASES[window.CASE_ID], SUS = window.SUS, R = window.R, KILLER = window.KILLER, G = window.GLOSS;
+const A = n => (window.ASSETS && window.ASSETS[n]) || ('assets/' + n);
+const AU = n => (window.AUDIO && window.AUDIO[n]) || ('audio/' + n);
+const $ = s => document.querySelector(s);
+const esc0 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NR = R.length, ACC = 2 + NR, VER = 3 + NR;
+let st = 0, un = 0, out = [], voted = {}, acc = null, esc = null, notes = '', opened = false, seen = {}, slam = null, busy = false;
+let accent = 'US';
+try { notes = sessionStorage.getItem('mc_notes_' + C.theme) || ''; accent = localStorage.getItem('mc_accent') || 'US'; } catch (e) {}
+const act = () => SUS.filter(s => !out.includes(s.id));
+const sus = id => SUS.find(x => x.id == id);
+const img = id => C.sus[id].img;
+document.body.className = 'th-' + C.theme;
+
+// ---------- glossary marking ----------
+const FORMS = []; Object.entries(G).forEach(([k, v]) => v[0].forEach(f => FORMS.push([f, k])));
+FORMS.sort((a, b) => b[0].length - a[0].length);
+const FMAP = {}; FORMS.forEach(([f, k]) => FMAP[f.toLowerCase()] = k);
+const GRX = new RegExp('\\b(' + FORMS.map(f => f[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
+function gl(html) { return String(html).split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(GRX, m => { const k = FMAP[m.toLowerCase()]; return k ? `<button class="gw" data-act="gw" data-k="${esc0(k)}">${m}</button>` : m; })).join(''); }
+
+// ---------- icons ----------
+const ICON = {
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+  vial: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+  people: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+  amb: '<svg viewBox="0 0 24 24"><path d="M3 15c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 9c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>',
+  sfx: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  voice: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+  lens: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
+  stop: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  speak: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'
+};
+
+// ---------- shell ----------
+document.body.insertAdjacentHTML('afterbegin', `
+<div id="scene"><div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="grade"></div><canvas id="rain"></canvas><div class="flash"></div></div>
+<header class="top">
+  <div class="brand"><span class="cnum">${C.num}</span><span class="ctitle">${C.title}</span></div>
+  <div class="ctrls">
+    <button class="ctl" data-act="rec" title="Recorder">${ICON.mic}<span>Record</span></button>
+    <button class="ctl" data-act="amb" title="Atmosphere sound">${ICON.amb}<span>Atmosphere</span></button>
+    <button class="ctl" data-act="sfx" title="Sound effects">${ICON.sfx}<span>Effects</span></button>
+    <button class="ctl" data-act="accent" title="Voice for word definitions">${ICON.voice}<span id="accL">${accent}</span></button>
+  </div>
+  <div class="logo"><img src="${A('logo.png')}" alt="MYALM Education"></div>
+</header>
+<nav id="trail"></nav>
+<main id="v"></main>
+<div id="layer"></div>
+<div id="gpop" hidden></div>
+<aside id="rec" hidden></aside>`);
+const voice = new Audio(); voice.preload = 'none';
+syncCtl();
+
+function syncCtl() {
+  document.querySelector('[data-act=amb]').classList.toggle('off', !SND.on.amb);
+  document.querySelector('[data-act=sfx]').classList.toggle('off', !SND.on.sfx);
+  $('#accL').textContent = accent;
+}
+
+// ---------- scene background ----------
+let bgFront = 'bgA', curBg = '';
+function setBg(name) {
+  if (name === curBg) return; curBg = name;
+  const back = bgFront === 'bgA' ? 'bgB' : 'bgA', el = document.getElementById(back);
+  const im = new Image(); im.onload = () => { el.style.backgroundImage = `url("${A(name)}")`; el.classList.remove('kb'); void el.offsetWidth; el.classList.add('kb', 'show'); document.getElementById(bgFront).classList.remove('show'); bgFront = back; };
+  im.src = A(name);
+}
+window.addEventListener('lightning', e => { const f = $('#scene .flash'); f.style.setProperty('--fl', e.detail); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); });
+window.addEventListener('neonflicker', () => { const t = document.querySelector('.hero-title'); if (t) { t.classList.remove('flick'); void t.offsetWidth; t.classList.add('flick'); } });
+
+// rain (raven + owl): fine streaks behind the content
+(function rain() {
+  if (C.theme === 'palm') return;
+  const cv = $('#rain'), x = cv.getContext('2d'); let W, H, drops = [];
+  const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; drops = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 8 + Math.random() * 18, s: 9 + Math.random() * 9 })); };
+  fit(); addEventListener('resize', fit);
+  const slant = C.theme === 'raven' ? 2.2 : .6;
+  (function loop() {
+    if (!document.hidden) {
+      x.clearRect(0, 0, W, H); x.strokeStyle = C.theme === 'raven' ? 'rgba(220,215,200,.16)' : 'rgba(180,200,220,.13)'; x.lineWidth = 1; x.beginPath();
+      drops.forEach(d => { x.moveTo(d.x, d.y); x.lineTo(d.x - slant * d.l / 10, d.y + d.l); d.y += d.s; d.x -= slant * d.s / 10; if (d.y > H) { d.y = -20; d.x = Math.random() * (W + 100); } });
+      x.stroke();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// ---------- navigation trail ----------
+function trail() {
+  $('#trail').innerHTML = `<div class="string">${C.nav.map((n, i) => `<button class="knot ${i == st ? 'on' : ''} ${i < st || i <= un ? 'seen' : ''}" ${i > un || esc ? 'disabled' : ''} data-act="go" data-i="${i}"><i></i><span>${n}</span></button>`).join('')}</div>`;
+  const on = $('#trail .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function sceneFor(i) {
+  if (esc) return ['escape', C.bg.escape, 0];
+  if (i == 0) return ['title', C.bg.title, 0];
+  if (i == 1) return ['suspects', C.bg.suspects, .2];
+  if (i < ACC) return ['r' + (i - 1), C.rounds[i - 2].bg, .25 + (i - 2) / NR * .75];
+  if (i == ACC) return ['accuse', C.bg.accuse, 1];
+  return ['verdict', C.bg.verdict, .1];
+}
+
+function go(i) {
+  if (busy) return;
+  st = i; un = Math.max(un, i); SND.play('page');
+  draw();
+}
+
+// ---------- pieces ----------
+function portrait(id, cls = '') { const s = sus(id); return `<div class="photo ${cls}"><img src="${A(img(id))}" alt="${esc0(s.n)}" loading="lazy"></div>`; }
+function stampImg(kind, extra = '') { return `<img class="stamp ${kind} ${extra}" src="${A(C.stamps[kind])}" alt="">`; }
+function dossier(s, btn, i) {
+  const isOut = out.includes(s.id), m = C.sus[s.id];
+  return `<article class="dossier ${isOut ? 'out' : ''}" style="--r:${[-1.2, .8, -.5, 1.1, -.9, .6][i % 6]}deg">
+    <span class="tack"></span>
+    ${portrait(s.id)}
+    <div class="dmeta"><h3>${s.n}</h3><span class="tag">${s.r}</span>
+      <p><b>Motive:</b> ${gl(s.m)}</p><p><b>Alibi:</b> ${gl(s.a)}</p>
+      <figure class="loc"><img src="${A(m.loc[0])}" alt="" loading="lazy"><figcaption>${m.loc[1]}</figcaption></figure>
+      ${btn || ''}</div>
+    ${isOut ? stampImg('out', slam === s.id ? 'slam' : '') : ''}
+  </article>`;
+}
+function notesBox() { return `<section class="notebook"><h3>Detective Notes</h3><textarea data-notes placeholder="${C.placeholder}">${esc0(notes)}</textarea>
+  <button class="rec-inline" data-act="rec">${ICON.mic}<span>Record your theory</span></button></section>`; }
+const btn = (label, a, i, cls = '') => `<button class="mbtn ${cls}" data-act="${a}" ${i !== undefined ? `data-i="${i}"` : ''}>${label}</button>`;
+const ex = n => String.fromCharCode(65 + n);
+
+// ---------- screens ----------
+function draw() {
+  trail();
+  const [sc, bg, ten] = sceneFor(st); setBg(bg);
+  if (SND.ready) SND.setScene(sc, ten);
+  document.body.dataset.screen = sc;
+  let h = '';
+  if (esc) {
+    h = `<section class="sheet verdict-sheet escape"><h2 class="bad">The killer escaped!</h2>
+      <div class="v-portrait">${portrait(esc.id, 'big')}</div>
+      <p>${C.escapeMsg(esc.n)}</p>${btn('Start Over', 'restart')}</section>`;
+  } else if (st == 0) {
+    h = `<section class="hero ${opened ? 'opened' : ''}">
+      <h1 class="hero-title">${C.title}</h1><p class="sub">${C.sub}</p>
+      ${opened ? '' : `<div class="folder-wrap">${C.folder ? `<img class="folder" src="${A(C.folder)}" alt="">` : `<div class="folder deco"><span>Confidential</span><b>${C.num}</b></div>`}
+        <button class="mbtn big" data-act="open">Open the case file</button></div>`}
+    </section>
+    ${opened ? `<section class="sheet casefile reveal">
+      <span class="tag">Case File</span><h2>${C.place}</h2>
+      <figure class="victim"><span class="clip"></span><img src="${A(C.victim.img)}" alt=""><figcaption>${C.victim.n}</figcaption></figure>
+      <p>${gl(C.intro)}</p>
+      <ul class="facts">${C.facts.map(f => `<li>${ICON[f[0]]}<span>${f[1]}</span></li>`).join('')}</ul>
+    </section>
+    <section class="sheet howto reveal d2"><h3>How to play</h3>
+      <ol>${C.howto.map(x => `<li>${gl(x)}</li>`).join('')}</ol>
+      <p class="warn">${ICON.warn}<span>${gl(C.warn)}</span></p></section>
+    <div class="actions reveal d3">${btn('Meet the Suspects →', 'go', 1)}</div>
+    <footer class="credit"><span class="c1">MR. MOHAMMED YAHYA AL-MUDHAFAR</span><span class="sep">|</span><span class="c2">CIS COLLEGE</span><span class="sep">|</span><span class="c3">MYALM EDUCATION</span></footer>` : ''}`;
+  } else if (st == 1) {
+    h = `<section class="board" style="--board:url('${A(C.board)}')"><div class="grid dossiers">${SUS.map((s, i) => dossier(s, '', i)).join('')}</div></section>
+      ${notesBox()}<div class="actions">${btn('← Back', 'go', 0, 'g')}${btn('Begin Round 1 →', 'go', 2)}</div>`;
+  } else if (st < ACC) {
+    const k = st - 2, r = R[k], m = C.rounds[k], [rl, rt] = r.t.split(' · ');
+    const base = R.slice(0, k).reduce((a, x) => a + x.c.length, 0);
+    h = `<section class="roundhead"><span class="tag">${rl}</span><h2>${rt}</h2><p class="where">${ICON.pin}<span>${m.where}</span></p></section>
+      <div class="exhibits">${r.c.map((c, j) => { const mm = m.clues[j]; return `<article class="exhibit ${mm.witness ? 'witness' : ''}" style="--d:${j * .18}s;--r:${[-.8, .6, -.4][j]}deg">
+        <button class="ex-img" data-act="exam" data-i="${j}" aria-label="Examine">${mm.pair ? `<img src="${A(mm.img)}" alt=""><img src="${A(mm.pair)}" alt="">` : `<img src="${A(mm.img)}" alt="">`}<span class="lensbtn">${ICON.lens}</span></button>
+        <div class="ex-body"><span class="exno">Exhibit ${ex(base + j)}</span><h3>${c[0].replace(/^\S+\s/, '')}</h3><p>${gl(c[1])}</p></div></article>`; }).join('')}</div>
+      <p class="discuss"><span>Discuss:</span> ${gl(r.q)}</p>${notesBox()}`;
+    let tail = '';
+    if (C.voteRounds.includes(k)) {
+      if (voted[st]) { const s = sus(voted[st]); tail = `<section class="sheet result"><div class="mini">${portrait(s.id)}${stampImg('out', slam === s.id ? 'slam' : '')}</div><p class="ok">${C.innocentMsg(s.n)}</p></section><div class="actions">${btn('Next Round →', 'go', st + 1)}`; }
+      else tail = `<section class="sheet vote"><h3>Vote: eliminate one suspect</h3><div class="ballot">${act().map(s => `<button class="cand" data-act="vote" data-id="${s.id}">${portrait(s.id)}<span>${s.n}</span></button>`).join('')}</div></section><div class="actions">`;
+    } else tail = `<div class="actions">${btn(C.lastBtn(k) + ' →', 'go', st + 1)}`;
+    h += tail + btn('← Back', 'go', st - 1, 'g') + '</div>';
+  } else if (st == ACC) {
+    h = `<section class="roundhead"><span class="tag">Accusation</span><h2>Final Accusation</h2><p class="lead">${C.accuseQ}</p></section>
+      <section class="board" style="--board:url('${A(C.board)}')"><div class="grid dossiers">${act().map((s, i) => dossier(s, btn(C.accuseLabel(s), 'accuse', undefined, 'accuse" data-id="' + s.id), i)).join('')}</div></section>`;
+  } else {
+    const k = sus(KILLER), w = acc == KILLER, a = sus(acc);
+    h = `<section class="sheet verdict-sheet ${w ? 'win' : 'lose'}">
+      <div class="v-portrait">${portrait(a.id, 'big')}${stampImg(w ? 'solved' : 'wrong', 'slam')}</div>
+      <h2 class="${w ? 'ok' : 'bad'}">${w ? 'Case Solved!' : 'Wrong accusation!'}</h2>
+      <p>${w ? C.rightMsg : 'The real killer was <b>' + k.n + '</b>.'}</p></section>
+    <section class="sheet truth reveal d2"><span class="tag">The Truth</span>
+      <div class="truth-row">${portrait(k.id)}<div><h3>${k.n}</h3><p>${gl(window.TRUTH)}</p></div></div>
+      <div class="strip">${C.truthItems.map(x => `<img src="${A(x)}" alt="" loading="lazy">`).join('')}</div></section>
+    <section class="sheet twist reveal d3"><span class="tag">The Plottwyst</span><p>${gl(window.TWIST)}</p>
+      <div class="strip herrings">${C.herrings.map(x => `<figure><img src="${A(x)}" alt="" loading="lazy"><figcaption>red herring</figcaption></figure>`).join('')}</div></section>
+    <div class="actions">${btn('Play Again', 'restart')}</div>`;
+  }
+  $('#v').innerHTML = h; window.scrollTo(0, 0);
+  if (slam) { setTimeout(() => SND.play('stamp'), 120); slam = null; }
+  if (st >= 2 && st < ACC && !esc && !seen[st]) { seen[st] = 1; roundIntro(st - 2); }
+  else if (!esc && st >= 2 && st < ACC) dealSound(R[st - 2].c.length);
+}
+function dealSound(n) { for (let i = 0; i < n; i++) setTimeout(() => SND.play('paper'), 150 + i * 180); }
+
+function roundIntro(k) {
+  const r = R[k], m = C.rounds[k], [rl, rt] = r.t.split(' · ');
+  const L = $('#layer');
+  L.innerHTML = `<div class="cine" data-act="cine"><div class="cine-bg" style="background-image:url('${A(m.bg)}')"></div><div class="bars"></div>
+    <div class="cine-txt"><span>${rl}</span><h2>${rt}</h2><p>${m.where}</p></div></div>`;
+  L.className = 'show';
+  if (m.bang) { setTimeout(() => { SND.play('bang'); window.dispatchEvent(new CustomEvent('lightning', { detail: 1 })); }, 700); }
+  else SND.play('sting');
+  clearTimeout(roundIntro.t); roundIntro.t = setTimeout(closeCine, m.bang ? 3400 : 2600);
+}
+function closeCine() { const L = $('#layer'); if (L.querySelector('.cine')) { L.querySelector('.cine').classList.add('out'); setTimeout(() => { L.className = ''; L.innerHTML = ''; }, 500); dealSound(3); } }
+
+// ---------- examine ----------
+function examine(j) {
+  const k = st - 2, c = R[k].c[j], m = C.rounds[k].clues[j];
+  const imgs = [m.img].concat(m.pair ? [m.pair] : []).concat(m.extra || []);
+  const L = $('#layer');
+  L.innerHTML = `<div class="exam" role="dialog">
+    <div class="exam-bg" style="background-image:url('${A(C.rounds[k].bg)}')"></div>
+    <button class="x" data-act="close" aria-label="Close">${ICON.x}</button>
+    <div class="exam-stage"><div class="exam-obj"><img id="exImg" src="${A(imgs[0])}" alt=""><div class="lens" id="lens"></div></div>
+      ${imgs.length > 1 ? `<div class="exam-thumbs">${imgs.map((x, i) => `<button data-act="swap" data-src="${A(x)}" class="${i ? '' : 'on'}"><img src="${A(x)}" alt=""></button>`).join('')}</div>` : ''}</div>
+    <div class="exam-card"><span class="exno">Exhibit ${ex(R.slice(0, k).reduce((a, x) => a + x.c.length, 0) + j)}</span><h3>${c[0].replace(/^\S+\s/, '')}</h3><p>${gl(c[1])}</p><p class="hint">${ICON.lens}<span>Move the magnifying glass over the picture.</span></p></div></div>`;
+  L.className = 'show';
+  SND.play(m.sfx);
+  const obj = L.querySelector('.exam-obj'), lens = $('#lens'), im = $('#exImg'), Z = 2.4;
+  const move = e => {
+    const p = e.touches ? e.touches[0] : e, r = im.getBoundingClientRect();
+    const x = p.clientX - r.left, y = p.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { lens.style.opacity = 0; return; }
+    lens.style.opacity = 1; const s = lens.offsetWidth / 2;
+    lens.style.left = (x + im.offsetLeft - s) + 'px'; lens.style.top = (y + im.offsetTop - s) + 'px';
+    lens.style.backgroundImage = `url("${im.src}")`; lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+    lens.style.backgroundPosition = `${-(x * Z - s)}px ${-(y * Z - s)}px`;
+    if (e.touches) e.preventDefault();
+  };
+  obj.addEventListener('mousemove', move); obj.addEventListener('touchmove', move, { passive: false }); obj.addEventListener('touchstart', move, { passive: false });
+  obj.addEventListener('mouseleave', () => lens.style.opacity = 0);
+}
+function closeLayer() { const L = $('#layer'); L.className = ''; L.innerHTML = ''; }
+
+// ---------- vote ----------
+function voteModal(id) {
+  const s = sus(id), L = $('#layer');
+  L.innerHTML = `<div class="modal"><div class="sheet confirm">${portrait(id, 'big')}<h3>Eliminate ${s.n}?</h3><p>If this person is the killer, they escape!</p>
+    <div class="actions center">${btn('Eliminate', 'doVote" data-id="' + id)}${btn('Cancel', 'close', undefined, 'g')}</div></div></div>`;
+  L.className = 'show'; SND.play('heartbeat'); setTimeout(() => SND.play('heartbeat'), 900);
+}
+function doVote(id) {
+  const s = sus(id); busy = true;
+  const L = $('#layer'); L.querySelector('.confirm').classList.add('pending');
+  SND.drumroll(1.8); SND.duck(.25);
+  setTimeout(() => {
+    busy = false; closeLayer(); SND.duck(1);
+    if (id == KILLER) { esc = s; SND.play('escape'); draw(); return; }
+    out.push(id); voted[st] = id; slam = id; draw(); setTimeout(() => SND.play('innocent'), 700);
+  }, 1900);
+}
+function accuse(id) {
+  const s = sus(id), L = $('#layer'); busy = true;
+  L.innerHTML = `<div class="modal dark"><div class="accused">${portrait(id, 'big')}<h3>${s.n}</h3></div></div>`; L.className = 'show';
+  SND.drumroll(2.6); SND.duck(.2);
+  setTimeout(() => { busy = false; closeLayer(); SND.duck(1); acc = id; st = VER; un = Math.max(un, VER); draw(); setTimeout(() => SND.play(id == KILLER ? 'solved' : 'wrong'), 250); }, 2700);
+}
+
+// ---------- glossary popover ----------
+function gword(el) {
+  const k = el.dataset.k, g = G[k], P = $('#gpop');
+  P.innerHTML = `<div class="gcard"><button class="x" data-act="gclose" aria-label="Close">${ICON.x}</button>
+    <div class="ghead"><b>${k}</b><i>${g[1]}</i></div><p>${g[2][0].toUpperCase() + g[2].slice(1)}.</p>
+    <button class="gplay" data-act="gsay" data-k="${esc0(k)}">${ICON.speak}<span>Listen again</span></button></div>`;
+  P.hidden = false;
+  const r = el.getBoundingClientRect(), card = P.firstElementChild;
+  if (innerWidth > 640) { const w = 320; card.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px'; const below = r.bottom + 10; card.style.top = (below + 180 > innerHeight ? r.top - 10 - card.offsetHeight : below) + 'px'; }
+  say(k); SND.play('pin');
+}
+function say(k) { try { voice.pause(); voice.src = AU(k.replace(/ /g, '_').toLowerCase() + '_' + accent + '.mp3'); voice.currentTime = 0; voice.play().catch(() => {}); } catch (e) {} }
+
+// ---------- recorder ----------
+const REC = { mr: null, chunks: [], t0: 0, raf: 0, stream: null, an: null, db: null, items: [] };
+function dbOpen() { return new Promise(res => { try { const q = indexedDB.open('myalm-mystery', 1); q.onupgradeneeded = () => q.result.createObjectStore('takes', { keyPath: 'id' }); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); } }); }
+async function recLoad() { if (!REC.db) REC.db = await dbOpen(); if (!REC.db) return; const tx = REC.db.transaction('takes'); const q = tx.objectStore('takes').getAll(); q.onsuccess = () => { REC.items = q.result.filter(x => x.c === C.theme).sort((a, b) => b.id - a.id); recList(); }; }
+function recSave(item) { REC.items.unshift(item); recList(); if (REC.db) try { REC.db.transaction('takes', 'readwrite').objectStore('takes').put(item); } catch (e) {} }
+function recDel(id) { REC.items = REC.items.filter(x => x.id != id); recList(); if (REC.db) try { REC.db.transaction('takes', 'readwrite').objectStore('takes').delete(+id); } catch (e) {} }
+const DEVICE = {
+  phonograph: '<svg viewBox="0 0 120 90" class="dev"><path d="M60 52 L18 8 Q8 30 24 44 Q40 56 60 52Z" fill="#8a6a3a" stroke="#3a2a14" stroke-width="2"/><path d="M60 52 L18 8" stroke="#3a2a14"/><rect x="40" y="60" width="62" height="22" rx="3" fill="#5a3a1c" stroke="#2a1a0a" stroke-width="2"/><ellipse cx="71" cy="60" rx="22" ry="4" fill="#2a1a0a"/><path d="M60 52 Q66 56 70 60" stroke="#c9a45c" stroke-width="3" fill="none"/><circle cx="104" cy="70" r="3" fill="#c9a45c"/><path d="M104 70 l10 -6" stroke="#c9a45c" stroke-width="2"/></svg>',
+  cassette: '<svg viewBox="0 0 120 90" class="dev"><rect x="10" y="16" width="100" height="62" rx="8" fill="#FF8A3D" stroke="#1E2A5A" stroke-width="3"/><rect x="22" y="26" width="76" height="26" rx="4" fill="#F6E3B4"/><circle cx="42" cy="39" r="8" fill="#1E2A5A"/><circle cx="78" cy="39" r="8" fill="#1E2A5A"/><rect x="50" y="35" width="20" height="8" fill="#0FB5A6"/><path d="M30 78 l8 -14 h44 l8 14" fill="#1E2A5A"/></svg>',
+  ribbon: '<svg viewBox="0 0 120 90" class="dev"><rect x="40" y="6" width="40" height="52" rx="18" fill="#1a1416" stroke="#D4AF37" stroke-width="3"/><path d="M48 16h24M48 24h24M48 32h24M48 40h24M48 48h24" stroke="#D4AF37" stroke-width="1.5"/><path d="M60 58v18M40 84h40" stroke="#D4AF37" stroke-width="4"/><path d="M34 30 h-8 M86 30 h8" stroke="#D4AF37" stroke-width="3"/></svg>'
+};
+function screenLabel() { if (esc) return 'Escape'; if (st >= 2 && st < ACC) return R[st - 2].t; return C.nav[st]; }
+function recOpen() {
+  const D = $('#rec');
+  D.innerHTML = `<div class="rec-panel"><button class="x" data-act="recclose" aria-label="Close">${ICON.x}</button>
+    <div class="rec-top">${DEVICE[C.recorder]}<div><h3>Detective's Recorder</h3><p class="rec-now" id="recNow">${screenLabel()}</p></div></div>
+    <canvas id="meter" width="600" height="90"></canvas>
+    <div class="rec-ctl"><button class="recbtn" id="recBtn" data-act="recgo"><i></i></button><span class="rec-time" id="recTime">0:00</span></div>
+    <p class="rec-msg" id="recMsg"></p>
+    <ul class="takes" id="takes"></ul></div>`;
+  D.hidden = false; requestAnimationFrame(() => D.classList.add('open'));
+  idleMeter(); recLoad(); SND.play('pin');
+}
+function recClose() { if (REC.mr && REC.mr.state === 'recording') recStop(); const D = $('#rec'); D.classList.remove('open'); setTimeout(() => D.hidden = true, 350); }
+function idleMeter() { const cv = $('#meter'); if (!cv) return; const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.strokeStyle = getComputedStyle(document.body).getPropertyValue('--accent'); x.globalAlpha = .4; x.beginPath(); x.moveTo(0, 45); x.lineTo(600, 45); x.stroke(); }
+async function recGo() {
+  if (REC.mr && REC.mr.state === 'recording') return recStop();
+  const msg = $('#recMsg');
+  try {
+    REC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (e) { msg.textContent = 'The microphone is not available. Please allow microphone access in your browser and try again.'; return; }
+  const types = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg'];
+  const type = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  try { REC.mr = new MediaRecorder(REC.stream, type ? { mimeType: type } : undefined); } catch (e) { msg.textContent = 'Recording is not supported in this browser.'; return; }
+  REC.chunks = []; REC.mr.ondataavailable = e => e.data.size && REC.chunks.push(e.data);
+  REC.mr.onstop = () => {
+    const blob = new Blob(REC.chunks, { type: REC.mr.mimeType || type || 'audio/webm' }), dur = (performance.now() - REC.t0) / 1000;
+    REC.stream.getTracks().forEach(t => t.stop()); cancelAnimationFrame(REC.raf); idleMeter();
+    const n = REC.items.filter(x => x.label === screenLabel()).length + 1;
+    recSave({ id: Date.now(), c: C.theme, label: screenLabel(), n, dur, blob, ts: new Date().toLocaleString() });
+    SND.duck(1);
+  };
+  SND.duck(.0001); SND.play('pin');
+  REC.mr.start(); REC.t0 = performance.now(); $('#recBtn').classList.add('on'); msg.textContent = '';
+  // live meter
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; REC.ac = REC.ac || new AC(); const src = REC.ac.createMediaStreamSource(REC.stream);
+    REC.an = REC.ac.createAnalyser(); REC.an.fftSize = 1024; src.connect(REC.an);
+  } catch (e) { REC.an = null; }
+  const cv = $('#meter'), x = cv.getContext('2d'), buf = new Uint8Array(1024), col = getComputedStyle(document.body).getPropertyValue('--accent');
+  const loop = () => {
+    const s = (performance.now() - REC.t0) / 1000; $('#recTime').textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    x.clearRect(0, 0, 600, 90); x.globalAlpha = 1; x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+    if (REC.an) { REC.an.getByteTimeDomainData(buf); for (let i = 0; i < 600; i++) { const v = (buf[Math.floor(i * 1024 / 600)] - 128) / 128; x.lineTo(i, 45 + v * 80); } }
+    x.stroke(); REC.raf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+function recStop() { if (REC.mr && REC.mr.state === 'recording') REC.mr.stop(); const b = $('#recBtn'); if (b) b.classList.remove('on'); SND.play('pin'); }
+function recList() {
+  const L = $('#takes'); if (!L) return;
+  L.innerHTML = REC.items.length ? REC.items.map(t => { const url = URL.createObjectURL(t.blob), ext = (t.blob.type.includes('mp4') ? 'm4a' : t.blob.type.includes('ogg') ? 'ogg' : 'webm');
+    return `<li><div class="tk"><b>${esc0(t.label)}</b><span>Take ${t.n} · ${Math.floor(t.dur / 60)}:${String(Math.round(t.dur % 60)).padStart(2, '0')}</span></div>
+      <audio controls preload="metadata" src="${url}"></audio>
+      <a class="ib" href="${url}" download="${esc0(C.title.replace(/[^A-Za-z0-9 ]/g, ''))} - ${esc0(t.label.replace(/[^A-Za-z0-9 ]/g, ''))} - Take ${t.n}.${ext}" title="Download">${ICON.down}</a>
+      <button class="ib" data-act="recdel" data-id="${t.id}" title="Delete">${ICON.trash}</button></li>`; }).join('') : '<li class="empty">No recordings yet. Press the red button and say your theory.</li>';
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) { if (!e.target.closest('#gpop')) $('#gpop').hidden = true; return; }
+  const a = t.dataset.act;
+  if (!['gw', 'gsay'].includes(a)) $('#gpop').hidden = true;
+  if (a !== 'gw' && a !== 'exam' && a !== 'go' && a !== 'gsay') SND.play('tap');
+  switch (a) {
+    case 'open': SND.init(C.theme); opened = true; SND.play('flap'); draw(); break;
+    case 'go': SND.init(C.theme); go(+t.dataset.i); break;
+    case 'exam': examine(+t.dataset.i); break;
+    case 'swap': $('#exImg').src = t.dataset.src; t.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === t)); SND.play('paper'); break;
+    case 'close': closeLayer(); break;
+    case 'cine': clearTimeout(roundIntro.t); closeCine(); break;
+    case 'vote': voteModal(t.dataset.id); break;
+    case 'doVote': doVote(t.dataset.id); break;
+    case 'accuse': accuse(t.dataset.id); break;
+    case 'restart': try { sessionStorage.removeItem('mc_notes_' + C.theme); } catch (e) {} SND.stopAll(); location.reload(); break;
+    case 'gw': gword(t); break;
+    case 'gsay': say(t.dataset.k); break;
+    case 'gclose': $('#gpop').hidden = true; voice.pause(); break;
+    case 'amb': SND.init(C.theme); SND.setOn('amb', !SND.on.amb); syncCtl(); if (SND.on.amb) draw(); break;
+    case 'sfx': SND.init(C.theme); SND.setOn('sfx', !SND.on.sfx); syncCtl(); break;
+    case 'accent': accent = accent === 'US' ? 'UK' : 'US'; try { localStorage.setItem('mc_accent', accent); } catch (e) {} syncCtl(); break;
+    case 'rec': SND.init(C.theme); recOpen(); break;
+    case 'recclose': recClose(); break;
+    case 'recgo': recGo(); break;
+    case 'recdel': recDel(t.dataset.id); break;
+  }
+});
+document.addEventListener('input', e => { if (e.target.matches('[data-notes]')) { notes = e.target.value; try { sessionStorage.setItem('mc_notes_' + C.theme, notes); } catch (er) {} } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLayer(); $('#gpop').hidden = true; if (!$('#rec').hidden) recClose(); } });
 draw();
-</script></body></html>
+})();
+</script>
+</body></html>
