@@ -1239,7 +1239,7 @@ function draw() {
       <ol>${C.howto.map(x => `<li>${gl(x)}</li>`).join('')}</ol>
       <p class="warn">${ICON.warn}<span>${gl(C.warn)}</span></p></section>
     <div class="actions reveal d3">${btn('Meet the Suspects →', 'go', 1)}</div>
-    <footer class="credit"><span class="c1">MR. MOHAMMED YAHYA AL-MUDHAFAR</span><span class="sep">|</span><span class="c2">CIS COLLEGE</span><span class="sep">|</span><span class="c3">MYALM EDUCATION</span></footer>` : ''}`;
+    <footer class="credit"><span class="c1">MR. MOHAMMED YAHYA AL-MUDHAFAR</span><span class="sep">|</span><span class="c3">MYALM EDUCATION</span></footer>` : ''}`;
   } else if (st == 1) {
     h = `<section class="board" style="--board:url('${A(C.board)}')"><div class="grid dossiers">${SUS.map((s, i) => dossier(s, '', i)).join('')}</div></section>
       ${notesBox()}<div class="actions">${btn('← Back', 'go', 0, 'g')}${btn('Begin Round 1 →', 'go', 2)}</div>`;
