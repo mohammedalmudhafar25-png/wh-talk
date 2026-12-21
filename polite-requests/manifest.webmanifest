@@ -1,0 +1,32 @@
+{
+ "name": "Polite Requests & Could Have — Speaking Practice",
+ "short_name": "Polite Requests & Could ",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#141C3F",
+ "description": "Interactive English speaking practice: polite requests, direct and indirect style, warm replies, money verbs, have been and could have, and connected speech.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
