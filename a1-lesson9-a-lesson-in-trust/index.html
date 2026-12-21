@@ -987,6 +987,39 @@ mark.err{background:#ffd9d9;color:#a3141c;border-radius:4px;padding:0 3px}
 .story .scn.wide{width:44%;max-width:300px}
 @media(max-width:560px){.ladder{grid-template-columns:repeat(2,1fr)}.msent{grid-template-columns:1fr auto}.msent .mtag{grid-column:1/-1;justify-self:start}}
 @media(max-width:560px){.ch3 span{display:none}.ch3 b{white-space:nowrap}.stagehead .owl,.stagehead>img{width:74px;height:74px;top:8px;bottom:auto}.stagehead .in p{padding-right:0}}
+/* ===== fit-to-screen layout: media + options always visible together ===== */
+:root{--off:calc(var(--hb) + 96px)}
+.radar{background:var(--night);margin:0 0 12px}
+.speak3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"q rec" "c rec";gap:16px;margin-top:14px;align-items:start}
+.qbox{grid-area:q;padding:14px;display:flex;flex-direction:column;gap:12px}
+.recp{grid-area:rec}
+.cbox{grid-area:c;padding:0}.cbox .coach{border:0;border-radius:var(--r)}
+.qrow{display:flex;gap:12px;align-items:stretch}
+.qrow .ccard{flex:1;height:96px}
+.qrow .timer{flex-direction:column;gap:6px;justify-content:center}
+.qrow .ring{width:56px;height:56px}.qrow .ring svg{width:56px;height:56px}
+@media(min-width:901px){
+ .s1 .screenp,.s2 .storyp{top:var(--off)}
+ .cine{width:min(100%,calc((100vh - var(--hb) - 270px) * 2.39));margin:0 auto}
+ .s1 .taskp,.s2 .tfp{position:sticky;top:var(--off);max-height:calc(100vh - var(--off) - 12px);display:flex;flex-direction:column}
+ .s1 .taskp .tbody,.s2 .tfp .tbody{overflow-y:auto;flex:1;min-height:0}
+ .s2 .storyp{max-height:calc(100vh - var(--off) - 12px);overflow-y:auto}
+ .recp{position:sticky;top:var(--off);max-height:calc(100vh - var(--off) - 12px);overflow-y:auto}
+}
+@media(max-width:900px){
+ .s1{padding-top:0}
+ .s1 .screenp{position:sticky;top:var(--hb);z-index:33;margin:0 -10px;border-radius:0 0 18px 18px;padding:8px 10px 10px}
+ .s1 .chead{margin:0 2px 6px}.s1 .chead h2{font-size:1.1rem}
+ .s1 .vbar{margin-top:6px;gap:8px}.s1 .pbtn{width:40px;height:40px}
+ .s1 .thead .sg{display:none}.s1 .thead,.s2 .thead{padding:10px 12px}
+ .tiles{grid-template-columns:repeat(2,1fr);gap:6px}.tile{padding:9px 4px;font-size:.98rem}
+ .s2 .tfp{position:sticky;bottom:0;z-index:26;max-height:56vh;overflow-y:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px -8px rgba(13,18,48,.35);margin:0 -10px}
+ .s2 .tfp .thead{display:none}.s2 .tfp .tbody{padding:10px 12px}
+ .stmt{min-height:0;padding:10px 12px;margin:4px 0 8px}.stmt p{font-size:1.02rem}
+ .speak3{grid-template-columns:1fr;grid-template-areas:"q" "rec" "c"}
+}
+@media(max-width:900px){.s1 .vbar{flex-wrap:nowrap}.s1 .vprog{min-width:40px}.views .vl,.s1 .vt{display:none}.vb{padding:4px 7px}
+ .toast{bottom:auto;top:calc(var(--hb) + 8px)}}
 </style></head>
 <body>
 <script>window.DATA={"assets": {"bg_lounge.jpg": "assets/bg_lounge.jpg", "duo_mentor.webp": "assets/duo_mentor.webp", "henry_advice.webp": "assets/henry_advice.webp", "james_share.webp": "assets/james_share.webp", "obj_badge_gold.webp": "assets/obj_badge_gold.webp", "logo.png": "assets/logo.png", "Fredoka.woff2": "assets/Fredoka.woff2", "Nunito.woff2": "assets/Nunito.woff2", "clip.mp4": "assets/clip.mp4"}, "audio": {"henry_01.mp3": "audio/henry_01.mp3", "henry_02.mp3": "audio/henry_02.mp3", "m1_0.mp3": "audio/m1_0.mp3", "m1_1.mp3": "audio/m1_1.mp3", "m1_2.mp3": "audio/m1_2.mp3", "m1_3.mp3": "audio/m1_3.mp3", "m2_0.mp3": "audio/m2_0.mp3", "m2_1.mp3": "audio/m2_1.mp3", "m2_2.mp3": "audio/m2_2.mp3", "m2_3.mp3": "audio/m2_3.mp3", "m3_0.mp3": "audio/m3_0.mp3", "m3_1.mp3": "audio/m3_1.mp3", "m3_2.mp3": "audio/m3_2.mp3", "m3_3.mp3": "audio/m3_3.mp3", "m4_0.mp3": "audio/m4_0.mp3", "m4_1.mp3": "audio/m4_1.mp3", "m4_2.mp3": "audio/m4_2.mp3", "m4_3.mp3": "audio/m4_3.mp3", "m5_0.mp3": "audio/m5_0.mp3", "m5_1.mp3": "audio/m5_1.mp3", "m5_2.mp3": "audio/m5_2.mp3", "m5_3.mp3": "audio/m5_3.mp3", "m6_0.mp3": "audio/m6_0.mp3", "m6_1.mp3": "audio/m6_1.mp3", "m6_2.mp3": "audio/m6_2.mp3", "m6_3.mp3": "audio/m6_3.mp3", "n_01.mp3": "audio/n_01.mp3", "n_02.mp3": "audio/n_02.mp3", "n_03.mp3": "audio/n_03.mp3", "n_04.mp3": "audio/n_04.mp3", "n_05.mp3": "audio/n_05.mp3", "n_06.mp3": "audio/n_06.mp3", "n_07.mp3": "audio/n_07.mp3", "n_08.mp3": "audio/n_08.mp3", "ph_A0.mp3": "audio/ph_A0.mp3", "ph_A1.mp3": "audio/ph_A1.mp3", "ph_A2.mp3": "audio/ph_A2.mp3", "ph_E0.mp3": "audio/ph_E0.mp3", "ph_E1.mp3": "audio/ph_E1.mp3", "ph_E2.mp3": "audio/ph_E2.mp3", "ph_R0.mp3": "audio/ph_R0.mp3", "ph_R1.mp3": "audio/ph_R1.mp3", "ph_R2.mp3": "audio/ph_R2.mp3", "ph_T0.mp3": "audio/ph_T0.mp3", "ph_T1.mp3": "audio/ph_T1.mp3", "ph_T2.mp3": "audio/ph_T2.mp3", "ph_W0.mp3": "audio/ph_W0.mp3", "ph_W1.mp3": "audio/ph_W1.mp3", "ph_W2.mp3": "audio/ph_W2.mp3", "pw_advice.mp3": "audio/pw_advice.mp3", "pw_because.mp3": "audio/pw_because.mp3", "pw_believe.mp3": "audio/pw_believe.mp3", "pw_betray.mp3": "audio/pw_betray.mp3", "pw_careful.mp3": "audio/pw_careful.mp3", "pw_colleague.mp3": "audio/pw_colleague.mp3", "pw_disappointed.mp3": "audio/pw_disappointed.mp3", "pw_experience.mp3": "audio/pw_experience.mp3", "pw_friend.mp3": "audio/pw_friend.mp3", "pw_honest.mp3": "audio/pw_honest.mp3", "pw_important.mp3": "audio/pw_important.mp3", "pw_kind.mp3": "audio/pw_kind.mp3", "pw_learn.mp3": "audio/pw_learn.mp3", "pw_mistake.mp3": "audio/pw_mistake.mp3", "pw_opinion.mp3": "audio/pw_opinion.mp3", "pw_people.mp3": "audio/pw_people.mp3", "pw_problem.mp3": "audio/pw_problem.mp3", "pw_respect.mp3": "audio/pw_respect.mp3", "pw_thing.mp3": "audio/pw_thing.mp3", "pw_think.mp3": "audio/pw_think.mp3", "pw_trust.mp3": "audio/pw_trust.mp3", "pw_trusted.mp3": "audio/pw_trusted.mp3", "pw_very.mp3": "audio/pw_very.mp3", "pw_whom.mp3": "audio/pw_whom.mp3", "sage_01.mp3": "audio/sage_01.mp3", "sage_02.mp3": "audio/sage_02.mp3", "sage_03.mp3": "audio/sage_03.mp3", "sage_04.mp3": "audio/sage_04.mp3", "sage_05.mp3": "audio/sage_05.mp3", "sage_06.mp3": "audio/sage_06.mp3", "g_advice_UK.mp3": "audio/g_advice_UK.mp3", "g_advice_US.mp3": "audio/g_advice_US.mp3", "g_although_UK.mp3": "audio/g_although_UK.mp3", "g_although_US.mp3": "audio/g_although_US.mp3", "g_assume_UK.mp3": "audio/g_assume_UK.mp3", "g_assume_US.mp3": "audio/g_assume_US.mp3", "g_betray_UK.mp3": "audio/g_betray_UK.mp3", "g_betray_US.mp3": "audio/g_betray_US.mp3", "g_careful_UK.mp3": "audio/g_careful_UK.mp3", "g_careful_US.mp3": "audio/g_careful_US.mp3", "g_colleague_UK.mp3": "audio/g_colleague_UK.mp3", "g_colleague_US.mp3": "audio/g_colleague_US.mp3", "g_crew_UK.mp3": "audio/g_crew_UK.mp3", "g_crew_US.mp3": "audio/g_crew_US.mp3", "g_disappointed_UK.mp3": "audio/g_disappointed_UK.mp3", "g_disappointed_US.mp3": "audio/g_disappointed_US.mp3", "g_experience_UK.mp3": "audio/g_experience_UK.mp3", "g_experience_US.mp3": "audio/g_experience_US.mp3", "g_from_that_day_on_UK.mp3": "audio/g_from_that_day_on_UK.mp3", "g_from_that_day_on_US.mp3": "audio/g_from_that_day_on_US.mp3", "g_honest_UK.mp3": "audio/g_honest_UK.mp3", "g_honest_US.mp3": "audio/g_honest_US.mp3", "g_hurt_UK.mp3": "audio/g_hurt_UK.mp3", "g_hurt_US.mp3": "audio/g_hurt_US.mp3", "g_kind_UK.mp3": "audio/g_kind_UK.mp3", "g_kind_US.mp3": "audio/g_kind_US.mp3", "g_makings_UK.mp3": "audio/g_makings_UK.mp3", "g_makings_US.mp3": "audio/g_makings_US.mp3", "g_manager_UK.mp3": "audio/g_manager_UK.mp3", "g_manager_US.mp3": "audio/g_manager_US.mp3", "g_mistake_UK.mp3": "audio/g_mistake_UK.mp3", "g_mistake_US.mp3": "audio/g_mistake_US.mp3", "g_moral_UK.mp3": "audio/g_moral_UK.mp3", "g_moral_US.mp3": "audio/g_moral_US.mp3", "g_present_UK.mp3": "audio/g_present_UK.mp3", "g_present_US.mp3": "audio/g_present_US.mp3", "g_protect_UK.mp3": "audio/g_protect_UK.mp3", "g_protect_US.mp3": "audio/g_protect_US.mp3", "g_respect_UK.mp3": "audio/g_respect_UK.mp3", "g_respect_US.mp3": "audio/g_respect_US.mp3", "g_seriously_UK.mp3": "audio/g_seriously_UK.mp3", "g_seriously_US.mp3": "audio/g_seriously_US.mp3", "g_share_UK.mp3": "audio/g_share_UK.mp3", "g_share_US.mp3": "audio/g_share_US.mp3", "g_solid_UK.mp3": "audio/g_solid_UK.mp3", "g_solid_US.mp3": "audio/g_solid_US.mp3", "g_survive_UK.mp3": "audio/g_survive_UK.mp3", "g_survive_US.mp3": "audio/g_survive_US.mp3", "g_take_time_UK.mp3": "audio/g_take_time_UK.mp3", "g_take_time_US.mp3": "audio/g_take_time_US.mp3", "g_trust_UK.mp3": "audio/g_trust_UK.mp3", "g_trust_US.mp3": "audio/g_trust_US.mp3", "g_whom_UK.mp3": "audio/g_whom_UK.mp3", "g_whom_US.mp3": "audio/g_whom_US.mp3", "g_willing_UK.mp3": "audio/g_willing_UK.mp3", "g_willing_US.mp3": "audio/g_willing_US.mp3"}, "cues": [[0.0, 2.4, "Beckett", "I like you, kid."], [2.4, 5.3, "Beckett", "We had a good thing going here. Me, you, Chewie…"], [5.3, 5.9, "Han", "Yeah."], [5.9, 8.4, "Beckett", "Right? The makings of a solid crew."], [8.4, 10.6, "Beckett", "But it does not work with Qi’ra."], [10.7, 12.1, "Han", "You worked with Val."], [12.1, 14.2, "Han", "You trusted her."], [14.4, 18.0, "Beckett", "You want to know how I’ve survived as long as I have?"], [18.0, 20.6, "Beckett", "I trust no one."], [21.3, 26.9, "Beckett", "Assume everyone will betray you, and you will never be disappointed."]], "radar": [["kid", 1.92], ["Chewie", 5.0], ["crew", 7.96], ["Val", 11.3], ["trusted", 12.44], ["survived", 16.28], ["betray", 23.44], ["disappointed", 25.04]], "who": [["I like you, kid.", "Beckett"], ["You worked with Val.", "Han"], ["The makings of a solid crew.", "Beckett"], ["You trusted her.", "Han"], ["I trust no one.", "Beckett"]], "order": ["I like you, kid.", "We had a good thing going here.", "The makings of a solid crew.", "But it does not work with Qi’ra.", "You trusted her.", "I trust no one."], "quick": [["How does Beckett start?", ["“I like you, kid.”", "“I need you, kid.”", "“I know you, kid.”"]], ["Who is in Beckett’s crew?", ["Han and Chewie", "Han and Qi’ra", "Val and Qi’ra"]], ["“The makings of a solid ___.”", ["crew", "plan", "ship"]], ["Who does Beckett NOT want to work with?", ["Qi’ra", "Chewie", "Han"]], ["Han says Beckett trusted…", ["Val", "Qi’ra", "Chewie"]], ["How has Beckett survived so long?", ["He trusts no one.", "He has many friends.", "He never works."]], ["“Assume everyone will ___ you.”", ["betray", "help", "forget"]], ["“…and you will never be ___.”", ["disappointed", "surprised", "alone"]]], "complete": [["We had a good thing ___ here.", ["going"]], ["The makings of a solid ___.", ["crew"]], ["You want to know how I’ve ___ as long as I have?", ["survived"]], ["I ___ no one.", ["trust"]], ["Assume ___ will betray you…", ["everyone", "every one"]], ["…and you will never be ___.", ["disappointed"]]], "dubFrom": 14.3, "story": [{"id": "p0", "kind": "title", "audio": "n_01.mp3", "scene": null, "sents": [{"id": "p0.0", "html": "A Lesson in Trust"}]}, {"id": "p1", "kind": "n", "audio": "n_02.mp3", "scene": "james_happy", "sents": [{"id": "p1.0", "html": "James was a young man who <button class=\"gw\" data-g=\"trust\">trusted</button> everyone he met."}, {"id": "p1.1", "html": "He believed that all people were <button class=\"gw\" data-g=\"honest\">honest</button> and that nobody wanted to <button class=\"gw\" data-g=\"hurt\">hurt</button> him."}]}, {"id": "p2", "kind": "n", "audio": "n_03.mp3", "scene": "duo_advice", "sents": [{"id": "p2.0", "html": "One day, while James was working with his new <button class=\"gw\" data-g=\"colleague\">colleagues</button>, an older man named Henry decided to give him some <button class=\"gw\" data-g=\"advice\">advice</button>."}]}, {"id": "p3", "kind": "henry", "audio": "henry_01.mp3", "scene": "henry_advice", "sents": [{"id": "p3.0", "html": "“Listen, James. It’s good to <button class=\"gw\" data-g=\"trust\">trust</button> people, but you shouldn’t <button class=\"gw\" data-g=\"trust\">trust</button> everyone you meet. Trust <button class=\"gw\" data-g=\"take time\">takes time</button>.”"}]}, {"id": "p4", "kind": "n", "audio": "n_04.mp3", "scene": "james_listen", "sents": [{"id": "p4.0", "html": "<button class=\"gw\" data-g=\"although\">Although</button> James <button class=\"gw\" data-g=\"respect\">respected</button> Henry, he did not take his <button class=\"gw\" data-g=\"advice\">advice</button> <button class=\"gw\" data-g=\"seriously\">seriously</button> because he believed that being <button class=\"gw\" data-g=\"kind\">kind</button> was enough."}]}, {"id": "p5", "kind": "n", "audio": "n_05.mp3", "scene": "duo_present", "sents": [{"id": "p5.0", "html": "A few weeks later, James <button class=\"gw\" data-g=\"share\">shared</button> an important idea with a <button class=\"gw\" data-g=\"colleague\">colleague</button>, but the <button class=\"gw\" data-g=\"colleague\">colleague</button> <button class=\"gw\" data-g=\"present\">presented</button> it to their <button class=\"gw\" data-g=\"manager\">manager</button> as his own idea."}, {"id": "p5.1", "html": "James felt <button class=\"gw\" data-g=\"disappointed\">disappointed</button> because he had <button class=\"gw\" data-g=\"trust\">trusted</button> the wrong person."}]}, {"id": "p6", "kind": "n", "audio": "n_06.mp3", "scene": "duo_tell", "sents": [{"id": "p6.0", "html": "When James told Henry what had happened, Henry said,"}]}, {"id": "p7", "kind": "henry", "audio": "henry_02.mp3", "scene": "henry_explain", "sents": [{"id": "p7.0", "html": "“You don’t have to stop <button class=\"gw\" data-g=\"trust\">trusting</button> people, but you need to be <button class=\"gw\" data-g=\"careful\">careful</button> about <button class=\"gw\" data-g=\"whom\">whom</button> you <button class=\"gw\" data-g=\"trust\">trust</button>.”"}]}, {"id": "p8", "kind": "n", "audio": "n_07.mp3", "scene": "duo_mentor", "sents": [{"id": "p8.0", "html": "<button class=\"gw\" data-g=\"from that day on\">From that day on</button>, James became more <button class=\"gw\" data-g=\"careful\">careful</button>, and whenever someone asked him for <button class=\"gw\" data-g=\"advice\">advice</button>, he <button class=\"gw\" data-g=\"share\">shared</button> what he had learned from his <button class=\"gw\" data-g=\"experience\">experience</button>."}]}, {"id": "p9", "kind": "moral", "audio": "n_08.mp3", "scene": null, "sents": [{"id": "p9.0", "html": "<button class=\"gw\" data-g=\"moral\">Moral</button>: Good <button class=\"gw\" data-g=\"advice\">advice</button> can <button class=\"gw\" data-g=\"protect\">protect</button> us from <button class=\"gw\" data-g=\"mistake\">mistakes</button>, but we must be <button class=\"gw\" data-g=\"willing\">willing</button> to listen and learn."}]}], "tfng": [["James believed that most people were dishonest.", "F", "p1.1", "He believed that all people were honest."], ["Henry was older than James.", "T", "p2.0", "Henry was “an older man”."], ["Henry was James’s manager.", "NG", ["The story calls Henry an older man, but it never says his job.", "The story says Henry was the manager."], "We only know he was an older man at work."], ["James listened to Henry’s advice at once.", "F", "p4.0", "He did not take his advice seriously."], ["James thought that being kind was enough.", "T", "p4.0", "He believed that being kind was enough."], ["The colleague told the manager that the idea was James’s.", "F", "p5.0", "He presented it as his own idea."], ["The manager gave the colleague a prize for the idea.", "NG", ["The story does not say what the manager did after the presentation.", "The story says the manager gave him a prize."], "The story says nothing about a prize."], ["James felt disappointed.", "T", "p5.1", "James felt disappointed because he had trusted the wrong person."], ["Henry told James to stop trusting people.", "F", "p7.0", "You don’t have to stop trusting people."], ["James left his job after this experience.", "NG", ["The story never says that James left his job.", "The story says James found a new job."], "We only know he became more careful."], ["Later, James gave advice to other people.", "T", "p8.0", "He shared what he had learned from his experience."]], "questions": [["Beckett says, “I trust no one.” Do you agree with him? Why or why not?", "Is it ever good to trust no one? When?"], ["Who do you trust the most in your life? Why do you trust this person?", "How did this person earn your trust?"], ["How long does it take you to trust a new friend or a new colleague?", "What can a new person do to show they are honest?"], ["Has someone ever taken your idea or broken your trust? What happened, and how did you feel?", "What did you learn from it?"], ["What is the best advice someone has ever given you? Did you follow it?", "Who gave you this advice?"], ["What one piece of advice would you give James — or Han? Why?", "Is it easy to give advice? Is it easy to take advice?"]], "challenges": [["Use the word “although”.", "although"], ["Give a real example from your life.", null], ["Speak for 45 seconds without stopping.", 45], ["Use three words from the lesson.", 3], ["Start with “In my opinion…”.", "in my opinion"], ["Use “should” or “shouldn’t”.", "should"], ["Talk about James, Henry, or Beckett.", "james|henry|beckett"], ["Finish with a question for your listener.", null]], "targets": ["trust", "advice", "honest", "careful", "betray", "disappointed", "experience", "respect", "kind", "mistake", "learn", "because"], "ladder": [["A", "Answer", "Say your answer or opinion."], ["R", "Reason", "Say why."], ["E", "Example", "Give an example from your life."], ["W", "Wrap-up", "Finish your idea."]], "phrases": {"A": ["Honestly, I’d say…", "To be honest, I don’t really agree.", "For me, the answer is…"], "R": ["The main reason is that…", "That’s because…", "I say this because…"], "E": ["For example, …", "I remember when…", "Once, a friend of mine…"], "W": ["So, that’s why I think…", "In the end, …", "All in all, …"], "T": ["That’s a good question.", "Let me think for a second…", "Well, it depends."]}, "models": [[["A", "Honestly, I don’t completely agree with Beckett."], ["R", "If you trust no one, you feel lonely, and life gets really hard."], ["E", "For example, I trust my best friend because he has never let me down."], ["W", "So I think it’s smarter to trust people slowly, not to stop trusting them."]], [["A", "The person I trust the most is my mother."], ["R", "She always tells me the truth, even when it’s hard to hear."], ["E", "Last year, I had a big problem, and she gave me really good advice."], ["W", "That’s why she’s the first person I call when I need help."]], [["A", "To be honest, it takes me a few months to trust someone new."], ["R", "I like to see what people do, not just what they say."], ["E", "For example, when a new colleague keeps a small secret, I know I can trust them more."], ["W", "So for me, trust really takes time, just like Henry said."]], [["A", "Yes, it happened to me once."], ["R", "I shared my idea for a project with a classmate, and he told our teacher it was his."], ["E", "I felt really disappointed, just like James."], ["W", "Since then, I’ve been more careful about whom I trust."]], [["A", "The best advice I’ve ever got came from my grandfather."], ["R", "He told me, “Listen more than you speak.”"], ["E", "At first I didn’t follow it, but now I listen carefully in class, and I learn so much more."], ["W", "So yes, I’m really glad I took his advice."]], [["A", "If I could talk to James, I’d tell him to trust people slowly."], ["R", "Being kind is great, but it doesn’t protect you from everyone."], ["E", "For example, he shouldn’t share his best ideas until he really knows the person."], ["W", "In the end, it’s all about balance: be kind, but be careful."]]], "ptips": {"trust": "Short “u” like in “cup”: /trʌst/. Say the T and the R together.", "trusted": "TRUST-id. Two syllables. The -ed sounds like “id” after T.", "honest": "The H is silent: say “ON-ist”.", "advice": "ad-VICE. Ends with an S sound (the verb “advise” ends with Z).", "colleague": "KOL-eeg. Stress the first part. The “-ue” is silent.", "disappointed": "dis-a-POINT-id. Stress POINT.", "experience": "ik-SPEER-ee-ens. Stress SPEER.", "careful": "CARE-ful. Stress the first part.", "whom": "Say “hoom”. The W is silent.", "betray": "bi-TRAY. Stress TRAY.", "people": "P, not B: “PEE-pul”. Feel a little puff of air on P.", "believe": "bi-LEEV. End with V (teeth on your lip), not F.", "very": "V: top teeth touch your bottom lip. Not “fery” or “wery”.", "think": "TH: put your tongue between your teeth. Not “sink” or “tink”.", "thing": "TH: tongue between your teeth. Not “sing”.", "mistake": "mi-STAKE. Stress STAKE.", "respect": "ri-SPEKT. Say the K and the T at the end.", "learn": "Say “lurn”. No strong R sound in the middle.", "friend": "FREND. Short E. Say the D at the end.", "problem": "PROB-lem. P, then B — two different sounds.", "opinion": "uh-PIN-yun. Stress PIN.", "important": "im-POR-tant. Stress POR.", "because": "bi-KUZ. The end sounds like Z.", "kind": "KAIND. Say the D at the end."}, "gloss": {"trust": [["trust", "trusted", "trusting", "trusts"], "verb", "to believe that someone is honest and will not hurt you"], "honest": [["honest"], "adjective", "telling the truth; not lying or stealing"], "hurt": [["hurt"], "verb", "to make someone feel pain or feel sad"], "colleague": [["colleague", "colleagues"], "noun", "a person you work with"], "advice": [["advice"], "noun", "words that tell someone what you think they should do"], "respect": [["respected"], "verb", "to think that someone is good and important"], "seriously": [["seriously"], "adverb", "in a careful way, thinking it is important"], "kind": [["kind"], "adjective", "friendly and good to other people"], "share": [["shared"], "verb", "to tell or give something to other people"], "present": [["presented"], "verb", "to show something to a group of people"], "manager": [["manager"], "noun", "the person who leads a team at work"], "disappointed": [["disappointed"], "adjective", "sad because something was not as good as you hoped"], "careful": [["careful"], "adjective", "thinking before you do something, so nothing bad happens"], "whom": [["whom"], "pronoun", "a formal way to say “who” after a verb or a preposition"], "experience": [["experience"], "noun", "something that happened to you and taught you something"], "moral": [["Moral"], "noun", "the lesson that a story teaches"], "protect": [["protect"], "verb", "to keep someone safe"], "mistake": [["mistakes"], "noun", "something you do that is wrong"], "willing": [["willing"], "adjective", "happy and ready to do something"], "although": [["Although"], "conjunction", "used to join two ideas that are different: even though"], "take time": [["takes time"], "phrase", "to need a long time"], "from that day on": [["From that day on"], "phrase", "starting on that day and continuing"], "crew": [["crew"], "noun", "a group of people who work together, for example on a ship"], "solid": [["solid"], "adjective", "strong and good; you can depend on it"], "makings": [["makings"], "noun", "the things you need to become something good"], "survive": [["survived"], "verb", "to stay alive or stay safe after something difficult"], "assume": [["Assume"], "verb", "to think something is true without checking"], "betray": [["betray"], "verb", "to hurt someone who trusts you, for example by lying to them"]}};</script>
@@ -1000,7 +1033,7 @@ const SFX = (() => {
     ctx = new AC(); out = ctx.createGain(); out.gain.value = vol;
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; lim.attack.value = .003;
     out.connect(lim); lim.connect(ctx.destination);
-    fx = ctx.createGain(); fx.gain.value = on ? 1 : 0; fx.connect(out);
+    fx = ctx.createGain(); fx.gain.value = on ? .6 : 0; fx.connect(out);
     amb = ctx.createGain(); amb.gain.value = 0; amb.connect(out);
     const n = ctx.sampleRate * 2; noiseB = ctx.createBuffer(1, n, ctx.sampleRate); const d = noiseB.getChannelData(0); let l = 0;
     for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l = (l + .02 * w) / 1.02; d[i] = i % 2 ? w * .6 : l * 3; }
@@ -1051,14 +1084,14 @@ const SFX = (() => {
     wifi() { const t = T(); [0, 1, 2].forEach(i => { tone(1400 + i * 350, t + i * .12, .09, .05, 'sine'); }); },
     poweroff() { const t = T(); tone(880, t, .5, .07, 'sine', fx, 110); noise(t + .45, .08, .08, 600, 1); },
     beep() { const t = T(); tone(988, t, .08, .06, 'square'); tone(659, t + .1, .08, .05, 'square'); tone(1318, t + .2, .12, .05, 'triangle'); },
-    coin() { const t = T(); tone(987.77, t, .08, .09, 'square'); tone(1318.5, t + .07, .28, .08, 'square'); bell(2637, t + .07, .5, .03); },
-    streak() { const t = T(); noise(t, .35, .12, 600, .8, 'bandpass', fx, 4200); [659.25, 830.61, 987.77, 1318.5].forEach((f, i) => tone(f, t + .05 + i * .06, .18, .06, 'triangle')); },
-    lock() { const t = T(); noise(t, .12, .3, 300, 1, 'lowpass'); tone(90, t, .3, .25, 'sine', fx, 45); noise(t + .18, .06, .2, 2400, 5); tone(1200, t + .2, .05, .05, 'square'); },
-    stamp() { const t = T(); noise(t, .09, .35, 180, .7, 'lowpass'); tone(70, t, .15, .25, 'sine', fx, 40); noise(t + .01, .05, .08, 3000, 1); },
-    whoosh() { noise(T(), .45, .14, 300, .9, 'bandpass', fx, 5000); },
-    applause() { const t = T(); for (let k = 0; k < 70; k++) noise(t + R(0, 1.6), .03, R(.03, .09), R(1500, 4500), 3); },
-    countdown() { const t = T(); tone(660, t, .12, .07, 'square'); },
-    go() { const t = T(); tone(1320, t, .35, .09, 'square'); },
+    coin() { const t = T(); tone(987.77, t, .07, .05, 'triangle'); tone(1318.5, t + .06, .2, .05, 'triangle'); },
+    streak() { const t = T(); [659.25, 830.61, 987.77, 1318.5].forEach((f, i) => tone(f, t + i * .06, .16, .05, 'triangle')); },
+    lock() { const t = T(); tone(110, t, .3, .2, 'sine', fx, 55); tone(660, t + .18, .08, .05, 'triangle'); },
+    stamp() { const t = T(); tone(90, t, .15, .2, 'sine', fx, 50); noise(t, .06, .08, 400, .7, 'lowpass'); },
+    whoosh() { noise(T(), .35, .05, 400, .9, 'bandpass', fx, 3000); },
+    applause() { const t = T(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(f, t + i * .12, 1.2, .06)); },
+    countdown() { tone(880, T(), .07, .04, 'sine'); },
+    go() { tone(1175, T(), .2, .06, 'triangle'); },
     open() { const t = T(); [392, 493.88, 587.33, 783.99].forEach((f, i) => bell(f, t + i * .1, 1.4, .09)); },
   };
   // ambience beds
@@ -1086,9 +1119,9 @@ const SFX = (() => {
     night() { bed(.015, 500, .6, 'lowpass'); every(1400, () => { const t = T(); for (let k = 0; k < 3; k++) tone(4400, t + k * .05, .03, .012, 'sine', amb); }); },
     time() { pad([146.83, 220, 293.66, 440], .01); every(1800, () => bell(R(900, 1800), T(), 2, .015, amb)); },
     gym() { const n = [392, 440, 523.25, 587.33, 659.25]; every(700, () => Math.random() < .6 && tone(n[Math.floor(Math.random() * 5)], T(), .3, .03, 'triangle', amb)); },
-    cinema() { bed(.01, 140, .7, 'lowpass'); every(120, () => noise(T(), .015, .006, 2800, 6, 'bandpass', amb)); pad([55], .006); },
-    reading() { pad([174.61, 261.63], .006); every(1000, () => noise(T(), .02, .02, 3200, 8, 'bandpass', amb)); },
-    lounge() { pad([146.83, 220, 277.18], .008); bed(.012, 500, .5, 'lowpass'); every(5200, () => Math.random() < .4 && bell(R(1800, 2400), T(), 1.2, .012, amb)); },
+    cinema() { pad([110, 164.81], .004); },
+    reading() { pad([174.61, 261.63], .004); },
+    lounge() { pad([146.83, 220, 277.18], .005); },
     cafe() { bed(.03, 700, .5); every(3200, () => Math.random() < .5 && bell(R(2600, 3400), T(), .4, .02, amb)); },
   };
   function setAmb(name) {
@@ -1103,7 +1136,7 @@ const SFX = (() => {
     init, setAmb, duck,
     play(n) { if (!ctx || !on || !S[n]) return; try { S[n](); } catch (e) {} },
     get on() { return on; }, get vol() { return vol; },
-    setOn(v) { on = v; save(); if (ctx) { fx.gain.setTargetAtTime(v ? 1 : 0, T(), .05); level(); } },
+    setOn(v) { on = v; save(); if (ctx) { fx.gain.setTargetAtTime(v ? .6 : 0, T(), .05); level(); } },
     setVol(v) { vol = v; save(); if (ctx) out.gain.setTargetAtTime(v, T(), .05); }
   };
 })();
@@ -1199,7 +1232,7 @@ function sageOnce(n) { if (S.heard['s' + n]) return; S.heard['s' + n] = 1; save(
 const mult = () => S.streak >= 6 ? 3 : S.streak >= 3 ? 2 : 1;
 function award(n, sec, why) {
   const p = cur(); let g = n;
-  if (n > 0) { g = n * mult(); p.p += g; S.pts[sec] += g; SFX.play('coin'); }
+  if (n > 0) { g = n * mult(); p.p += g; S.pts[sec] += g; }
   else if (n < 0) { const before = p.p; p.p = Math.max(0, p.p + n); S.pts[sec] = Math.max(0, S.pts[sec] - (before - p.p)); }
   save(); scoreBar(); floatPts(g, why);
   return g;
@@ -1258,7 +1291,7 @@ function setupHTML() {
     <div class="modes">${[['solo', ICON.user, 'Solo', 'One student'], ['pairs', ICON.users, 'Pairs', 'Two players take turns'], ['groups', ICON.group, 'Groups', '2–4 teams take turns']].map(([k, ic, t, d]) => `<button class="mode ${m === k ? 'on' : ''}" data-a="mode" data-v="${k}">${ic}<b>${t}</b><span>${d}</span></button>`).join('')}</div>
     ${m !== 'solo' ? `<div class="names">${S.players.map((p, i) => `<label>${m === 'pairs' ? 'Player' : 'Team'} ${i + 1}<input data-pi="${i}" value="${esc(p.n)}" maxlength="16"></label>`).join('')}
       ${m === 'groups' ? `<div class="nbtn"><button class="smallbtn" data-a="teamMinus" ${S.players.length <= 2 ? 'disabled' : ''}>− team</button><button class="smallbtn" data-a="teamPlus" ${S.players.length >= 4 ? 'disabled' : ''}>+ team</button></div>` : ''}</div>
-      <p class="tip">Turns change after every question. Points go to the player or team whose name is lit up.</p>` : ''}
+      <p class="tip">Turns change after each question.</p>` : ''}
     <button class="cbtn big" data-a="chal" data-i="1">Start the lesson →</button>`;
 }
 function setMode(m) {
@@ -1291,33 +1324,32 @@ function liveHTML(v, ans) { const a = ans[0]; let best = a; ans.forEach(x => { i
 
 // ================= SECTION 1 · MOVIE CLIP =================
 const C1T = [
-  { k: 'radar', t: 'Word Radar', ins: 'Press Watch. Tap each word the moment you hear it. Faster = more points. Wrong taps lose a point.' },
-  { k: 'who', t: 'Who Said It?', ins: 'Beckett (the older man) or Han (the young man)?' },
-  { k: 'order', t: 'Line Up', ins: 'Put the lines in the order you heard them.' }];
+  { k: 'radar', t: 'Word Radar', ins: 'Tap each word when you hear it.' },
+  { k: 'who', t: 'Who Said It?', ins: 'Beckett (older man) or Han (young man)?' },
+  { k: 'order', t: 'Line Up', ins: 'Put the lines in order.' }];
 const C2T = [
-  { k: 'quick', t: 'Quick-Fire Recall', ins: 'Ten seconds for each question. Answer in five seconds for a bonus point.' },
-  { k: 'comp', t: 'Finish the Lines', ins: 'Write the missing word from memory. Letters turn green when they are right.' },
-  { k: 'dub', t: 'Dub It!', ins: 'Be Beckett! The sound goes off. Say his lines at the same time as the movie.' }];
+  { k: 'quick', t: 'Quick-Fire', ins: '10 seconds for each question.' },
+  { k: 'comp', t: 'Finish the Lines', ins: 'Write the missing word.' },
+  { k: 'dub', t: 'Dub It!', ins: 'Say Beckett’s lines with the silent movie.' }];
 const VIEWS = { 1: 3, 2: 1 };
 let RD = null; // radar run
 function s1View() {
   SFX.setAmb('cinema'); const c = S.s1.c, cs = c === 1 ? S.s1.c1 : S.s1.c2;
   $('#main').innerHTML = `<section class="ws s1 ch${c}">
     <div class="screenp">
-      <div class="chead"><span class="cnum">Challenge ${c}</span><h2>${c === 1 ? 'Eagle Ears' : 'Memory Vault'}</h2><p>${c === 1 ? 'Listen for details. You can watch three times.' : 'You can watch <b>once</b>. Then the vault locks.'}</p></div>
+      <div class="chead"><span class="cnum">Challenge ${c}</span><h2>${c === 1 ? 'Eagle Ears' : 'Memory Vault'}</h2></div>
       <div class="cine" id="cine"><video id="vid" playsinline webkit-playsinline preload="auto" src="${A('clip.mp4')}"></video>
         <div class="sub hide" id="sub"></div><div class="vcover" id="vcover"><button class="bigplay" data-a="vplay">${ICON.play}<span>Watch</span></button></div>
         <div class="lockov hide" id="lockov">${IMG('obj_lock', 'lk') || `<div class="lkd">${ICON.lock}</div>`}<b>LOCKED</b><span>Answer from memory.</span></div></div>
       <div class="vbar"><button class="pbtn" data-a="vplay" id="vPlay">${ICON.play}</button><div class="vprog"><i id="vfill"></i></div>
         <span class="vt" id="vtime">0:00</span><span class="views" id="views"></span>
         <button class="vb" data-a="cc" id="bCC" title="Subtitles">${ICON.cc}</button><button class="vb" data-a="slow" id="bSlow" title="Slow">0.75×</button></div>
-      <div id="radarBox"></div>
     </div>
     <div class="panel taskp"><div class="thead"><div class="sg" id="sage">${SAGE('think')}</div><div><span class="tn" id="tnum"></span><h3 id="ttl"></h3><p class="ins" id="tins"></p></div><div class="tdots" id="tdots"></div></div>
       <div class="tbody" id="tb"></div><div class="tfoot"><span class="fb" id="fb"></span><button class="cbtn hide" data-a="tnext" id="bNext">Next →</button></div></div>
   </section>`;
   const v = $('#vid'); v.volume = Math.min(1, SFX.vol); v.playbackRate = S.slow ? .75 : 1; $('#bSlow').classList.toggle('on', !!S.slow);
-  v.addEventListener('play', () => { SFX.duck(true); $('#vPlay').innerHTML = ICON.pause; $('#vcover').classList.add('hide'); });
+  v.addEventListener('play', () => { voice.pause(); narr.pause(); SFX.duck(true); $('#vPlay').innerHTML = ICON.pause; $('#vcover').classList.add('hide'); });
   v.addEventListener('pause', () => { SFX.duck(false); $('#vPlay').innerHTML = ICON.play; });
   v.addEventListener('timeupdate', vTick); v.addEventListener('ended', vEnded);
   if (c === 2 && cs.locked && !cs.done) lockVideo(true);
@@ -1326,7 +1358,7 @@ function s1View() {
 const ccAllowed = () => (S.s1.c === 1 && S.s1.c1.done) || (S.s1.c === 2 && S.s1.c2.done) || dubbing;
 function ccSync() { const b = $('#bCC'); if (!b) return; const ok = ccAllowed(); b.disabled = !ok; b.title = ok ? 'Subtitles' : 'Subtitles open after this challenge'; b.classList.toggle('on', ok && !!S.cc); $('#sub').classList.toggle('hide', !(ok && (S.cc || dubbing))); }
 function viewsLeft() { const c = S.s1.c, cs = c === 1 ? S.s1.c1 : S.s1.c2; return cs.done ? Infinity : Math.max(0, VIEWS[c] - cs.views); }
-function views() { const n = viewsLeft(), el = $('#views'); if (!el) return; el.innerHTML = n === Infinity ? '<span class="free">Free replay</span>' : `Views left ${Array.from({ length: VIEWS[S.s1.c] }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}`; }
+function views() { const n = viewsLeft(), el = $('#views'); if (!el) return; el.innerHTML = n === Infinity ? '<span class="free">Free replay</span>' : `<span class="vl">Views left</span> ${Array.from({ length: VIEWS[S.s1.c] }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}`; }
 let dubbing = false, dubRec = null;
 function vPlay() {
   SFX.init(); const v = $('#vid'); if (!v) return;
@@ -1337,9 +1369,10 @@ function vPlay() {
   if (v.currentTime > 0 && v.currentTime < v.duration - .2 && !v.ended) { v.play(); return; }
   if (viewsLeft() <= 0) { toast('No views left. Answer from memory.'); SFX.play('warn'); return; }
   if (viewsLeft() !== Infinity) { cs.views++; save(); views(); }
-  v.currentTime = 0; v.muted = false; v.play().catch(() => {});
+  v.currentTime = 0; v.muted = false; v.play().catch(() => {}); fitTask();
   if (S.s1.c === 1 && C1T[cs.task].k === 'radar' && !cs.done) radarStart();
 }
+function fitTask() { if (innerWidth > 900) return; const tp = $('.taskp'), sp = $('.screenp'); if (!tp || !sp) return; const y = tp.getBoundingClientRect().top + scrollY - sp.offsetHeight - $('.top').offsetHeight - 6; scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
 function vTick() {
   const v = $('#vid'); if (!v) return; const t = v.currentTime, d = v.duration || 27;
   $('#vfill').style.width = (t / d * 100) + '%'; $('#vtime').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
@@ -1362,25 +1395,25 @@ function renderT() {
   const cs = TS(), L = TL(), c = S.s1.c;
   if (cs.done) return c1c2Done();
   if (c === 2 && !cs.locked) {
-    $('#tnum').textContent = 'GET READY'; $('#ttl').textContent = 'Watch once — remember everything'; $('#tins').textContent = 'Look at faces, names and key words. After the clip, the screen locks and the questions start.';
-    $('#tdots').innerHTML = ''; $('#tb').innerHTML = `<div class="vaultintro">${IMG('obj_lock', 'vl') || `<div class="vlock">${ICON.lock}</div>`}<ul><li>Who is speaking?</li><li>Which names do you hear?</li><li>What is Beckett’s advice?</li></ul><button class="cbtn big" data-a="vplay">${ICON.play} Watch now</button></div>`;
-    $('#bNext').classList.add('hide'); $('#radarBox').innerHTML = ''; return;
+    $('#tnum').textContent = 'GET READY'; $('#ttl').textContent = 'Watch once'; $('#tins').textContent = 'Then answer from memory.';
+    $('#tdots').innerHTML = ''; $('#tb').innerHTML = `<div class="vaultintro">${IMG('obj_lock', 'vl') || `<div class="vlock">${ICON.lock}</div>`}<button class="cbtn big" data-a="vplay">${ICON.play} Watch now</button></div>`;
+    $('#bNext').classList.add('hide'); return;
   }
   const T = L[cs.task];
   $('#tnum').textContent = `TASK ${cs.task + 1} OF ${L.length}${team() ? ' · ' + cur().n.toUpperCase() : ''}`; $('#ttl').textContent = T.t; $('#tins').textContent = T.ins;
   $('#tdots').innerHTML = L.map((_, i) => `<i class="${i < cs.task ? 'ok' : i === cs.task ? 'on' : ''}"></i>`).join('');
-  $('#fb').textContent = ''; $('#bNext').classList.add('hide'); $('#radarBox').innerHTML = '';
+  $('#fb').textContent = ''; $('#bNext').classList.add('hide');
   T1[T.k].render(cs, $('#tb'));
 }
 function taskDone() { const b = $('#bNext'); if (b) { b.classList.remove('hide'); b.textContent = TS().task + 1 < TL().length ? 'Next task →' : 'Finish challenge →'; } }
 function tnext() {
   const cs = TS(); cs.task++; SFX.play('flip');
-  if (cs.task >= TL().length) { cs.done = true; cs.task = TL().length - 1; save(); SFX.play('power'); setTimeout(() => SFX.play('applause'), 400); steps(); unlockVideo(); views(); ccSync(); c1c2Done(); return; }
+  if (cs.task >= TL().length) { cs.done = true; cs.task = TL().length - 1; save(); SFX.play('applause'); steps(); unlockVideo(); views(); ccSync(); c1c2Done(); return; }
   save(); s1View();
 }
 function c1c2Done() {
-  const c = S.s1.c; $('#tnum').textContent = 'CHALLENGE COMPLETE'; $('#ttl').textContent = c === 1 ? 'Eagle Ears — done!' : 'Memory Vault — open!'; $('#tins').textContent = 'Subtitles are open now. Watch again and check.';
-  $('#tdots').innerHTML = ''; $('#bNext').classList.add('hide'); $('#fb').textContent = ''; $('#sage').innerHTML = SAGE('cheer'); $('#radarBox').innerHTML = '';
+  const c = S.s1.c; $('#tnum').textContent = 'CHALLENGE COMPLETE'; $('#ttl').textContent = c === 1 ? 'Eagle Ears — done!' : 'Memory Vault — open!'; $('#tins').textContent = 'Subtitles are on. Watch again and check.';
+  $('#tdots').innerHTML = ''; $('#bNext').classList.add('hide'); $('#fb').textContent = ''; $('#sage').innerHTML = SAGE('cheer');
   $('#tb').innerHTML = `<div class="donebox">${IMG('obj_film', 'dimg')}<p>${c === 1 ? 'Great focus! Now test your memory.' : 'You remembered the scene. Now read the story.'}</p>
     <div class="sbrow"><span>Section 1 points</span><b>${S.pts.s1}</b></div>
     <button class="cbtn big" data-a="${c === 1 ? 'chal' : 'sec2'}" ${c === 1 ? 'data-i="2"' : ''}>${c === 1 ? 'Challenge 2: Memory Vault →' : 'Section 2: Quick Read →'}</button></div>`;
@@ -1392,15 +1425,15 @@ T1.radar = {
   render(cs, el) {
     const r = cs.radar, n = Object.keys(r.hit).length;
     el.innerHTML = `<div class="radarinfo"><div class="rscore"><b>${n}</b>/ ${D.radar.length} words caught</div>
-      <p>${r.runs ? (viewsLeft() > 0 ? 'Watch again to catch the words you missed.' : 'No views left.') : 'The words are under the video. Get ready — they come fast!'}</p>
-      <div class="legend"><span><i class="p3"></i>+3 right on time</span><span><i class="p2"></i>+2 a little late</span><span><i class="p1"></i>+1 late</span><span><i class="m1"></i>−1 too early</span></div>
+      <p>${r.runs ? (viewsLeft() > 0 ? 'Watch again for the missing words.' : 'No views left.') : 'Press Watch.'}</p>
+      <div class="legend"><span><i class="p3"></i>+3 fast</span><span><i class="p1"></i>+1 late</span><span><i class="m1"></i>−1 too early</span></div>
       ${r.runs && (n === D.radar.length || viewsLeft() <= 0) ? `<div class="missed">${D.radar.filter(w => !r.hit[w[0]]).map(w => `<span>${w[0]}</span>`).join('') || '<b>All eight! Super ears.</b>'}</div>` : ''}</div>`;
-    this.tiles(cs);
+    el.insertAdjacentHTML('afterbegin', '<div id="radarBox"></div>'); this.tiles(cs);
     if (r.runs && (n === D.radar.length || viewsLeft() <= 0)) taskDone();
   },
   tiles(cs) {
     if (!cs.radar.order) { cs.radar.order = shuffle(D.radar.map(w => w[0])); save(); }
-    $('#radarBox').innerHTML = `<div class="radar"><div class="rlab">${ICON.hand} WORD RADAR — tap when you hear it</div><div class="tiles">${cs.radar.order.map(w => `<button class="tile ${cs.radar.hit[w] ? 'got p' + cs.radar.hit[w] : ''}" data-a="rtap" data-w="${esc(w)}">${esc(w)}${cs.radar.hit[w] ? `<i>+${cs.radar.hit[w]}</i>` : ''}</button>`).join('')}</div></div>`;
+    $('#radarBox').innerHTML = `<div class="radar"><div class="rlab">${ICON.hand} TAP WHEN YOU HEAR IT</div><div class="tiles">${cs.radar.order.map(w => `<button class="tile ${cs.radar.hit[w] ? 'got p' + cs.radar.hit[w] : ''}" data-a="rtap" data-w="${esc(w)}">${esc(w)}${cs.radar.hit[w] ? `<i>+${cs.radar.hit[w]}</i>` : ''}</button>`).join('')}</div></div>`;
   },
   tap(btn) {
     const cs = S.s1.c1, v = $('#vid'), w = btn.dataset.w; if (cs.radar.hit[w]) return;
@@ -1409,7 +1442,7 @@ T1.radar = {
     if (d < -.35) { award(-1, 's1', 'too early'); hit(false); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); SFX.play('wrongtap'); RD.wrong++; return; }
     if (d > 6) { toast('Too late — catch it next time!'); SFX.play('wrongtap'); return; }
     const p = d <= 1.6 ? 3 : d <= 3.5 ? 2 : 1; cs.radar.hit[w] = p; RD.got++; hit(true); award(p, 's1', p === 3 ? 'perfect' : p === 2 ? 'good' : 'late');
-    btn.classList.add('got', 'p' + p); btn.innerHTML = `${esc(w)}<i>+${p}</i>`; SFX.play('catch'); save();
+    btn.classList.add('got', 'p' + p); btn.innerHTML = `${esc(w)}<i>+${p}</i>`; SFX.play('coin'); save();
     $('.rscore b') && ($('.rscore b').textContent = Object.keys(cs.radar.hit).length);
   }
 };
@@ -1499,7 +1532,7 @@ T1.comp = {
 T1.dub = {
   render(cs, el) {
     const d = cs.dub;
-    el.innerHTML = `<div class="dub"><div class="dubsteps"><span>1. Read the lines.</span><span>2. Press <b>Record my dub</b>. Wait for 3-2-1.</span><span>3. Speak with Beckett. The movie is silent.</span></div>
+    el.innerHTML = `<div class="dub">
       <div class="dublines">${D.cues.filter(c => c[0] >= D.dubFrom).map(c => `<p>${esc(c[3])}</p>`).join('')}</div>
       <div class="dubbtns"><button class="cbtn" data-a="dubRec" id="dubRec">${ICON.mic} Record my dub</button>${dubRec ? `<button class="cbtn t" data-a="dubPlay">${ICON.play.replace('<svg', '<svg class="i"')} Watch my dub</button>` : ''}</div>
       ${dubRec ? `<div class="rate"><b>${team() ? 'Class, rate this dub:' : 'How was your dub?'}</b><div class="stars">${[1, 2, 3].map(n => `<button data-a="dubStar" data-n="${n}" class="${d && d.stars >= n ? 'on' : ''}" ${d ? 'disabled' : ''}>${ICON.star}</button>`).join('')}</div><span class="small">1 = I tried · 2 = good timing · 3 = just like Beckett!</span></div>` : ''}
@@ -1535,9 +1568,9 @@ function s2View() {
       <div class="sh"><div class="rt" id="rtimer">${s.secs !== null ? `${fmt(s.secs)} · ${Math.round(WORDS / s.secs * 60)} words/min` : s.t0 ? '' : 'Target: 2:00'}</div>
         <button class="smallbtn" data-a="narr" id="bNarr">${ICON.speak} Listen</button>${s.t0 && s.secs === null ? `<button class="cbtn t" data-a="readDone">I’ve finished ✓</button>` : ''}</div>
       <div class="story ${s.t0 ? '' : 'veiled'}" id="story">${D.story.map(p => `<div class="p ${p.kind}" data-p="${p.id}">${p.kind === 'henry' ? `<span class="hav">${IMG(IMN('henry_main') ? 'henry_main' : 'henry_advice', '') || 'H'}</span>` : ''}${p.scene && IMN(p.scene) && p.kind === 'n' ? IMG(p.scene, 'scn ' + (p.scene.startsWith('duo') ? 'wide' : ''), '') : ''}${p.kind === 'title' ? `<h2>${p.sents[0].html}</h2>` : p.sents.map(x => `<span class="s" data-sid="${x.id}">${x.html}</span>`).join(' ')}</div>`).join('')}</div>
-      ${s.t0 ? '' : `<div class="veil"><div>${SAGE('point')}<h3>Quick read</h3><p>Read the story as fast as you can — but understand it! The timer starts now.</p><button class="cbtn big" data-a="readGo">Start reading ▶</button></div></div>`}
+      ${s.t0 ? '' : `<div class="veil"><div>${SAGE('point')}<h3>Quick read</h3><p>Read fast. The timer starts now.</p><button class="cbtn big" data-a="readGo">Start reading ▶</button></div></div>`}
     </div>
-    <div class="panel taskp tfp"><div class="thead"><div class="sg" id="sage">${SAGE('think')}</div><div><span class="tn" id="tnum">TRUE · FALSE · NOT GIVEN</span><h3>Decide and prove it</h3><p class="ins">Choose True, False or Not Given. Then give your reason.</p></div></div>
+    <div class="panel taskp tfp"><div class="thead"><div class="sg" id="sage">${SAGE('think')}</div><div><span class="tn" id="tnum">TRUE · FALSE · NOT GIVEN</span><h3>True, False or Not Given?</h3><p class="ins">Then prove it.</p></div></div>
       <div class="tbody" id="tb"></div><div class="tfoot"><span class="fb" id="fb"></span><button class="cbtn hide" data-a="tfNext" id="bNext">Next statement →</button></div></div>
   </section>`;
   renderTF(); sageOnce(4);
@@ -1546,7 +1579,7 @@ const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(
 let rT = null;
 function readTimer() { clearInterval(rT); rT = setInterval(() => { const el = $('#rtimer'); if (!el || S.s2.secs !== null) { clearInterval(rT); return; } const e = (Date.now() - S.s2.t0) / 1000; el.textContent = fmt(e); el.classList.toggle('over', e > 120); }, 250); }
 function readDone() {
-  const s = S.s2; s.secs = (Date.now() - s.t0) / 1000; const p = s.secs <= 90 ? 5 : s.secs <= 150 ? 3 : 1; hit(true); award(p, 's2', 'reading speed'); SFX.play('medal');
+  const s = S.s2; s.secs = (Date.now() - s.t0) / 1000; const p = s.secs <= 90 ? 5 : s.secs <= 150 ? 3 : 1; hit(true); award(p, 's2', 'reading speed'); SFX.play('ok');
   toast(`${fmt(s.secs)} — ${Math.round(WORDS / s.secs * 60)} words per minute`, 2400); save(); s2View();
 }
 function renderTF() {
@@ -1575,7 +1608,7 @@ function tfPick(x, btn) {
   else { a.wrong.push(x); hit(false); if (a.wrong.length >= 2) { a.done = true; a.pts = 0; fb(false, `It is ${Q[1] === 'T' ? 'TRUE' : Q[1] === 'F' ? 'FALSE' : 'NOT GIVEN'}. Now give the reason.`); SFX.play('stamp'); } else fb(false, 'Not this one. Read again.'); }
   save(); renderTF();
 }
-function proveGo() { picking = true; $('#story').classList.add('pick'); toast('Tap the sentence that proves it.', 2000); SFX.play('highlight'); const st = $('#story'); if (innerWidth <= 900) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function proveGo() { picking = true; $('#story').classList.add('pick'); toast('Tap the sentence that proves it.', 2000); SFX.play('highlight'); }
 function chooseSent(sid, el) {
   const s = S.s2, k = s.i, Q = D.tfng[k], r = s.r[k] = s.r[k] || { wrong: [] }; if (!picking || r.done) return;
   if (sid === Q[2]) { r.done = true; r.pts = r.wrong.length ? 1 : 2; hit(!r.wrong.length); award(r.pts, 's2', 'proof'); el.classList.add('proof'); setTimeout(() => el.classList.remove('proof'), 2200); fb(true, 'That sentence proves it!'); endPick(); }
@@ -1583,7 +1616,7 @@ function chooseSent(sid, el) {
     if (r.wrong.length >= 3) { r.done = true; r.pts = 0; const pe = $(`#story .s[data-sid="${Q[2]}"]`); pe && pe.classList.add('proof'); setTimeout(() => pe && pe.classList.remove('proof'), 2600); fb(false, 'This is the sentence.'); endPick(); } else fb(false, 'Not this sentence.'); }
   save();
 }
-function endPick() { picking = false; $('#story').classList.remove('pick'); renderTF(); nextTurn(); if (innerWidth <= 900) $('.tfp').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function endPick() { picking = false; $('#story').classList.remove('pick'); renderTF(); nextTurn(); }
 function ngReason(o) {
   const s = S.s2, k = s.i, Q = D.tfng[k], r = s.r[k]; if (r.done) return;
   if (o === Q[2][0]) { r.done = true; r.pts = 2; hit(true); award(2, 's2', 'reason'); fb(true, 'Right reason!'); }
@@ -1608,24 +1641,24 @@ let tmr = null;
 function s3View() {
   SFX.setAmb('lounge'); const s = S.s3, i = s.q, Q = D.questions[i], card = s.card[i], done = s.done[i];
   $('#main').innerHTML = `<section class="s3">
-    <div class="stagehead" style="${BG('bg_lounge', 'background:linear-gradient(120deg,#2a2150,#6b3f5c)')}">${SAGE('wave')}<div class="in"><h2>Trust Talk</h2><p>Learn how to answer, think, then speak. The coach checks your answer.</p></div></div>
+    <div class="stagehead" style="${BG('bg_lounge', 'background:linear-gradient(120deg,#2a2150,#6b3f5c)')}">${SAGE('wave')}<div class="in"><h2>Trust Talk</h2><p>Learn the steps. Speak. Get feedback.</p></div></div>
     <div class="qlist">${D.questions.map((_, k) => `<button class="${k === i ? 'on' : ''} ${s.done[k] ? 'done' : ''}" data-a="q3" data-i="${k}">${s.done[k] ? '✓' : k + 1}</button>`).join('')}<span class="small">${Object.keys(s.done).length} / 6 answered</span></div>
-    <div class="speak">
-      <div class="panel lft">
+    <div class="speak3">
+      <div class="panel qbox">
         <div class="qcard3"><span class="qn">Question ${i + 1}</span>${team() ? `<span class="who3">${esc(cur().n)} speaks</span>` : ''}<h3>${gl(esc(Q[0]))}</h3></div>
-        ${coachLeft(i)}
-        <div class="ccard ${card !== undefined ? 'flip' : ''}" ${card === undefined && !done ? 'data-a="draw"' : ''}><div class="cf front">${IMG('obj_cards', 'cimg') || ICON.star}<b>Draw a challenge card</b><span>+3 points if you do it</span></div>
-          <div class="cf back">${card !== undefined ? `<small>YOUR CHALLENGE</small><b>${esc(D.challenges[card][0])}</b>` : ''}</div></div>
-        <div class="timer"><div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0" id="thfg" style="stroke:var(--sun)"/></svg><b id="tht">20</b></div>
-          <div><b>Think for 20 seconds.</b><br><span class="small">Plan two ideas and one example.</span><br><button class="smallbtn" data-a="think">Start thinking</button></div></div>
-        ${team() ? `<div class="follow"><b>Listener, ask this next:</b> ${esc(Q[1])}</div>` : `<div class="follow"><b>Then answer this too:</b> ${esc(Q[1])}</div>`}
+        <div class="qrow"><div class="ccard ${card !== undefined ? 'flip' : ''}" ${card === undefined && !done ? 'data-a="draw"' : ''}><div class="cf front">${IMG('obj_cards', 'cimg') || ICON.star}<b>Challenge card</b><span>+3 points</span></div>
+          <div class="cf back">${card !== undefined ? `<small>CHALLENGE</small><b>${esc(D.challenges[card][0])}</b>` : ''}</div></div>
+          <div class="timer"><div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0" id="thfg" style="stroke:var(--sun)"/></svg><b id="tht">20</b></div>
+          <button class="smallbtn" data-a="think">Think 20 s</button></div></div>
+        <div class="follow"><b>${team() ? 'Listener, ask:' : 'Also answer:'}</b> ${esc(Q[1])}</div>
       </div>
       <div class="panel recp" id="recp">${done ? doneHTML(i) : recHTML()}</div>
+      <div class="panel cbox">${coachLeft(i)}</div>
     </div></section>`;
   sageOnce(5);
 }
 function recHTML() {
-  return `<div class="rh"><b>Speak for up to 90 seconds.</b><span class="small">Use words from the lesson.</span></div>
+  return `<div class="rh"><b>Press and speak (up to 90 s).</b></div>
     <div class="recrow"><button class="recbig" data-a="s3rec" id="s3rec"><i></i></button><canvas class="wave" id="wave"></canvas><div class="ring" id="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6" id="ringfg"/></svg><b id="ringt">0:00</b></div></div>
     <div><div class="lab">LIVE TEXT</div><div class="transcript" id="trans"><span class="ph">Press the red button and speak.</span></div></div>
     <div><div class="lab">LESSON WORDS YOU USED</div><div class="tw" id="tw">${D.targets.map(w => `<span data-w="${w}">${w}</span>`).join('')}</div></div>
@@ -1670,7 +1703,7 @@ function s3save() {
   const s = S.s3, i = s.q, P = s.pending || { tp: 0, wp: 0, ch: 0, rate: 0 };
   if (!P.rate) { toast('Choose 1–3 stars first.'); SFX.play('warn'); return; }
   const raw = P.tp + P.wp + (P.st || 0) + (P.ch ? 3 : 0) + P.rate * 2; const who = cur().n; hit(true); const got = award(raw, 's3', 'Trust Talk');
-  s.done[i] = 1; s.sc[i] = { got, who: team() ? who : '' }; delete s.pending; save(); SFX.play('medal'); steps(); nextTurn(); s3View();
+  s.done[i] = 1; s.sc[i] = { got, who: team() ? who : '' }; delete s.pending; save(); SFX.play('ok'); steps(); nextTurn(); s3View();
 }
 
 // ================= ANSWER COACH =================
@@ -1685,7 +1718,7 @@ function ptip(w) { w = w.toLowerCase().replace(/[^a-z']/g, ''); if (D.ptips[w]) 
   if (/ed$/.test(w)) return 'Say the -ed ending clearly.'; if (w.length > 6) return 'Say it slowly, part by part, and stress one part.'; return 'Say it a little slower and clearer.'; }
 function coachLeft(i) {
   const s = S.s3, k = s.rung || 'A', show = s.model && s.model[i];
-  return `<div class="coach"><div class="ch3">${ICON.hint}<b>How to answer</b><span>Climb the Answer Ladder</span></div>
+  return `<div class="coach"><div class="ch3">${ICON.hint}<b>How to answer</b></div>
     <div class="ladder">${D.ladder.map(([key, t, d], n) => `<button class="rung ${LCOL[key]} ${key === k ? 'on' : ''}" data-a="rung" data-k="${key}"><i>${n + 1}</i><b>${t}</b><small>${d}</small></button>`).join('')}</div>
     <div class="phr ${LCOL[k]}"><span>Say it like a native:</span>${D.phrases[k].map((p, n) => `<button class="pchip" data-a="phr" data-k="${k}" data-n="${n}">${ICON.speak}${esc(p)}</button>`).join('')}</div>
     <div class="phr t"><span>Need time to think? Say:</span>${D.phrases.T.map((p, n) => `<button class="pchip" data-a="phr" data-k="T" data-n="${n}">${ICON.speak}${esc(p)}</button>`).join('')}</div>
@@ -1695,7 +1728,7 @@ function modelHTML(i) {
   return `<div class="model3"><div class="mh"><b>Model answer</b><button class="smallbtn" data-a="mAll">${ICON.play.replace('<svg', '<svg class="i"')} Play all</button></div>
     ${D.models[i].map(([tag, t], n) => `<div class="msent" id="ms${n}"><span class="mtag ${LCOL[tag]}">${D.ladder.find(x => x[0] === tag)[1]}</span><p>${esc(t)}</p>
       <div class="mbtns"><button class="ib2" data-a="mPlay" data-n="${n}" title="Listen">${ICON.speak}</button><button class="ib2 mic" data-a="mSay" data-n="${n}" title="Say it — check my pronunciation">${ICON.mic}</button></div><div class="mres" id="mr${n}"></div></div>`).join('')}
-    <p class="small">Tap ${ICON.speak.replace('class="i"', 'class="i sm"')} to listen, then ${ICON.mic.replace('class="i"', 'class="i sm"')} to say the sentence. The app checks which words it understood.</p></div>`;
+    <p class="small">${ICON.speak.replace('class="i"', 'class="i sm"')} listen · ${ICON.mic.replace('class="i"', 'class="i sm"')} say it</p></div>`;
 }
 let mQ = [];
 function mPlay(n, all) { const qi = S.s3.q; try { voice.pause(); narr.src = AU(`m${qi + 1}_${n}.mp3`); narr.play().catch(() => {}); $$('.msent').forEach(e => e.classList.remove('on')); const el = $('#ms' + n); el && el.classList.add('on');
@@ -1808,7 +1841,7 @@ function coachHTML(it) {
       ${miss.length ? `<p class="small">Missing: ${miss.map(([k, t]) => `<b>${t}</b> — “${esc(D.phrases[k][0])}”`).join(' · ')}</p>` : ''}</div>
     <div class="fbsec"><div class="fbh">Pronunciation</div>${a.hard.length ? `<p class="small">Words in your answer that are often hard. Listen and say them again:</p><ul class="tips">${a.hard.map(w => `<li><button class="ib2" data-a="pw" data-w="${w}">${ICON.speak}</button><b>${w}</b> — ${esc(D.ptips[w])}</li>`).join('')}</ul>` : ''}
       <p class="small">Check your sounds: open the <b>model answer</b> and press ${ICON.mic.replace('class="i"', 'class="i sm"')} on each sentence.</p></div>
-    <p class="small note">Automatic feedback can miss things. Your teacher has the final word.</p></div>`;
+    <p class="small note">Your teacher has the final word.</p></div>`;
 }
 function markUnclear(html, unc) { unc.forEach(u => { const e = esc(u); if (e && html.includes(e)) html = html.replace(e, `<span class="unc">${e}</span>`); }); return html; }
 
@@ -1824,7 +1857,7 @@ function endView() {
     <p>Best streak: <b>${S.best}</b> in a row</p>
     <div class="moral">“Good advice can protect us from mistakes, but we must be willing to listen and learn.”</div>
     <div class="endbtns"><button class="cbtn g" data-a="dlres">${ICON.down} Save results</button><button class="cbtn" data-a="restart">Play again</button></div></div></section>`;
-  SFX.play('applause'); sageSay(6);
+  SFX.play('applause'); setTimeout(() => sageSay(6), 900);
 }
 
 // ================= recorder =================
