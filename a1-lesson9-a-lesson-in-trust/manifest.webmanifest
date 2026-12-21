@@ -7,7 +7,7 @@
  "display": "standalone",
  "orientation": "any",
  "background_color": "#FFFFFF",
- "theme_color": "#141B3D",
+ "theme_color": "#F5F1EA",
  "description": "MYALM Education interactive lesson",
  "icons": [
   {
