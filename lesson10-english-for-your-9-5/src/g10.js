@@ -30,7 +30,7 @@ document.addEventListener('click', e => {
     case 'recsClose': $('#drawer').classList.remove('open'); break;
     case 'recDel': recDel(t.dataset.id); break;
     case 'restart': modal(`${CHR('yousif', 'worried', 'mchr')}<h3>Start again?</h3><p>All points will be cleared. Your recordings stay.</p><div class="mrow"><button class="cbtn g" data-a="mclose">Cancel</button><button class="cbtn" data-a="doRestart">Start again</button></div>`); break;
-    case 'doRestart': { const m = S.mode, names = S.players.map(p => p.n), acc = S.accent, arr = S.ar; S = blank(); S.mode = m; S.accent = acc; S.ar = arr; S.players = names.map(n => ({ n, p: 0 })); save(); $$('.modal').forEach(x => x.remove()); go('home'); break; }
+    case 'doRestart': { const m = S.mode, names = S.players.map(p => p.n), acc = S.accent, arr = S.ar, gn = S.g.names || []; S = blank(); S.g.names = gn; S.mode = m; S.accent = acc; S.ar = arr; S.players = names.map(n => ({ n, p: 0 })); save(); $$('.modal').forEach(x => x.remove()); go('home'); break; }
     case 'mclose': $$('.modal').forEach(m => m.remove()); break;
     case 'menu': { $$('.sheetmenu').forEach(m => m.remove()); const m = document.createElement('div'); m.className = 'sheetmenu';
       m.innerHTML = `<div class="row">Clue voice <div class="grp"><button data-a="acc" data-v="US">US</button><button data-a="acc" data-v="UK">UK</button></div></div>
@@ -120,6 +120,8 @@ document.addEventListener('click', e => {
     case 'qSay': qSay(); break;
     case 'shuf': shuf(); break;
     case 'gThink': gThink(); break;
+    case 'gnAdd': gnAdd(); break;
+    case 'gnx': gnDel(+t.dataset.i); break;
     case 'gLine': seq(['tw_' + pad2(GC.t)]); break;
     case 'gyn': { const b = GP[t.dataset.k] = !GP[t.dataset.k]; t.classList.toggle('on', b); t.textContent = b ? '✓ Yes' : 'Yes'; SFX.play('tap'); break; }
     case 'dlres': { const lines = [`English For Your 9-5: results (${new Date().toLocaleDateString()})`, '', ...S.players.map(p => `${p.n}: ${p.p} points`), `Job title: ${D.titles[jobAt(total())][1]}`, '', `Your Desk: ${S.pts.s1}`, `   Word sets passed: ${S.s1.stars.filter(Boolean).length} of 4`, `   Words remembered from the video: ${gotAll().length} of 33`, `Office Day: ${S.pts.s2} (${s2N()} of 16 talks)`, `Talk Time: ${S.pts.s3} (${s3N()} of 19 questions)`, `Office Shuffle: ${S.pts.g}`, `Best streak: ${S.best}`, '', 'My new words: ' + (S.s2.neww.join(', ') || '-'), '', 'My long sentences:', ...Object.values(S.s1.built).map(x => ' - ' + x)];
@@ -130,6 +132,8 @@ document.addEventListener('click', e => {
 const peek = on => { const b = $('#peek'); if (b) b.innerHTML = on ? `<b>${W[X.k].w}</b>` : `${ICON.lock} Artist: hold to see the word`; };
 document.addEventListener('pointerdown', e => { if (e.target.closest('#peek')) { e.preventDefault(); peek(true); } });
 ['pointerup', 'pointercancel'].forEach(v => document.addEventListener(v, () => peek(false)));
+// a list pasted from Word, Excel or WhatsApp: one name on each line
+document.addEventListener('paste', e => { if (e.target.id !== 'gn') return; const x = (e.clipboardData || {}).getData && e.clipboardData.getData('text'); if (x && /[\n\t]/.test(x)) { e.preventDefault(); e.target.value = (e.target.value ? e.target.value + ', ' : '') + x.split(/[\r\n\t]+/).filter(y => y.trim()).join(', '); gnAdd(); } });
 document.addEventListener('contextmenu', e => { if (e.target.closest('#peek,#cv')) e.preventDefault(); });
 document.addEventListener('input', e => {
   if (e.target.id === 'sent') { ckDraw(e.target.value); return; }
@@ -137,7 +141,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'vol' || e.target.id === 'vol2') { SFX.setVol(+e.target.value); if (VP.api) VP.api.vol(+e.target.value); syncCtl(); $$('#vol,#vol2').forEach(i => i.value = e.target.value); }
   if (e.target.matches('[data-pi]')) { S.players[+e.target.dataset.pi].n = e.target.value.trim() || ('Team ' + (+e.target.dataset.pi + 1)); save(); scoreBar(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); $$('.modal,.sheetmenu').forEach(m => m.remove()); $('#drawer').classList.remove('open'); } if (e.key === 'Enter' && $('#pin')) pinOk(); if (e.key === 'Enter') { const v = e.target.value && e.target.value.trim(); if (e.target.id === 'dw') drawCheck(); else if (e.target.id === 'mw' && v) { v.split(/[,;]+/).forEach(x => x.trim() && memAdd(x.trim())); e.target.value = ''; } else if (e.target.id === 'nw' && v) { S.s2.neww.push(v); save(); e.target.value = ''; nwDraw(); SFX.play('snap'); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); $$('.modal,.sheetmenu').forEach(m => m.remove()); $('#drawer').classList.remove('open'); } if (e.key === 'Enter' && $('#pin')) pinOk(); if (e.key === 'Enter') { const v = e.target.value && e.target.value.trim(); if (e.target.id === 'gn') { if (v) gnAdd(); } else if (e.target.id === 'dw') drawCheck(); else if (e.target.id === 'mw' && v) { v.split(/[,;]+/).forEach(x => x.trim() && memAdd(x.trim())); e.target.value = ''; } else if (e.target.id === 'nw' && v) { S.s2.neww.push(v); save(); e.target.value = ''; nwDraw(); SFX.play('snap'); } } });
 window.addEventListener('pagehide', () => { save(); });
 
 // ---------------- boot ----------------

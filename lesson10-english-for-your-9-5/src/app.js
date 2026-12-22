@@ -545,7 +545,7 @@ const hitWords = txt => { let h = esc(txt); const used = new Set(); D.targets.fo
 const usedWords = t => [...hitWords(t || '')[1]];
 async function s3rec() {
   SFX.init(); const b = $('#s3rec'); if (REC.active) { recStop(); return; } clearInterval(tmr); quiet(); const boost = S.view === 'game', max = boost ? 60 : 90;
-  const label = boost ? 'Office Shuffle' : `Talk Time · Q${S.s3.q + 1}`;
+  const label = boost ? ('Office Shuffle' + (GC && GC.who ? ' · ' + GC.who.join(' + ') : '')) : `Talk Time · Q${S.s3.q + 1}`;
   const ok = await recStart(label + (team() ? ' · ' + cur().n : ''), $('#wave'), (txt, na) => { const tr = $('#trans'); if (!tr) return; if (na) { tr.innerHTML = '<span class="ph">Live text works in Chrome and Edge. Your voice is still recorded.</span>'; return; }
     const [h, used] = hitWords(txt); tr.innerHTML = h || '<span class="ph">Listening…</span>'; $$('#tw span').forEach(s => s.classList.toggle('got', used.has(s.dataset.w))); },
   it => { clearInterval(tmr); if (!b.isConnected) return; b.classList.remove('on'); S.view === 'game' ? shufPanel(it) : scorePanel(it); });
@@ -585,12 +585,23 @@ function gView() {
   soft(); SFX.setAmb('boost'); const c = S.g.c; GC = c || null; GP = null;
   $('#main').innerHTML = `<section class="s3 slim shuf">${banner('bg_openoffice', 'Office Shuffle', 'Get three cards. Act the scene for 45 seconds. No script!', 'خذ ثلاث بطاقات ومثّل المشهد 45 ثانية بلا نص.')}
     <div class="gcards" id="gcards">${c ? gCards(c) : [ICS('groups', ''), IMG('w_id_card'), ICS('cards', '')].map((x, k) => `<div class="gc back">${x}<b>${['Who and where', 'Use this', 'The problem'][k]}</b></div>`).join('')}</div>
+    ${gNames(!c)}
     <div class="actions gact"><button class="cbtn big t" data-a="shuf">${c ? 'New cards' : 'Shuffle →'}</button>${c ? `<button class="cbtn g" data-a="gThink">Think 20 s <b id="gth"></b></button>` : ''}</div>
-    ${c ? `<div class="panel recp" id="recp">${team() ? `<span class="who3">${esc(cur().n)}</span>` : ''}<div class="rh"><b>${team() ? 'Act the scene together.' : 'Play both people, or call a friend.'}</b></div>${recCore()}</div>` : ''}</section>`;
+    ${c ? `<div class="panel recp" id="recp">${team() ? `<span class="who3">${esc(cur().n)}</span>` : ''}<div class="rh"><b>${c.who ? `${bd(c.who[0])} and ${c.who[1] ? bd(c.who[1]) : 'a friend'}, act the scene!` : team() ? 'Act the scene together.' : 'Play both people, or call a friend.'}</b></div>${recCore()}</div>` : ''}</section>`;
   CUR = { repeat: () => { if (GC) seq(['tw_' + pad2(GC.t)]); }, skip: () => { SFX.play('skip'); shuf(); } };
 }
-function gCards(c) { const [bg, wh] = D.places[c.p], T = D.twists[c.t]; const q = [bg, [[c.a, 'stand'], [c.b, 'happy']], []]; return `<div class="gc"><small>Who and where</small>${qScene([0, 0, 0, 0, q])}<b>${D.names[c.a][0]} and ${D.names[c.b][0]}, ${wh}</b></div><div class="gc"><small>Use this word</small><div class="gob">${WI(c.o)}</div><b>${W[c.o].w}</b><button class="ib2" data-a="wsay" data-k="${c.o}">${ICON.speak}</button></div><div class="gc prb"><small>The problem</small><h3>${esc(T[0])}</h3><button class="exl" data-a="gLine">${ICON.speak}<span>${esc(T[1])}</span></button><em>Say this line in your scene.</em></div>`; }
-function shuf() { soft(); const P = shuffle(Object.keys(D.names)); S.g.c = { a: P[0], b: P[1], p: Math.floor(Math.random() * D.places.length), o: rnd(D.words).k, t: Math.floor(Math.random() * D.twists.length) }; save(); SFX.play('paper'); $$('.gc').forEach((g, k) => setTimeout(() => g.classList.add('turn'), k * 90)); advT = setTimeout(() => { gView(); SFX.play('reveal'); if (S.g.c.t === 4) SFX.play('phone'); }, 480); }
+function gCards(c) { const [bg, wh] = D.places[c.p], T = D.twists[c.t]; const q = [bg, [[c.a, 'stand'], [c.b, 'happy']], []]; return `<div class="gc"><small>Who and where</small>${qScene([0, 0, 0, 0, q])}${c.who ? `<div class="gwho">${[c.a, c.b].map((x, k) => `<span><b class="gpn">${c.who[k] ? bd(c.who[k]) : 'A friend'}</b><small>is ${D.names[x][0]}</small></span>`).join('')}</div><em>${wh[0].toUpperCase() + wh.slice(1)}</em>` : `<b>${D.names[c.a][0]} and ${D.names[c.b][0]}, ${wh}</b>`}</div><div class="gc"><small>Use this word</small><div class="gob">${WI(c.o)}</div><b>${W[c.o].w}</b><button class="ib2" data-a="wsay" data-k="${c.o}">${ICON.speak}</button></div><div class="gc prb"><small>The problem</small><h3>${esc(T[0])}</h3><button class="exl" data-a="gLine">${ICON.speak}<span>${esc(T[1])}</span></button><em>Say this line in your scene.</em></div>`; }
+// class names: everyone gets a turn before anyone plays again. Names stay on this device.
+const bd = n => `<bdi>${esc(n)}</bdi>`, gN = () => S.g.names || (S.g.names = []);
+function gDraw(n, not = []) { const out = []; while (out.length < n) { let bag = (S.g.bag || []).filter(x => gN().includes(x) && !out.includes(x) && !not.includes(x)); if (!bag.length) { bag = shuffle(gN().filter(x => !out.includes(x) && !not.includes(x))); if (!bag.length) break; S.g.bag = [...bag, ...gN().filter(x => !bag.includes(x))]; } out.push(bag[0]); S.g.bag = S.g.bag.filter(x => x !== bag[0]); } return out; }
+function gNames(open) { const L = gN(), B = S.g.bag || []; return `<details class="panel gnm" id="gnm" ${open ? 'open' : ''}><summary>${ICS('groups', '')}<b>Student names</b><span id="gnc">${L.length || ''}</span></summary><div class="wrow"><input class="dw" id="gn" maxlength="600" placeholder="Write a name, press Enter" autocomplete="off" spellcheck="false"><button class="cbtn t" data-a="gnAdd">Add</button></div><div class="mchips" id="gnl">${L.map((n, i) => `<button data-a="gnx" data-i="${i}" class="${B.length && !B.includes(n) ? 'pl' : ''}" title="Remove">${bd(n)} ×</button>`).join('')}</div></details>`; }
+function gnRedraw() { const d = $('#gnm'); if (d) d.outerHTML = gNames(true); }
+function gnAdd() { const e = $('#gn'), L = gN(); if (!e) return; e.value.split(/[,،;؛\n]+/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 28)).filter(Boolean).forEach(n => { if (L.length < 80 && !L.some(x => x.toLowerCase() === n.toLowerCase())) { L.push(n); if (S.g.bag && S.g.bag.length) S.g.bag.splice(Math.floor(Math.random() * (S.g.bag.length + 1)), 0, n); } }); save(); SFX.play('snap'); gnRedraw(); $('#gn').focus(); }
+function gnDel(i) { const n = gN().splice(i, 1)[0], c = S.g.c; S.g.bag = (S.g.bag || []).filter(x => x !== n); SFX.play('tap');
+  if (c && c.who && c.who.includes(n) && !REC.active && !GP) { const k = c.who.indexOf(n), r = gDraw(1, c.who); if (r.length) c.who[k] = r[0]; else c.who.splice(k, 1); if (!c.who.length) delete c.who; save(); gView(); const d = $('#gnm'); if (d) d.open = true; return; } save(); gnRedraw(); }
+// the names roll for a moment, then stop on the two players
+function gRoll() { const L = gN(), els = $$('.gpn'), end = els.map(e => e.innerHTML); if (L.length < 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return; let k = 0; const iv = setInterval(() => { if (!els[0].isConnected) { clearInterval(iv); return; } if (++k > 9) { clearInterval(iv); els.forEach((e, i) => { e.innerHTML = end[i]; e.classList.add('hit'); }); SFX.play('reveal'); return; } els.forEach(e => e.innerHTML = bd(rnd(L))); if (k % 2) SFX.play('tick'); }, 90); }
+function shuf() { soft(); const P = shuffle(Object.keys(D.names)); S.g.c = { a: P[0], b: P[1], p: Math.floor(Math.random() * D.places.length), o: rnd(D.words).k, t: Math.floor(Math.random() * D.twists.length) }; const who = gDraw(2); if (who.length) S.g.c.who = who; save(); SFX.play('paper'); $$('.gc').forEach((g, k) => setTimeout(() => g.classList.add('turn'), k * 90)); advT = setTimeout(() => { gView(); SFX.play('reveal'); if (S.g.c.who) gRoll(); if (S.g.c.t === 4) SFX.play('phone'); }, 480); }
 function gThink() { clearInterval(tmr); if (REC.active) return; let n = 20; vo('b_11'); tmr = setInterval(() => { n--; const e = $('#gth'); if (!e) { clearInterval(tmr); return; } e.textContent = n; if (n <= 3 && n) SFX.play('tick'); if (n <= 0) { clearInterval(tmr); e.textContent = ''; SFX.play('timeup'); vo('b_08'); } }, 1000); }
 function shufPanel(it) {
   const T = D.twists[GC.t][1], tx = it && it.text || '', w = tx ? hasW(tx, GC.o) : false, h = tx ? lcsMatch(toks(T), toks(tx)).filter(Boolean).length / toks(T).length >= .7 : false, tp = it ? Math.min(4, Math.floor(it.dur / 10)) : 0; GP = { w, h, tp, rate: 0, tx: !!tx };
@@ -846,7 +857,7 @@ document.addEventListener('click', e => {
     case 'recsClose': $('#drawer').classList.remove('open'); break;
     case 'recDel': recDel(t.dataset.id); break;
     case 'restart': modal(`${CHR('yousif', 'worried', 'mchr')}<h3>Start again?</h3><p>All points will be cleared. Your recordings stay.</p><div class="mrow"><button class="cbtn g" data-a="mclose">Cancel</button><button class="cbtn" data-a="doRestart">Start again</button></div>`); break;
-    case 'doRestart': { const m = S.mode, names = S.players.map(p => p.n), acc = S.accent, arr = S.ar; S = blank(); S.mode = m; S.accent = acc; S.ar = arr; S.players = names.map(n => ({ n, p: 0 })); save(); $$('.modal').forEach(x => x.remove()); go('home'); break; }
+    case 'doRestart': { const m = S.mode, names = S.players.map(p => p.n), acc = S.accent, arr = S.ar, gn = S.g.names || []; S = blank(); S.g.names = gn; S.mode = m; S.accent = acc; S.ar = arr; S.players = names.map(n => ({ n, p: 0 })); save(); $$('.modal').forEach(x => x.remove()); go('home'); break; }
     case 'mclose': $$('.modal').forEach(m => m.remove()); break;
     case 'menu': { $$('.sheetmenu').forEach(m => m.remove()); const m = document.createElement('div'); m.className = 'sheetmenu';
       m.innerHTML = `<div class="row">Clue voice <div class="grp"><button data-a="acc" data-v="US">US</button><button data-a="acc" data-v="UK">UK</button></div></div>
@@ -936,6 +947,8 @@ document.addEventListener('click', e => {
     case 'qSay': qSay(); break;
     case 'shuf': shuf(); break;
     case 'gThink': gThink(); break;
+    case 'gnAdd': gnAdd(); break;
+    case 'gnx': gnDel(+t.dataset.i); break;
     case 'gLine': seq(['tw_' + pad2(GC.t)]); break;
     case 'gyn': { const b = GP[t.dataset.k] = !GP[t.dataset.k]; t.classList.toggle('on', b); t.textContent = b ? '✓ Yes' : 'Yes'; SFX.play('tap'); break; }
     case 'dlres': { const lines = [`English For Your 9-5: results (${new Date().toLocaleDateString()})`, '', ...S.players.map(p => `${p.n}: ${p.p} points`), `Job title: ${D.titles[jobAt(total())][1]}`, '', `Your Desk: ${S.pts.s1}`, `   Word sets passed: ${S.s1.stars.filter(Boolean).length} of 4`, `   Words remembered from the video: ${gotAll().length} of 33`, `Office Day: ${S.pts.s2} (${s2N()} of 16 talks)`, `Talk Time: ${S.pts.s3} (${s3N()} of 19 questions)`, `Office Shuffle: ${S.pts.g}`, `Best streak: ${S.best}`, '', 'My new words: ' + (S.s2.neww.join(', ') || '-'), '', 'My long sentences:', ...Object.values(S.s1.built).map(x => ' - ' + x)];
@@ -946,6 +959,8 @@ document.addEventListener('click', e => {
 const peek = on => { const b = $('#peek'); if (b) b.innerHTML = on ? `<b>${W[X.k].w}</b>` : `${ICON.lock} Artist: hold to see the word`; };
 document.addEventListener('pointerdown', e => { if (e.target.closest('#peek')) { e.preventDefault(); peek(true); } });
 ['pointerup', 'pointercancel'].forEach(v => document.addEventListener(v, () => peek(false)));
+// a list pasted from Word, Excel or WhatsApp: one name on each line
+document.addEventListener('paste', e => { if (e.target.id !== 'gn') return; const x = (e.clipboardData || {}).getData && e.clipboardData.getData('text'); if (x && /[\n\t]/.test(x)) { e.preventDefault(); e.target.value = (e.target.value ? e.target.value + ', ' : '') + x.split(/[\r\n\t]+/).filter(y => y.trim()).join(', '); gnAdd(); } });
 document.addEventListener('contextmenu', e => { if (e.target.closest('#peek,#cv')) e.preventDefault(); });
 document.addEventListener('input', e => {
   if (e.target.id === 'sent') { ckDraw(e.target.value); return; }
@@ -953,7 +968,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'vol' || e.target.id === 'vol2') { SFX.setVol(+e.target.value); if (VP.api) VP.api.vol(+e.target.value); syncCtl(); $$('#vol,#vol2').forEach(i => i.value = e.target.value); }
   if (e.target.matches('[data-pi]')) { S.players[+e.target.dataset.pi].n = e.target.value.trim() || ('Team ' + (+e.target.dataset.pi + 1)); save(); scoreBar(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); $$('.modal,.sheetmenu').forEach(m => m.remove()); $('#drawer').classList.remove('open'); } if (e.key === 'Enter' && $('#pin')) pinOk(); if (e.key === 'Enter') { const v = e.target.value && e.target.value.trim(); if (e.target.id === 'dw') drawCheck(); else if (e.target.id === 'mw' && v) { v.split(/[,;]+/).forEach(x => x.trim() && memAdd(x.trim())); e.target.value = ''; } else if (e.target.id === 'nw' && v) { S.s2.neww.push(v); save(); e.target.value = ''; nwDraw(); SFX.play('snap'); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); $$('.modal,.sheetmenu').forEach(m => m.remove()); $('#drawer').classList.remove('open'); } if (e.key === 'Enter' && $('#pin')) pinOk(); if (e.key === 'Enter') { const v = e.target.value && e.target.value.trim(); if (e.target.id === 'gn') { if (v) gnAdd(); } else if (e.target.id === 'dw') drawCheck(); else if (e.target.id === 'mw' && v) { v.split(/[,;]+/).forEach(x => x.trim() && memAdd(x.trim())); e.target.value = ''; } else if (e.target.id === 'nw' && v) { S.s2.neww.push(v); save(); e.target.value = ''; nwDraw(); SFX.play('snap'); } } });
 window.addEventListener('pagehide', () => { save(); });
 
 // ---------------- boot ----------------
