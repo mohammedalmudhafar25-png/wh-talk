@@ -1,0 +1,98 @@
+# Lesson 10 · English For Your 9-5 — A1–A2. Dialogues, word lists, tasks and questions come from Mohammed's own lesson files.
+from words import L, VID_A, SENT_A, VID_B
+SETS = [('write','Write','اكتب','bg_desk_3d'),('fix','Fix and join','ثبّت واربط','bg_desk_3d'),('paper','Paper and files','الأوراق والملفات','bg_desk_3d'),('room','Around the office','في أرجاء المكتب','bg_openoffice')]
+CLIPS = [(41.7,65.0),(97.4,118.9),(399.2,415.0),(487.5,512.6),(579.8,602.8),(612.2,641.3),(705.8,721.3),(805.7,830.5),(918.6,947.2),(1062.9,1087.8),(1117.6,1141.0),(1180.8,1201.0),(1261.7,1283.9),(1458.9,1492.2),(1517.6,1547.4),(1606.2,1639.4)]
+YT = {'A':'DJyo3TIrZmE','B':'vxXu3NytaLI','D':'fm6PtyM4qMw'}
+# title, arabic, bg, (A who, pose, line), (B who, pose, line), wrong replies, natural version, natural A (or ''), (add-a-sentence question, two ideas), video question, options, answer index
+S = [
+('Intro','التعارف','bg_reception',('noor','talk','Good morning! How are you?'),('rana','happy',"Good morning! I'm fine. And you?"),['Good night! See you tomorrow.','You have 20 days.'],"I'm good, thanks. How about you?",'',('Ask Noor one more question.',['Did you have a good weekend?','Is this your first day here?']),'What does Sarah need help with?',['Printing a document','Buying a coffee','Writing an email'],0),
+("What’s wrong today?",'ما بك اليوم؟','bg_openoffice',('karim','stand',"You look tired. What’s wrong?"),('yousif','worried',"I couldn't sleep last night."),["I'm from Basra.","Yes, I'm the new director."],"I didn't sleep well last night.",'',('Say why, or say what you need.',['I was worried about the report.','I really need a coffee.']),'What is Henry usually like?',['Quiet and sad','Energetic and friendly','Angry and tired'],1),
+('Company rules','قواعد الشركة','bg_hr',('noor','listen','What are the company rules?'),('rana','sit','You must be on time and wear your ID.'),['We have a very big office.','The meeting was very good.'],'You need to be on time and wear your ID.','',('Add one more rule.',['If you are late, call your manager.','Please keep your desk clean.']),'How long is the lunch break?',['Thirty minutes','One hour','Two hours'],2),
+('Meeting room','غرفة الاجتماعات','bg_meeting',('karim','happy',"Good morning! Let's start the meeting."),('rana','talk','Today we talk about the new project.'),['Good night, everyone.','I want tea.'],"Today we're going to talk about the new project.",'',('What happens first?',["First, let's look at the plan.",'Please take notes.']),'When does the company have meetings?',['Tuesdays and Fridays','Mondays and Thursdays','Every day'],0),
+('New project','مشروع جديد','bg_director',('hassan','talk','We have a new project next week.'),('noor','happy','Great! What do I do?'),['Great! I was there last week.',"No, thanks. I'm not hungry."],'Great! What would you like me to do?','',('Ask about the time or the team.',['When do we start?','Who is on the team?']),'How does Lucy feel at first?',["She is angry.","She is not sure. She is new.","She is bored."],1),
+('Agreement','الاتفاق','bg_openoffice',('karim','happy','We finish the report by Friday?'),('yousif','happy','Yes, Friday is okay.'),['Yes, the report is blue.','Friday was a nice day.'],'Yes, Friday works for me.','Can we finish the report by Friday?',('Say how or when you will do it.',['I will send it on Thursday night.','I need your help with the last part.']),"How long is Lucy’s trial period?",['Two weeks','Two months','One year'],1),
+('Working hours','ساعات العمل','bg_hr',('noor','talk','What are the working hours?'),('rana','sit','From 9 a.m. to 5 p.m., Monday to Friday.'),["It's nine o'clock now.",'For five years.'],'We work nine to five, Monday to Friday.','',('Add something about breaks or weekends.',['The lunch break is one hour.','We are closed on weekends.']),'What time does Lucy usually finish work?',['At 5 p.m.','At 6 or 7 p.m.','At 8 or 9 p.m.'],2),
+('Salary increase','زيادة الراتب','bg_director',('yousif','talk','Can we talk about a salary increase?'),('hassan','sit',"Yes, let's check your work first."),["No, I'm fine, thank you.",'Yes, the salary is on the desk.'],"Sure, let's look at your work first.",'',('Say when, or say something kind.',['Come to my office at three.','You did great work this year.']),"How much more money will Lucy get?",['5% more','15% more','50% more'],1),
+('Promotion','الترقية','bg_director',('hassan','happy','Congratulations! You are now team leader.'),('yousif','happy','Thank you! I am happy.'),["I'm sorry to hear that.","Thank you! I'm late."],"Thank you so much! I'm really happy.",'',('Make a promise, or thank someone.',['I will do my best.','I want to thank my team.']),'Which team will Lucy manage?',['The sales team','The project team','The security team'],0),
+('Director','المدير','bg_reception',('rana','talk','This is our new director.'),('noor','happy','Welcome! We are happy you are here.'),['Goodbye! See you next year.',"It's on the second floor."],"Welcome! We're so happy to have you here.",'',('Introduce yourself.',["My name is Noor, and I'm a trainee.",'I hope you enjoy working with us.']),'What does Tony decide to do?',['Leave the company','Try harder','Take a holiday'],1),
+('Sales department','قسم المبيعات','bg_reception',('yousif','worried','Where is the sales department?'),('noor','talk',"It's on the second floor, next to marketing."),["It's at ten o'clock.",'The sales were very good.'],"It's on the second floor, right next to marketing.",'',('Give more help.',['Take the elevator on the left.','I can walk with you.']),'How much time does Bob need?',['Two hours','Two days','Two weeks'],1),
+('Holiday','الإجازة','bg_hr',('noor','listen','How many holiday days do I have?'),('rana','happy','You have 20 days.'),['The holiday was great.','It starts at 9 a.m.'],'You get 20 days a year.','',('Give a tip, or ask a question.',['Tell your manager two weeks before.','When do you want to go?']),'Which day is the holiday?',['Monday','Wednesday','Friday'],0),
+('Report','التقرير','bg_openoffice',('hassan','listen','Is the report ready?'),('karim','listen','Almost. I will finish it tomorrow.'),["No, thanks. I don't eat reports.",'Yes, it was very cold.'],"Almost. I'll have it ready tomorrow.",'',('Say what you are doing now.',["I'm checking the numbers now.","I'll email it to you in the morning."]),'Where will Tony take the report?',['To the meeting room',"To Sarah’s office",'To the post office'],1),
+('Tea break','استراحة الشاي','bg_tea',('rana','happy',"Let's have a tea break."),('yousif','happy','Good idea! I want tea.'),["I'm sorry to hear that.",'Yes, I drank it yesterday.'],"Good idea! I'd love some tea.",'',('Ask for something, or invite someone.',['Do we have any cake?',"Let's invite Noor, too."]),'How long will the tea break last?',['About ten minutes','About one hour','All day'],1),
+('Team leader','قائد الفريق','bg_meeting',('karim','stand','How is the project?'),('noor','stand','Everything is okay.'),["I'm fine, thank you.","It's in the filing cabinet."],'Everything is going well.','',('Give one detail.',['We finished two parts.','We need two more days.']),'Why is Bob late?',['He was asleep.','He went to see a client.','He forgot the meeting.'],1),
+('Trainee','المتدرّب','bg_openoffice',('noor','talk','Can you show me the software?'),('yousif','talk','Yes! I will show you.'),["No, thanks. I'm full.",'Yes, I saw it yesterday.'],'Sure! Let me show you.','',('Teach the first step.',['First, open this page.',"It's easy. Don't worry."]),'What does James study?',['Digital marketing','Medicine','English literature'],0),
+]
+# sentence builder: words, connectors, model. level 1 = one connector; level 2 = compound-complex (two connectors)
+B = [
+(['stapler','papers'],['because'],'I need a stapler because these papers are falling apart.'),
+(['highlighter','notebook'],['when'],'When I study, I use a highlighter to mark new words in my notebook.'),
+(['scissors','tape_dispenser'],['if'],'If you bring the scissors, I will get the tape dispenser.'),
+(['swivel_chair','desk'],['although'],'Although my desk is small, my swivel chair is very comfortable.'),
+(['envelope','label'],['before'],'I put a label on the envelope before I sent it.'),
+(['whiteboard','marker'],['but','because'],'I wanted to write on the whiteboard, but I stopped because the marker was dry.'),
+(['photocopier','papers'],['so','when'],'The photocopier stopped when I was copying the papers, so I called my team leader.'),
+(['monitor','keyboard'],['but','because'],'My monitor is new, but I can’t work because my keyboard is broken.'),
+(['ring_binder','filing_cabinet'],['and','after'],'I closed the ring binder after the meeting finished, and I put it in the filing cabinet.'),
+(['telephone','notepad'],['so','while'],'The telephone rang while I was working, so I wrote the message on my notepad.'),
+]
+CONN = {'join':['and','but','so','or'],'sub':['because','when','if','although','while','before','after']}
+QUESTIONS = [
+('How many words were new to you?','Which new word will you use this week?','noor','About the video',('bg_desk_3d',[('noor','listen')],['hole_punch','ring_binder','fax_machine'])),
+('What are your favorite three expressions?','When can you say them?','yousif','About the video',('bg_talk_3d',[('yousif','happy')],[])),
+('Who is your favorite character, and why?','Are you like this person?','noor','About the video',('bg_openoffice',[('noor','listen')],[])),
+('What do you understand in general? Give a summary in pairs.','What happens at the end?','yousif','About the video',('bg_meeting',[('yousif','talk')],[])),
+('Do you think it is hard to find a job in Iraq?','What helps people find a job?','noor','Your opinion',('bg_reception',[('noor','worried')],['papers','envelope'])),
+('Can you manage your time and improve your productivity?','What wastes your time?','yousif','About you',('bg_home_3d',[('yousif','worried')],['clipboard'])),
+('What time do you usually start work?','What do you do first?','noor','About you',('bg_home_3d',[('noor','stand')],[])),
+('Do you prefer working in the morning or the afternoon? Why?','When do you feel tired?','yousif','About you',('bg_home_3d',[('yousif','stand')],[])),
+('Do you like working alone or with a team? Why?','What was your best team?','noor','About you',('bg_openoffice',[('noor','talk'),('karim','stand'),('hassan','stand')],[])),
+('What makes a good coworker?','Are you a good coworker?','yousif','Your opinion',('bg_openoffice',[('yousif','talk'),('noor','happy')],[])),
+('What skills are important for your job?','Which skill do you want to learn?','noor','About you',('bg_meeting',[('noor','talk')],['computer'])),
+('What do you do when you have too much work?','Who can help you?','yousif','About you',('bg_openoffice',[('yousif','worried')],['papers','ring_binder','folder'])),
+('What do you do when you make a mistake at work?','What did you learn from a mistake?','noor','About you',('bg_director',[('noor','worried'),('hassan','listen')],[])),
+('What makes a workplace comfortable?','What is on your desk?','yousif','Your opinion',('bg_tea',[('yousif','sit')],[])),
+('Do you think teamwork is important? Why?','What makes a team fail?','noor','Your opinion',('bg_meeting',[('noor','happy'),('karim','happy')],[])),
+('How can people solve problems at work?','What was your last problem at work?','yousif','Your opinion',('bg_meeting',[('rana','listen'),('yousif','talk')],[])),
+('Do you prefer working in an office or from home? Why?','What is hard about working from home?','noor','Your opinion',('bg_talk_3d',[('noor','sit')],['computer'])),
+('What makes a good manager?','Would you like to be a manager?','yousif','Your opinion',('bg_director',[('yousif','stand'),('hassan','talk')],[])),
+('How can people stay motivated at work?','What is your goal this month?','noor','Your opinion',('bg_tea',[('noor','happy'),('yousif','happy')],[])),
+]
+MODELS = [
+('AEEW',['About ten words were new to me.','For example, I didn’t know “hole punch”.','I wrote it down and drew a picture.','Now I can remember it easily.']),
+('AARW',['My favorite one is “Don’t mention it.”','I also like “What’s the matter?”','And “Keep up the good work” sounds really kind.','I want to use all three this week.']),
+('AREW',['My favorite character is Lucy.','She is new, but she works really hard.','For example, she stays late to finish her tasks.','I think that’s why she gets a promotion.']),
+('AEEW',['The video is about daily life in a company.','A new worker joins and learns the rules.','Then she works on projects and gets a promotion.','In the end, new trainees arrive.']),
+('AREW',['Yes, I think it can be hard.','Many people finish college every year.','For example, one job can get hundreds of applications.','But English and computer skills can really help.']),
+('AEEW',['Yes, I try to.','I write a short list every morning.','For example, I do the hardest task first.','It helps me finish more work.']),
+('AEEW',['I usually start at eight o’clock.','I wake up at seven.','Then I have breakfast and go to work.','On Fridays, I sleep a little more.']),
+('AREW',['I prefer the morning.','My mind is fresh then.','For example, I can write a report faster.','In the afternoon, I feel a bit slow.']),
+('AREW',['I like working with a team.','We can share ideas and help each other.','But when I write, I prefer to be alone.','So it depends on the task.']),
+('AREW',['A good coworker is honest and helpful.','They listen to you.','For example, they help when you have too much work.','And they never blame others.']),
+('AAEW',['Communication is very important for me.','I also need time management.','For example, I have to explain things in a simple way.','Computer skills help a lot, too.']),
+('AEER',['First, I take a deep breath.','Then I put the tasks in order.','If I still can’t finish, I ask for help.','It’s better than doing everything badly.']),
+('AEEW',['I tell my manager right away.','I say sorry and fix it.','Then I think about why it happened.','So I don’t make it again.']),
+('AAEW',['Kind people make it comfortable.','A clean desk and good light help, too.','For example, a quiet corner helps me focus.','And a tea break is always nice.']),
+('AREW',['Yes, I think it’s very important.','Nobody knows everything.','For example, one person designs and another one checks.','Together, the work gets better.']),
+('AEEW',['They should talk calmly first.','Then everyone can share an idea.','After that, they choose the best one.','If it’s serious, they ask the manager.']),
+('ARRW',['Honestly, I prefer the office.','At home, I get distracted easily.','In the office, I can ask my coworkers.','But working from home saves time.']),
+('AREW',['A good manager is fair and clear.','They listen before they decide.','For example, they say “good job” when you do well.','That makes people want to try harder.']),
+('AREW',['Small goals help a lot.','Every finished task feels like a win.','For example, I reward myself with a coffee.','Good coworkers keep me motivated, too.']),
+]
+CHALLENGES = [('Use the word “work” three times.','work.*work.*work'),('Give a real example from your life.',None),('Speak for 45 seconds without stopping.',45),('Use three office words.',3),('Start with “Honestly…”.','honestly'),
+('Use “but” or “although”.','but|although'),('Use “because” in your answer.','because'),('Finish with a question for your listener.',None),('Use “usually”, “always” or “never”.','usually|always|never'),('Name one thing from your desk.','desk|computer|pen|pencil|notebook|papers?|folder|keyboard|monitor|phone|telephone|stapler|marker|notepad|calculator')]
+LADDER = [('A','Answer','Say your answer or opinion.'),('R','Reason','Say why.'),('E','Example','Give an example or a detail.'),('W','Wrap-up','Finish your idea.')]
+PHRASES = {'A':['Honestly, I’d say…','In my opinion…','I totally agree.','I’m not so sure about that.'],'R':['The main reason is…','That’s because…','The thing is…'],'E':['For example…','Let me give you an example.','In my case…'],'W':['So, all in all…','That’s why I think…','At the end of the day…'],'T':['That’s a good question.','Let me think for a second…','Well, it depends.']}
+TARGETS = ['work','team','manager','coworker','office','project','report','meeting','skill','time','help','task']
+PTIPS = {
+'work':'WERK. Say “er”, not “or”.','coworker':'KOH-wer-ker. Stress the first part.','coworkers':'KOH-wer-kerz. Stress the first part.','manager':'MAN-i-jer. Stress the first part.','project':'PRAH-jekt. P, not B.','report':'ri-PORT. P, not B. Stress the second part.',
+'schedule':'SKEH-jool (US). In the UK: SHED-yool.','salary':'SAL-uh-ree. Stress the first part.','company':'KUM-puh-nee. P, not B.','colleague':'KAH-leeg. The end is silent: no “yoo”.','comfortable':'KUMF-ter-bul. Three parts only.','stationery':'STAY-shuh-neh-ree.',
+'department':'di-PART-ment. P, not B.','promotion':'pruh-MOH-shun. Stress “MOH”.','important':'im-POR-tunt. Stress “POR”.','productivity':'proh-duk-TIV-i-tee. V: top teeth on your bottom lip.','motivated':'MOH-tuh-vay-tid. Stress the first part.','interview':'IN-ter-vyoo. V, not F.',
+'computer':'kum-PYOO-ter. P, not B.','photocopier':'FOH-toh-kah-pee-er. Stress the first part.','envelope':'EN-vuh-lohp. V, not F.','scissors':'SIZ-erz. The “c” is silent.','think':'THINK. Tongue between your teeth, not “sink”.','because':'bi-KUZ. Stress the second part.','example':'ig-ZAM-pul. Stress the middle.','experience':'ik-SPEER-ee-ens. Stress “SPEER”.','people':'PEE-pul. P, not B, two times.','opinion':'uh-PIN-yun. Stress the middle.','usually':'YOO-zhoo-uh-lee.','months':'MUNTHS. Tongue between your teeth, then “s”.'}
+del PTIPS['stationery']
+PTIPS.update({'couldnt':'KOOD-unt. The “l” is silent.','night':'NYT. The “gh” is silent.','meeting':'MEE-ting. A long “ee”.','director':'duh-REK-ter. Stress the middle.','congratulations':'kun-grach-uh-LAY-shunz. Stress “LAY”.','increase':'IN-krees. Stress the first part here.','software':'SAWFT-wair. Stress the first part.','marketing':'MAR-kuh-ting. Stress the first part.','tomorrow':'tuh-MAH-roh. Stress the middle.','almost':'AWL-mohst.','holiday':'HAH-luh-day. Stress the first part.','sales':'SAYLZ. The end sounds like “z”.','hours':'OW-erz. The “h” is silent.','friday':'FRY-day.','welcome':'WEL-kum. Stress the first part.','leader':'LEE-der. A long “ee”.','twenty':'TWEN-tee.','working':'WER-king. Say “er”, not “or”.','finish':'FIN-ish. A short “i”.'})
+# Office Shuffle: situation, useful line
+TWISTS = [('The boss is angry.',"I'm really sorry about that."),('You have only five minutes.','Can we make this quick?'),('One of you forgot the ID card.','I left my ID at home.'),('The photocopier is broken.',"It's not working again."),('One phone keeps ringing.','Sorry, I need to take this.'),('One of you is very tired.','I could really use a coffee.'),('One of you wants more money.','Can we talk about my salary?'),('The report is lost.','Did you see my report?'),("It is somebody’s last day.","We're going to miss you."),('There is only one piece of cake.',"Let's share it."),('There is a new director.','Have you met the new director?'),('You must finish by Friday.','Friday works for me.')]
+PLACES = [('bg_reception','at the reception'),('bg_openoffice','in the office'),('bg_hr','in the HR office'),('bg_meeting','in the meeting room'),('bg_director',"in the director’s office"),('bg_tea','in the tea room')]
+TITLES = [(0,'Trainee'),(60,'Assistant'),(180,'Specialist'),(340,'Team Leader'),(550,'Manager'),(800,'Director')]
+NAMES = {'rana':['Rana','HR manager'],'yousif':['Yousif','New worker'],'karim':['Karim','Team leader'],'hassan':['Hassan','Director'],'noor':['Noor','Trainee']}
+assert len(S)==16 and len(QUESTIONS)==19==len(MODELS) and len(CLIPS)==16

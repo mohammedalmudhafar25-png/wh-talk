@@ -1,0 +1,47 @@
+# key, word, group, US/UK note, "You use it to…" clue, Arabic, sheet, index in sheet
+L = [
+('rubber_stamp','rubber stamp','fix','', 'You use it to print the same mark on many papers.','ختم مطاطي'),
+('stapler','stapler','fix','', 'You use it to join papers with small metal pins.','دبّاسة'),
+('eraser','eraser','write','UK: rubber', 'You use it to remove pencil marks.','ممحاة'),
+('drawing_pins','drawing pins','fix','US: thumbtacks', 'They are short and flat. You use them to put a paper on a board.','دبابيس رسم مسطّحة'),
+('pushpins','pushpins','fix','', 'They have a tall plastic top. You use them to put notes on a board.','دبابيس لوحة'),
+('paper_clips','paper clips','fix','', 'You use them to hold a few papers together without making holes.','مشابك ورق'),
+('scissors','scissors','fix','', 'You use them to cut paper.','مقص'),
+('sticky_notes','sticky notes','paper','', 'You write a short message on one and stick it on your desk.','أوراق ملاحظات لاصقة'),
+('papers','papers','paper','', 'You print documents and write reports on them.','أوراق'),
+('notebook','notebook','write','', 'It has many pages. You write your lessons and ideas in it.','دفتر'),
+('envelope','envelope','paper','', 'You put a letter in it before you send it.','ظرف'),
+('clipboard','clipboard','paper','', 'It is a hard board. It holds your paper when you write standing up.','لوح كتابة بمشبك'),
+('highlighter','highlighter','write','', 'You use it to color the important words in a text.','قلم تظليل'),
+('fountain_pen','fountain pen','write','', 'It is an elegant pen. You fill it with ink.','قلم حبر سائل'),
+('pencil','pencil','write','', 'You write with it, and you can erase your writing later.','قلم رصاص'),
+('marker','marker','write','', 'It is a thick pen. You write big words with it.','قلم ماركر'),
+('ballpoint_pen','ballpoint pen','write','', 'It is the most common pen. You sign papers with it.','قلم جاف'),
+('bulldog_clip','bulldog clip','fix','US: binder clip', 'It is a strong clip. You use it to hold many papers together.','مشبك ورق كبير'),
+('monitor','monitor','room','', 'It is the screen of your computer.','شاشة'),
+('computer','computer','room','', 'You use it to send emails and write reports.','حاسوب'),
+('keyboard','keyboard','room','', 'You type words and numbers on it.','لوحة مفاتيح'),
+('folder','folder','paper','', 'You keep a few papers about the same topic in it.','ملف / حافظة أوراق'),
+('fax_machine','fax machine','room','', 'It is an old machine. It sends papers through the phone line.','جهاز فاكس'),
+('tape_dispenser','tape dispenser','fix','', 'It holds the tape and helps you cut it.','حامل شريط لاصق'),
+('pencil_sharpener','pencil sharpener','write','', 'You use it when your pencil is not sharp.','مبراة'),
+('label','label','paper','', 'You put it on a box to show the name or the price.','ملصق / بطاقة تعريف'),
+('calculator','calculator','paper','', 'You use it to add numbers quickly.','آلة حاسبة'),
+('glue_stick','glue stick','fix','', 'You use it to stick one paper to another.','صمغ (إصبع)'),
+('filing_cabinet','filing cabinet','paper','', 'It has big drawers. You keep all the company files in it.','خزانة ملفات'),
+('telephone','telephone','room','', 'It rings, and you answer it.','هاتف'),
+('swivel_chair','swivel chair','room','', 'You sit on it, and it can turn around.','كرسي دوّار'),
+('desk','desk','room','', 'You sit at it and work.','مكتب'),
+('wastebasket','wastebasket','room','UK: bin', 'You throw old papers in it.','سلة مهملات'),
+('hole_punch','hole punch','fix','', 'You use it to make holes in papers.','ثقّابة ورق'),
+('water_cooler','water cooler','room','', 'You fill your glass with cold water from it.','برّاد ماء'),
+('ring_binder','ring binder','paper','', 'It has metal rings inside. It keeps papers with holes.','ملف بحلقات'),
+('whiteboard','whiteboard','write','', 'You write on it in a meeting, so everyone can see.','سبورة بيضاء'),
+('photocopier','photocopier','room','', 'You use it to make copies of a document.','آلة تصوير مستندات'),
+('notepad','notepad','write','', 'You write quick notes on it and tear off the page.','مفكّرة'),
+]
+VID_A = ['envelope','stapler','hole_punch','water_cooler','ring_binder','whiteboard','filing_cabinet','photocopier','notepad','highlighter']
+SENT_A = {'envelope':'We need some more envelopes.','stapler':'I’ve got a new stapler.','hole_punch':'Can I borrow your hole punch?','water_cooler':'I fill my glass at the water cooler.','ring_binder':'We keep the paperwork in a ring binder.','whiteboard':'Is there a whiteboard in your office?','filing_cabinet':'We need a bigger filing cabinet.','photocopier':'Can I use this photocopier?','notepad':'Where is my notepad?','highlighter':'This highlighter is yellow.'}
+VID_B = [w[0] for w in L[:33]]
+if __name__=='__main__':
+    from collections import Counter; print(len(L),Counter(w[2] for w in L))
