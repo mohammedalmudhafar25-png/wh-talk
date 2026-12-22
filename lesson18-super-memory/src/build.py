@@ -1,9 +1,11 @@
 import re, json, os, sys, base64, shutil, html
-sys.path.insert(0, '/home/claude/sm/build')
+sys.path.insert(0, '/home/claude/l18/build')
 from text import P
 from gloss import G
-from content import SCENES, AMB, FACTS, ROUNDS, TIPS, FRAMES, TARGETS, WARMUP, TALK
-B = '/home/claude/sm/build'; RAW = '/home/claude/sm/raw'; AUD = '/home/claude/sm/audio'
+from content import SCENES, FACTS, ROUNDS, TIPS, FRAMES, TARGETS
+import content18 as C
+from models import MODELS
+B = '/home/claude/l18/build'; RAW = '/home/claude/l18/raw'; AUD = '/home/claude/l18/audio'
 MIME = {'.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg'}
 WRX = r"[A-Za-z0-9\u2019'/\-\.]+"
 def words(s): return [m for m in re.finditer(WRX, s) if re.search(r"[A-Za-z0-9]", m.group())]
@@ -60,13 +62,13 @@ def data(mode, outdir):
         if pid.startswith('alex'): continue
         base, ss = 0, []
         for si, s in enumerate(sents):
-            h, n = sent_html(s, base, pid, si); ss.append({'html': h, 'len': len(s)}); base += n
+            h, n = sent_html(s, base, pid, si); ss.append({'html': h.replace("'", '\u2019'), 'len': len(s)}); base += n
         for acc in ('US', 'UK'):
             assert len(al[f'{pid}_{acc}']['words']) == base, (pid, acc, len(al[f'{pid}_{acc}']['words']), base)
         paras[pid] = {'sents': ss, 'scene': list(SCENES[pid]), 'al': {acc: {'words': [{'t0': w['t0'], 't1': w['t1']} for w in al[f'{pid}_{acc}']['words']], 'sents': al[f'{pid}_{acc}']['sents']} for acc in ('US', 'UK')}}
     imgs = sorted(f for f in os.listdir(RAW) if f.endswith(('.webp', '.jpg')))
     files = [(f'{RAW}/{f}', f) for f in imgs] + [('/home/claude/wh-talk/tools/myalm-logo.png', 'logo.png')]
-    fonts = [('/home/claude/fonts/Fredoka.woff2', 'Fredoka.woff2'), ('/home/claude/fonts/Nunito.woff2', 'Nunito.woff2')]
+    fonts = [('/home/claude/fonts/' + f, f) for f in ('Lora.woff2', 'LoraIt.woff2', 'DMSans.woff2')]
     auds = sorted(os.listdir(AUD))
     assets, audio = {}, {}
     def put(src, name, d, sub):
@@ -75,18 +77,21 @@ def data(mode, outdir):
             os.makedirs(f'{outdir}/{sub}', exist_ok=True); shutil.copy(src, f'{outdir}/{sub}/{name}'); d[name] = f'{sub}/{name}'
     for src, n in files + fonts: put(src, n, assets, 'assets')
     for n in auds: put(f'{AUD}/{n}', n, audio, 'audio')
-    D = {'assets': assets, 'audio': audio, 'paras': paras, 'amb': AMB, 'rounds': ROUNDS, 'tips': TIPS, 'frames': FRAMES, 'targets': TARGETS, 'warmup': WARMUP, 'talk': TALK,
-         'gloss': {k: [v[0], v[1], v[2]] for k, v in G.items()}}
+    tags = 'AREW'; curl = lambda x: x.replace("'", '\u2019')
+    D = {'assets': assets, 'audio': audio, 'paras': paras, 'rounds': ROUNDS, 'tips': TIPS, 'frames': FRAMES, 'targets': TARGETS,
+         'questions': C.QUESTIONS, 'challenges': C.CHALLENGES, 'ladder': C.LADDER, 'phrases': C.PHRASES, 'ptips': C.PTIPS, 'taskvo': C.TASKVO, 'flash': C.FLASH,
+         'models': [[(tags[n], curl(x)) for n, x in enumerate(m)] for m in MODELS], 'gloss': {k: [v[0], v[1], v[2], C.AR[k]] for k, v in G.items()}}
     return D
 
 def build(mode, out_html, outdir=None):
     D = data(mode, outdir)
     css = open(f'{B}/app.css').read()
-    ff = ''.join(f"@font-face{{font-family:'{fam}';src:url('{D['assets'][fn]}') format('woff2');font-weight:{w};font-display:swap}}\n" for fam, fn, w in [('Fredoka', 'Fredoka.woff2', '300 700'), ('Nunito', 'Nunito.woff2', '200 1000')])
+    ff = ''.join(f"@font-face{{font-family:'{fam}';src:url('{D['assets'][fn]}') format('woff2');font-weight:{w};font-display:swap}}\n" for fam, fn, w in [('Lora', 'Lora.woff2', '400 700'), ('DM Sans', 'DMSans.woff2', '100 1000')])
+    ff += f"@font-face{{font-family:'Lora';font-style:italic;src:url('{D['assets']['LoraIt.woff2']}') format('woff2');font-weight:400 700;font-display:swap}}\n"
     page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lesson 18 · Super Memory · MYALM Education</title>
-<meta name="theme-color" content="#1E2A5A">
+<meta name="theme-color" content="#F7F3EA">
 <style>{ff}{css}</style></head>
 <body>
 <script>window.DATA={json.dumps(D, ensure_ascii=False)};</script>

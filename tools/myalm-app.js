@@ -83,7 +83,7 @@
       start: function () {
         var me = this; if (me.state === 'recording') return;
         me.state = 'recording'; me._emit('start');
-        tip('🎙 Your phone recorder opens now — record, then tap ✓ / Done.', 'سيفتح مسجّل الهاتف: سجّل صوتك ثم اضغط ✓ أو تم');
+        tip('Your phone recorder opens now — record, then tap ✓ / Done.', 'سيفتح مسجّل الهاتف: سجّل صوتك ثم اضغط ✓ أو تم');
         me._p = pickAudio(function () {
           tip('No recording yet — tap the record / mic button again to open the recorder.', 'ما تم التسجيل بعد — اضغط زر التسجيل مرة ثانية');
         }).then(function (f) {
@@ -167,7 +167,7 @@
   }
   function openInstall() {
     if (deferred) { var d = deferred; deferred = null; d.prompt(); (d.userChoice || Promise.resolve()).then(function (r) { if (r && r.outcome === 'accepted') hideFab(); }); return; }
-    var s = sheet('<h3>📲 Save this lesson as an app</h3><p>One time only. Then it opens like an app, works <b>offline</b>, records your voice, checks your speaking and keeps your progress.</p>' + steps()
+    var s = sheet('<h3>' + ICON.replace('<svg ', '<svg width="22" height="22" style="vertical-align:-4px" ') + ' Save this lesson as an app</h3><p>One time only. Then it opens like an app, works <b>offline</b>, records your voice, checks your speaking and keeps your progress.</p>' + steps()
       + (pct >= 0 && pct < 100 ? '<div class="note">Downloading for offline use: <b>' + pct + '%</b> — keep this page open until it says “Ready offline”.</div>' : '')
       + (offlineReady ? '<div class="note">✓ Ready offline on this phone. <span class="myalm-ar">✓ جاهز بدون إنترنت على هذا الجهاز</span></div>' : '')
       + '<div class="row"><button class="no" data-close>OK</button></div>');
@@ -175,14 +175,14 @@
   }
   function openGetApp() {
     var link = WEB ? '<a class="btn go" href="' + WEB + '" target="_blank" rel="noopener">Open the app link</a>' : '';
-    sheet('<h3>📲 Get the full app (free)</h3>'
+    sheet('<h3>' + ICON.replace('<svg ', '<svg width="22" height="22" style="vertical-align:-4px" ') + ' Get the full app (free)</h3>'
       + '<p>You opened the <b>file copy</b>. Phones only lend a file from WhatsApp for a short time, so it can stop opening later (“page can’t be reached”), and the microphone check is blocked.</p>'
       + '<p class="myalm-ar">إنت فاتح نسخة الملف. الواتساب يسمح بفتح الملف لفترة قصيرة، فممكن بعدين يطلع «لا يمكن الوصول للصفحة»، والميكروفون ما يشتغل بالكامل.</p>'
       + '<p><b>Best:</b> open the app link once and install it — it then works forever, even offline.</p>'
       + '<p class="myalm-ar"><b>الأفضل:</b> افتح رابط التطبيق مرة وحدة وثبّته — بعدها يشتغل دائماً حتى بدون إنترنت.</p>'
       + (WEB ? '' : '<div class="note">Ask your teacher for the app link. <span class="myalm-ar">اطلب رابط التطبيق من الأستاذ</span></div>')
-      + (INAPP_REC ? '<div class="note">🎙 To record your voice inside the lesson, open the app link above in Chrome or Safari and allow the microphone.<span class="myalm-ar">لتسجيل صوتك داخل الدرس افتح رابط التطبيق في Chrome أو Safari واسمح باستخدام الميكروفون</span></div>' : ''
-      + '<div class="note">In this file copy, 🎙 recording still works: your phone’s recorder opens, you record, then tap ✓.<span class="myalm-ar">بهذي النسخة التسجيل يشتغل عن طريق مسجّل الهاتف: سجّل ثم اضغط ✓</span></div>')
+      + (INAPP_REC ? '<div class="note">To record your voice inside the lesson, open the app link above in Chrome or Safari and allow the microphone.<span class="myalm-ar">لتسجيل صوتك داخل الدرس افتح رابط التطبيق في Chrome أو Safari واسمح باستخدام الميكروفون</span></div>' : ''
+      + '<div class="note">In this file copy, recording still works: your phone’s recorder opens, you record, then tap ✓.<span class="myalm-ar">بهذي النسخة التسجيل يشتغل عن طريق مسجّل الهاتف: سجّل ثم اضغط ✓</span></div>')
       + '<div class="row">' + link + '<button class="no" data-close>Continue here</button></div>');
   }
   function hideFab() { if (fab) { fab.remove(); fab = null; } }
@@ -200,9 +200,9 @@
 
   function onReady() {
     if (!isHttp || !secure) {
-      /* file copy (WhatsApp / Files / USB) or an insecure page: always offer the app; open the explanation automatically the first time */
+      /* file copy (WhatsApp / Files / USB) or an insecure page: always offer the app; show one short tip the first time, never a pop-up over the Start screen */
       makeFab('Get the app', openGetApp);
-      if (ls.get('seen') !== '1') { ls.set('seen', '1'); setTimeout(openGetApp, 900); }
+      if (ls.get('seen') !== '1') { ls.set('seen', '1'); setTimeout(function () { tip('Tip: tap “Get the app” to keep this lesson on your phone.', 'اضغط “Get the app” لحفظ الدرس كتطبيق على هاتفك.', 5000); }, 1500); }
       return;
     }
     if (standalone) return; /* already installed */
