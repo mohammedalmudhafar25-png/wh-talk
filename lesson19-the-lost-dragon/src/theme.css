@@ -80,3 +80,5 @@ main{-webkit-mask:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),t
 .top img[alt^=MYALM]{height:44px;margin-top:-5px}
 .myalm-tip{background:none!important;border:16px solid transparent!important;border-image:var(--x_page) 74 fill/18px/6px stretch!important;border-radius:0!important;box-shadow:none!important;color:#2a190b!important;font-family:'Alegreya',Georgia,serif!important;font-size:17px!important;padding:0 4px!important}
 @media(max-width:700px){.top{height:56px}.top::before{inset:-26px -30px -19px}.top img[alt^=MYALM]{height:40px;margin-top:-4px}}
+@media(max-width:700px){.myalm-tip{top:62px!important;bottom:auto!important;width:92vw!important;max-width:none!important;font-size:15.5px!important;line-height:1.25!important}}
+@media(max-width:1100px){.foot{padding-left:60px}}
