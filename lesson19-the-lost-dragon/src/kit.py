@@ -74,25 +74,42 @@ def table(head,rows,w,mono=None,z=10.5,hx='4A3A78'):
     g=t._element.tblGrid
     for c,x in zip(g.findall(qn('w:gridCol')),w): c.set(qn('w:w'),str(int(x*567)))
     d.add_paragraph().paragraph_format.space_after=Pt(2); return t
-H1=lambda t:d.add_heading(t,1); H2=lambda t:d.add_heading(t,2)
+LOG=[]
+def H1(t): LOG.append(('h1',t)); return d.add_heading(t,1)
+def H2(t): LOG.append(('h2',t)); return d.add_heading(t,2)
+_table=table
+def table(head,rows,w,**k): LOG.append(('t',head,rows)); return _table(head,rows,w,**k)
 
 d.add_paragraph('The Lost Dragon: Script Kit',style='Title')
 para('B2 · Listening, focus, memory and storytelling. Every script the lesson needs, ready to copy.',c=GREY)
 H1('How to use this kit')
-para('The HTML already works with free voices and real recorded sounds. Each file you make from this kit replaces a temporary one. Send back what you have, in any order.')
-table(['Do','Part','Why'],[['**1**','A. The storm script, your characters’ voices','The biggest change students will hear'],['**2**','B. Sound effects marked ★','The storm trains focus. Better sounds, better training'],['**3**','F. Pictures','A new look for every screen'],['**4**','C, D, E. Short voice lines','Fresh, young UK and US voices']],[1.4,8,8])
+para('The HTML already works with free voices and real recorded sounds. Each file you make from this kit replaces a temporary one. Send back what you have, in any order. ★ = make first. The text file “Engine Script” has the same content, written for an AI engine to follow.')
 bul('**Voices:** Gemini AI Studio, text to speech. Make every line twice: American, then British. Ages 18 to 26.')
 bul('**Bow** rhymes with **now**, as in the original sound track. Write “Bow (rhymes with now)” in the style box.')
 bul('**Names:** use the file names in the tables, with _US or _UK at the end. WAV or MP3.')
 bul('**Takes:** one character per file. Leave one second of silence between lines. I cut and mix them.')
 
+H2('Checklist: what to send back')
+import os,re
+base={re.sub(r'_(US|UK)$','',f[:-4]) for f in os.listdir('aud')}
+cnt=lambda p:sum(1 for x in base if re.match(p,x))
+table(['✓','Part','How many','In the lesson now'],[
+ ['☐','Storm script voices (6 scenes)',f"{sum(len({l[0] for l in c['lines']}) for c in C.CUT)} takes in US, the same in UK",'Temporary voices'],
+ ['☐','Real or Fake lines',f"{cnt('rf_')} lines, US and UK",'Temporary voices'],
+ ['☐','Words, right forms, chain words',f"{cnt('w_')+cnt('fm_')+cnt('sp_')} lines, US and UK",'Temporary voices'],
+ ['☐','Tricks, starter phrases, model answers, retelling',f"{cnt('tk')+cnt('big')+1} lines, US and UK",'Temporary voices'],
+ ['☐','Two voices',f"{len(C.TWO)*2} takes, US and UK",'Temporary voices'],
+ ['☐','Instructions and audience questions',f"{cnt('h_')+cnt('r_')+cnt('aq')} lines, US and UK",'Temporary voices'],
+ ['☐','Questions to hear, tricks explained, twist cards',f"{len(C.WARM)+len(C.BIG)+18+9+len(C.TRICKS)+len(C.TWISTS)} lines, US and UK",'**New.** Text only'],
+ ['☐','Sound beds','7','Temporary sounds'],['☐','Sound effects',f"{cnt('fx_')+4}",'Temporary sounds; 4 are **new**'],['☐','Music','4','**New.** No music yet'],
+ ['☐','Characters and cue pictures','14','Simple drawings'],['☐','Scenes and backgrounds','14','Your cover art only'],['☐','Word pictures','15','**New**'],['☐','Symbol and reaction sheets','10','**New.** Simple line icons'],['☐','Runway clips (optional)','5','**New**']],[1,7.4,5,4])
 H1('A. The storm script')
 para('An original retelling, written for this lesson in natural storyteller English. Same plot, shorter sentences, and a storytelling trick inside every scene. Students hear it in the Storyteller section.')
 H2('Cast')
 table(['Character','Gemini voice to try','Style to paste'],[
  ['Narrator','Arlo or Puck','A young storyteller by a campfire. Close to the microphone. Plays with silence. Goes quiet before every surprise.'],
  ['Yellow Dragon (she)','Kore or Leda','Young woman, brave and warm. Small shake in the voice when she is afraid. Never a cartoon voice.'],
- ['Purple Dragon (he)','Orus','Young man, proud, a little funny under pressure. Echo of a cave around him.'],
+ ['Purple Dragon (he)','Orus','Young man, proud, a little funny under pressure.'],
  ['Bow','Fenrir or Charon','Deep, slow, enjoys his power. Half growl. In scene 6 he sounds small for the first time.'],
  ['Horse','Iapetus','Kind country voice. Slow. A smile in it.'],['Monkey','Puck','Very fast, excited, talks with his hands.'],['Rabbit','Leda','Whispering quickly, looking over the shoulder.'],
  ['Ox','Charon','Very old, very calm. Long breaths.'],['Tiger','Orus','Strong and short. No wasted words.'],['Snake','Enceladus','Soft and slippery. Long S sounds.']],[3.6,3.8,10])
@@ -101,6 +118,8 @@ BED=dict(storm='heavy rain, wind, thunder every 8 to 12 seconds',cave='water dro
 for i,c in enumerate(C.CUT):
     H2(f"Scene {i+1} · {c['t']}"); para(f"**Under the voices:** {BED[c['bed']]}. **Trick to notice:** {c['trick'][0]} (“{c['trick'][1].strip('“”')}”).",keep=True)
     table(['Voice','Say it like this','Line','Sound after'],[[f'**{w}**',dr,l,CUE.get(q,'–')] for w,dr,l,q in c['lines']],[2.6,3.7,8,3.1],z=10.5,hx='7A2A19')
+
+para('**File names for this part:** the scene number and the character, for example scene1_narrator_US, scene1_yellow_US, scene2_bow_UK. Put all the lines of one character in one scene into one file.')
 
 H1('B. Sound effects')
 para('Paste each prompt into ElevenLabs Sound Effects, or search the same words on Pixabay or Freesound (choose CC0). Beds must loop without a click. ★ = make these first.')
@@ -114,6 +133,12 @@ H2('Everyday distractions (only in Chaos)')
 table(['File','Prompt'],[['★ fx_phone','Mobile phone vibrating on a wooden table, two buzzes, 1.5 seconds'],['fx_ping','New message sound, short, two soft notes, 0.5 seconds'],['fx_knock','Someone knocks on a wooden door, three knocks, 2 seconds'],['fx_horn','Car horn outside a classroom window, one press, 1.5 seconds'],['fx_cough','A student coughs twice in a classroom, 2 seconds'],['fx_alarm','Phone alarm ringing in another room, 2 seconds'],['fx_glass','A glass falls and breaks in the next room, 2 seconds'],['fx_dog','A dog barks twice in the street, 2 seconds']],[3.4,14],mono=[0])
 H2('Game sounds (under 1 second, warm, no melody)')
 table(['File','Prompt'],[['fx_ok','Two rising wooden marimba notes, warm, correct answer'],['fx_bad','Two low soft notes, gentle, not harsh'],['fx_streak','Four quick rising magical notes with a small fire spark'],['fx_win','Short heroic fantasy fanfare, horns and drums, 3 seconds'],['fx_applause','Small class clapping and cheering, 4 seconds']],[3.4,14],mono=[0])
+
+H2('Buttons and recording')
+table(['File','Prompt'],[['fx_tap','Tiny soft tap on smooth stone, very short, 0.1 seconds'],['fx_tick','One small bright spark click, very short, 0.1 seconds'],['fx_rec','Recording starts: two soft rising glass notes, 0.3 seconds'],['fx_stop','Recording stops: two soft falling glass notes, 0.3 seconds'],['fx_timeup','Time is up: one deep temple gong, soft, 1.5 seconds'],['fx_page','Old book page turning, close, 0.6 seconds'],['fx_card','A card flips on a wooden table, quick, 0.4 seconds'],['fx_unlock','Heavy stone door opens with a warm magical shimmer, 1.5 seconds']],[3.4,14],mono=[0])
+H2('Music (no voices, loop, soft enough to talk over)')
+para('Make these in Suno or Gemini. There is no music while students listen or record.',keep=True)
+table(['File','Prompt','Used in'],[['music_home','Slow epic fantasy theme, low strings, soft choir pads, distant drums, mysterious and warm, 70 bpm, 60 seconds, loop','Start screen'],['music_words','Light medieval lute and hand drum, curious, playful, 95 bpm, 60 seconds, loop','Words'],['music_talk','Very soft campfire guitar and warm pads, calm, 60 bpm, 60 seconds, loop','Planning time in Story Time'],['music_free','Joyful fantasy victory theme, flying strings and horns, big finish, 30 seconds','The dragon is free']],[3,10.6,3.8],mono=[0])
 
 H1('C. Focus and memory scripts')
 H2('How the storm grows')
@@ -151,6 +176,11 @@ table(['File','Line'],[[k,v] for k,v in C.HOST.items()],[2.8,14.6],mono=[0])
 H2('Audience questions · aq0 to aq5')
 para(' '.join(C.AUD_Q))
 
+H2('Questions to hear')
+para('In the lesson, students only read these questions now. Record them and every question will have a voice. Friendly and curious.',keep=True)
+table(['File','Line'],[[f'q_warm{i}',w[0]] for i,w in enumerate(C.WARM)]+[[f'q_big{i}',b['q']] for i,b in enumerate(C.BIG)]+[[f'q_s{i+1}_{j+1}',q[0]] for i,c in enumerate(C.CH) for j,q in enumerate(c['qs'])]+[[f'q_two{i+1}_{j+1}',q[0]] for i,c in enumerate(C.TWO) for j,q in enumerate(c['qs'])],[2.8,14.6],mono=[0])
+H2('Why each trick works, and the twist cards')
+table(['File','Line'],[[f'why{i}',t['why']] for i,t in enumerate(C.TRICKS)]+[[f'twist{i}',t] for i,t in enumerate(C.TWISTS)],[2.8,14.6],mono=[0])
 H2('Words and right forms')
 para('**One word per file, clear and friendly:** '+', '.join(dict.fromkeys([w.lower() for w,_ in C.MATCH]+list(C.GLOSS)))+'. Files: w_ and the word, for example w_swamp or w_spit_fire.')
 table(['File','Sentence'],[[f'fm_{i}',a.replace('___',o[0])] for i,(a,o) in enumerate(C.FORMS)],[2.8,14.6],mono=[0])
@@ -171,13 +201,36 @@ table(['File','Prompt'],[['★ home_hero','The golden dragon flies through a vio
 H2('Backgrounds (16:9, calm center, no characters)')
 table(['File','Prompt'],[['bg_cave','Dark cave wall with soft blue light and wet stone, center empty and dark'],['bg_forest','Deep green forest at dawn, light between the trees, soft focus'],['bg_swamp','Purple-green swamp at night, fog, fireflies near the edges'],['bg_peak','Steep mountain top, storm clouds turning around it, distant lightning'],['bg_fire','Dark stone hall lit by warm fire from below, sparks near the edges'],['bg_stage','A storyteller’s circle in a forest at night, campfire at the bottom, empty dark sky above']],[3,14.4],mono=[0])
 
-H1('G. New order for your worksheet')
-para('The printed list has the same problem as the old HTML. Use this order in your Word lesson. Same 24 sentences, fakes spread out.')
+H2('Word pictures (transparent background, 1:1)')
+table(['File','Prompt'],[['p_scales','Close view of shiny golden dragon scales, one lifted'],['p_flake','One purple dragon flake falling through the air'],['p_ranger','A forest ranger’s hat, map and lantern on a tree stump'],['p_fabric','A piece of red cloth blowing in the wind'],['p_pine','Three tall pine trees on a hill'],['p_swamp','A small green swamp with fog and reeds'],['p_willow','A large willow tree with long hanging branches'],['p_shelter','A small fox sitting dry under a big leaf in the rain'],['p_steep','A very steep mountain with a thin path'],['p_boulder','A huge round rock tied with a rope'],['p_flashed','Lightning lighting up a dark sky'],['p_trapped','A small bird behind bars of ice, not hurt'],['p_frightened','A young dragon hiding behind his own wings'],['p_chirpy','Two happy little birds singing on a branch'],['p_trace','A line of glowing red light left across a night sky']],[3,14.4],mono=[0])
+H2('Symbols and icons (sheets)')
+para('Make each sheet as one picture: equal squares, plain white background, same line weight, no text, no letters. I cut them apart.',keep=True)
+table(['File','What to draw, in this order'],[
+ ['★ sheet_stops','7 round iron badges with a gold edge: 1 spark, 2 open spell book, 3 ear inside a storm cloud, 4 two masks (one gold, one cracked), 5 glowing brain made of roots, 6 campfire with a speech bubble, 7 stage with a small dragon'],
+ ['★ sheet_chain','3 pictures of one iron chain link: 1 cold and grey, 2 glowing orange, 3 broken and melting'],
+ ['★ sheet_stamps','4 wax stamps: 1 green with a dragon eye (real), 2 red with a cracked mask (fake), 3 gold star, 4 purple flame'],
+ ['sheet_storm','5 weather symbols, each stronger: 1 calm moon, 2 light rain, 3 storm cloud, 4 storm with animal eyes, 5 storm with a phone, a door and a car horn'],
+ ['sheet_tricks','8 symbols: 1 fishing hook with a spark (hook), 2 nose, ear and eye (senses), 3 red eyes in the dark (suspense), 4 beating heart (feelings), 5 two talking masks (voices), 6 three stones in a row (rule of three), 7 question mark made of smoke (ask the listener), 8 closed book with a gold lock (strong ending)'],
+ ['sheet_beats','5 story symbols: 1 sunrise, 2 dark cloud, 3 lightning on a mountain top, 4 opened lock, 5 lantern'],
+ ['sheet_buttons','16 stone buttons: 1 play, 2 pause, 3 again, 4 microphone, 5 stop, 6 speaker, 7 settings, 8 one person, 9 two people, 10 group, 11 teacher, 12 trophy, 13 save, 14 delete, 15 text on, 16 close'],
+ ['sheet_awards','4 medals: 1 bronze claw, 2 silver wing, 3 gold flame, 4 dragon crown']],[3,14.4],mono=[0])
+H2('Reactions (one sheet, transparent or white background)')
+table(['File','What to draw'],[['★ sheet_dragon_faces','The same golden dragon in 6 poses: 1 cheering with a small flame, 2 listening with one ear up, 3 thinking, 4 “so close” smile, 5 clapping, 6 sleeping when nobody plays'],['sheet_bow_faces','Bow in 4 poses: 1 laughing at you, 2 angry, 3 shocked, 4 shy smile at the end']],[3.8,13.6],mono=[0])
+
+H1('G. Movement and visual effects')
+para('**I make these with code.** You do not need to send anything.',keep=True)
+table(['Effect','Where','Now'],[['Rain that gets heavier, and lightning with the thunder','Storm Ears','Ready'],['Floating fire sparks','All screens','Ready'],['Living flame in the listening circle, with a progress ring','Storm Ears','Ready'],['Moving sound waves','Real or Fake, Two Voices','Ready'],['Chain links that glow and break','Top of every screen','Ready; better with sheet_chain'],['Stamp that hits the page','Real or Fake','After sheet_stamps'],['Dragon and Bow reacting to answers','All games','After the reaction sheets'],['Scenes that slowly move and zoom','Storyteller','After the scene pictures']],[8.4,5,4])
+para('**Optional: short video clips from Runway.** Use your finished picture as the first frame. 5 seconds, 16:9, no camera cuts, no sound.',keep=True)
+table(['File','First frame','Movement prompt'],[['clip_home','home_hero','The golden dragon beats her wings slowly against the wind, rain falls, the iron links glow, slow camera push forward'],['clip_apart','scene_1','The wind pulls the two dragons apart, the purple dragon disappears into the clouds'],['clip_eyes','scene_2','Darkness, then two red eyes open slowly, small lightning in the mane'],['clip_pepper','scene_5','She swallows the pepper, fire runs along her wings to the tips'],['clip_free','scene_6','The links melt and fall, the purple dragon opens his wings and rises']],[2.8,2.8,11.8],mono=[0,1])
+
+H1('H. New order for your worksheet')
+para('Same 24 sentences, with the fakes spread out.')
+para('**Two fixes.** “Spit fire” is matched with “a strong dislike or hatred”. Use “to blow flames out of the mouth”. In the glossary, “peculiar” is “strange”, but in the story “peculiar **to** us dragons” means “belonging only to us”.')
 f=[i for i,r in enumerate(C.RF) if r[0][0]=='t']; F=[r for r in C.RF if r[0] in ('f01','f02','f03','f04','f05','f06')]; T=[r for r in C.RF if r[0][0]=='t']
 perm=[7,2,14,0,10,5,16,3,12,8,1,15,6,11,4,17,9,13]; T=[T[i] for i in perm]; slots={2:F[4],6:F[1],7:F[3],13:F[5],18:F[0],21:F[2]}; L=[]
 for i in range(24): L.append(slots[i] if i in slots else T.pop(0))
 assert not T and len({r[0] for r in L})==24
 table(['#','Sentence','✓ / ✗'],[[str(i+1),r[1],'✗  '+r[3] if r[2] else '✓'] for i,r in enumerate(L)],[1,12.2,4.2])
-para('**Two fixes in the lesson and the answer key.** In the matching task, “Spit fire” is matched with “a strong dislike or hatred”, which is wrong. Use “to blow flames out of the mouth”. In the glossary, “peculiar” is “strange”, but in the story “peculiar **to** us dragons” means “belonging only to us”.')
+_l=d.paragraphs[-1]; _l.paragraph_format.space_after=Pt(0); _l.paragraph_format.line_spacing=Pt(1); font(_l.add_run(' '),BF,1)
 d.core_properties.title='Lesson 19 · The Lost Dragon · Script Kit'; d.core_properties.author='Mohammed Yahya Al-Mudhafar'
 d.save('/home/claude/l19/19 - The Lost Dragon - Script Kit.docx')

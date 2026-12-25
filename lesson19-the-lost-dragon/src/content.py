@@ -153,7 +153,7 @@ CUT = [
   (N, 'quiet, sad', 'And then he was gone. Just like that.', '')]),
  dict(t='The Cave', bed='cave', trick=('Senses', 'You could smell wet fur.', ['Senses', 'Ask the listener', 'Hook']), lines=[
   (N, 'almost a whisper', 'He woke up in the dark. Water was dripping somewhere. You could smell wet fur.', 'drip'),
-  (PU, 'nervous, echo', 'Hello? Where am I?', 'growl'),
+  (PU, 'nervous, calling into the dark', 'Hello? Where am I?', 'growl'),
   (N, 'whisper, then sudden', 'Out of nowhere, two red eyes lit up. Half wolf. Half lion.', 'roar'),
   (BO, 'deep, slow, enjoying it', 'I’m Bow, Lord of the storm. And you, my friend, are going to tell me how you make fire.', ''),
   (PU, 'brave, short', 'No way. Never.', ''),
