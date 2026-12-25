@@ -105,9 +105,12 @@ const cv = document.createElement('canvas'); cv.id = 'sky';
   if (!REDUCE) requestAnimationFrame(step);
 })();
 
+['x_page', 'x_slip', 'x_head', 'x_stone', 'x_ember', 'x_dim', 'x_tab', 'x_tabhit', 'x_tabbad', 'x_mask', 'st_real', 'st_fake', 'st_flame'].forEach(n => document.documentElement.style.setProperty('--' + n, `url("${url('img', n + '.webp')}")`));
+const SIDE = { spark: ['c_monkey'], forge: ['c_snake'], rf: ['b_laugh'], mem: ['c_ox', 1], tell: ['d_listen'], stage: ['c_purple'] };
+function side(v) { const d = $('#side'), k = SIDE[v]; d.className = k && k[1] ? 'rt' : ''; d.innerHTML = k ? im(k[0]) : ''; }
 // ---------- frame ----------
-document.body.insertAdjacentHTML('afterbegin', `<div id="bg"></div><div id="flash"></div>
-<header class="top"><div class="ttl"><b>The Lost Dragon</b><span>Lesson 19 · B2 · Listening, memory and storytelling</span></div>
+document.body.insertAdjacentHTML('afterbegin', `<div id="bg"></div><div id="side"></div><div id="flash"></div>
+<header class="top"><div class="ttl"><b>The Lost Dragon</b><span>Lesson 19 · Level B2</span></div>
 <div class="seg" id="acc"><button data-a="acc" data-v="US">US</button><button data-a="acc" data-v="UK">UK</button></div>
 <button class="ib" data-a="host" title="Hear the instruction" aria-label="Hear the instruction">${im('u_say')}</button><button class="ib" data-a="settings" title="Settings" aria-label="Settings">${im('u_set')}</button>
 <img src="${url('img', 'logo.png')}" alt="MYALM Education"></header><nav class="chain" id="chain"></nav><div class="tbar hide" id="tbar"></div><div class="score" id="score"></div><main id="main"></main>
@@ -125,7 +128,7 @@ function pts(k, ok = true) { S.streak = ok ? S.streak + 1 : 0; if (ok) S.pl[S.tu
 function next() { if (S.pl.length < 2) return; S.turn = (S.turn + 1) % S.pl.length; save(); score(); toast(S.pl[S.turn].n + ', your turn'); }
 function toast(t) { $$('.toast').forEach(e => e.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 1900); }
 function halt() { ep++; stopVoice(); weather(0); clearInterval(TB.t); if (REC.on) recStop(true); closePop(); }
-function go(v) { halt(); S.view = v; save(); frame(); main.scrollTop = 0; bg(BG[v] || CBG[S.storm.c]); music(v === 'home' || v === 'end'); ({ home, spark, forge, storm, rf, mem, tell, stage, end })[v](); }
+function go(v) { halt(); S.view = v; save(); frame(); main.scrollTop = 0; bg(BG[v] || CBG[S.storm.c]); side(v); music(v === 'home' || v === 'end'); ({ home, spark, forge, storm, rf, mem, tell, stage, end })[v](); }
 function done(before) { save(); frame(); const now = STEPS.filter(s => s[2]()).length; if (now > before) { snap(7 - now); if (now === 7 && !S.free) { S.free = 1; save(); setTimeout(free, 2800); } } }
 const links = () => STEPS.filter(s => s[2]()).length;
 const tabs = (cur, list) => `<div class="tabs">${list.map(([k, t, ok]) => `<button data-a="tab" data-v="${k}" class="${cur === k ? 'on' : ''} ${ok ? 'ok' : ''}">${t}</button>`).join('')}</div>`;
@@ -326,7 +329,7 @@ function stage() {
   if (t === 'retell') {
     hostKey = 'h_retell'; host(hostKey); const r = CUR.r ?? Math.min(2, S.retell.length), R = D.retell[r]; CUR.r = r;
     if (!S.conf[0]) { panel(`<div class="hd"><h2>Retell</h2><span class="sp"></span>${tb}</div><p class="stt" style="text-align:center;margin:8px auto;min-height:0">How confident are you, speaking English?</p><div class="conf">${[1, 2, 3, 4, 5].map(x => `<button data-a="conf0" data-v="${x}">${x}</button>`).join('')}</div>`); return; }
-    panel(`<div class="hd"><h2>Retell</h2><span class="sp"></span>${tb}</div><div class="row c" style="margin-bottom:8px">${D.retell.map((x, j) => `<button class="bt sm ${j === r ? 'p' : 'w'}" data-a="rung" data-v="${j}"><span>${j + 1}<span class="lng">. ${x.t}</span></span></button>`).join('')}</div>${R.cues.length ? `<div class="cues">${R.cues.map(c => `<div class="cue" data-c="${c}">${pic(c)}${c}</div>`).join('')}</div>` : ''}<div id="tk"></div>`);
+    panel(`<div class="hd"><h2>Retell</h2><span class="sp"></span>${tb}</div><div class="row c rungs" style="margin-bottom:8px">${D.retell.map((x, j) => `<button class="bt sm ${j === r ? 'p' : 'w'}" data-a="rung" data-v="${j}"><span>${j + 1}<span class="lng">. ${x.t}</span></span></button>`).join('')}</div>${R.cues.length ? `<div class="cues">${R.cues.map(c => `<div class="cue" data-c="${c}">${pic(c)}${c}</div>`).join('')}</div>` : ''}<div id="tk"></div>`);
     talk($('#tk'), { id: 'retell', q: 'Tell the story of the lost dragon.', ph: ['So, picture this…', 'Out of nowhere,', 'Meanwhile,', 'And guess what?', 'In the end,'], sec: R.sec, label: `Retell ${r + 1}`, model: D.retellModel, ma: 'retell_model', storm: R.storm, cues: R.cues, story: 1,
       ok: a => { const b = links(), prev = S.retell[0]; S.retell.push({ r, w: a.words, p: a.pauses, s: Math.round(a.talk), d: Math.round(a.dur), t: a.tricks, c: a.story }); pts(4); done(b); return prev; }, after: el => { el.insertAdjacentHTML('beforeend', `<div class="row c"><b>How confident now?</b><div class="conf">${[1, 2, 3, 4, 5].map(x => `<button data-a="conf1" data-v="${x}" class="${S.conf[1] === x ? 'on' : ''}">${x}</button>`).join('')}</div>${r < 2 ? `<button class="bt r" data-a="rung" data-v="${r + 1}">Harder</button>` : ''}</div>`); } }); return;
   }
@@ -380,7 +383,7 @@ function report(it) {
   el.innerHTML = `<div class="rep"><div class="nums"><div><b>${Math.round(a.talk)}s</b>talking${prev ? up(Math.round(a.talk), prev.s) : ''}</div><div><b>${a.pauses}</b>long pauses${prev ? up(a.pauses, prev.p, 1) : ''}</div>${w ? `<div><b>${w}</b>words${prev ? up(w, prev.w) : ''}</div>` : ''}${o.story && T ? `<div><b>${a.tricks} / 8</b>tricks</div>` : ''}</div>
   <div class="nx"><b>Next:</b> ${esc(nx)}</div>${fix.slice(0, 3).map(f => `<p class="fx1"><s>${esc(f[0])}</s> → <b>${esc(f[1])}</b> <span class="small">${esc(f[2])}</span></p>`).join('')}
   <div class="row"><button class="bt sm p" data-a="mine">${IC.play} My voice</button><button class="bt sm w" data-a="retry">${IC.again} Again</button>${T ? '<span class="small">The app can mishear. Your teacher decides.</span>' : '<span class="small">Live words need Chrome or Edge and internet.</span>'}</div></div>`;
-  TB.last = it; if (o.cues) $$('.cues, .talk .phs').forEach(x => x.classList.add('hide')); if (o.after) o.after(el.firstChild); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  TB.last = it; if (o.cues) $$('.cues, .rungs, .talk .phs').forEach(x => x.classList.add('hide')); if (o.after) o.after(el.firstChild); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function playBlob(b) { stopVoice(); const u = URL.createObjectURL(b); voice._u = u; voice.src = u; voice.playbackRate = 1; voice.play().catch(() => {}); }
 function sayCheck(target, out) {   // one line, checked word by word
@@ -422,7 +425,7 @@ const ACT = {
   spMode: b => { halt(); CUR = { t: 'span', back: b.dataset.v }; mem(); }, spGo, twoGo, twoI: b => { halt(); CUR = { t: 'two', i: +b.dataset.v }; mem(); }, gapGo, gapNext: () => { halt(); next(); const i = CUR.i; if (i >= 9) { CUR = { t: 'order' }; return mem(); } CUR = { t: 'gap', i: i + 1 }; mem(); }, gapSay: () => sayCheck(D.gap[CUR.i].c.join(' '), t => { const m = $('#msg'); if (m) m.innerHTML = `${esc(t)} <button class="bt sm p" data-a="gapSay">${IC.mic}</button> <button class="bt sm r" data-a="gapNext">Next</button>`; }),
   cutI: b => { halt(); CUR = { t: 'cut', i: +b.dataset.v, tx: CUR.tx }; tell(); }, cutGo: async () => { const e = ep; await host('h_cut'); if (alive(e)) cutGo(); }, cutTx: () => { CUR.tx = !CUR.tx; CUR.re = 1; $('#ctx').textContent = 'Text ' + (CUR.tx ? 'on' : 'off'); }, trk: b => { halt(); CUR = { t: 'tricks', k: +b.dataset.v }; tell(); },
   ff: async b => { $$('.ff button').forEach(x => x.classList.remove('on')); b.classList.add('on'); await say(`tk${CUR.k || 0}_${b.dataset.v}`); b.classList.remove('on'); }, ph: b => { if (TB.o.pa && !REC.on) say(TB.o.pa(+b.dataset.v)); },
-  mic, retry: () => { $('#rep').innerHTML = ''; $$('.cues, .talk .phs').forEach(x => x.classList.remove('hide')); mic(); }, mine: () => playBlob(TB.last.blob), model: () => { const m = $('#mod'); if (REC.on) return; m.innerHTML = `<div class="mod">${esc(TB.o.model)}</div>`; say(TB.o.ma); },
+  mic, retry: () => { $('#rep').innerHTML = ''; $$('.cues, .rungs, .talk .phs').forEach(x => x.classList.remove('hide')); mic(); }, mine: () => playBlob(TB.last.blob), model: () => { const m = $('#mod'); if (REC.on) return; m.innerHTML = `<div class="mod">${esc(TB.o.model)}</div>`; say(TB.o.ma); },
   conf0: b => { S.conf[0] = +b.dataset.v; save(); stage(); }, conf1: b => { S.conf[1] = +b.dataset.v; save(); $$('.conf button').forEach(x => x.classList.toggle('on', x === b)); }, rung: b => { halt(); CUR = { t: 'retell', r: +b.dataset.v }; stage(); }, bigQ: b => { halt(); CUR = { t: 'big', k: +b.dataset.v }; stage(); }, side: b => { halt(); CUR.s = b.dataset.v; stage(); },
   twist: () => { fx('whoosh', .7); $('#msg').innerHTML = `<span class="twc">${im('st_flame')}${esc(D.twists[Math.random() * D.twists.length | 0])}</span>`; }, audq: () => { const i = Math.random() * D.audq.length | 0; $('#msg').textContent = D.audq[i]; if (!REC.on) say('aq' + i); },
   share: async () => { const t = `The Lost Dragon · Lesson 19\n${S.pl.map(p => `${p.n}: ${p.p} points`).join('\n')}\n${CUR.row.map(r => `${r[0]}: ${r[1]}`).join('\n')}\nMYALM Education`; try { await navigator.clipboard.writeText(t); toast('Copied. Paste it in WhatsApp.'); } catch (e) { overlay(`<textarea readonly style="width:100%;height:210px;font:inherit">${esc(t)}</textarea><button class="bt r" data-a="close">Close</button>`); } },

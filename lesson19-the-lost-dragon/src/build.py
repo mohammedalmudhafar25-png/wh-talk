@@ -20,7 +20,7 @@ D=dict(ch=ch,rf=[dict(id=r[0],s=q(r[1]),bad=q(r[2] or ''),fix=q(r[3] or ''),p=T[
 for r in D['rf']:
     assert not r['bad'] or r['bad'] in r['s'],r
 MIME={'mp3':'audio/mpeg','webp':'image/webp','png':'image/png','jpg':'image/jpeg','woff2':'font/woff2'}
-F={'cinzel.woff2':'/home/claude/fonts/fontsource-variable-cinzel-5.3.1/package/files/cinzel-latin-wght-normal.woff2','nunito.woff2':'/home/claude/fonts/fontsource-variable-nunito-5.3.1/package/files/nunito-latin-wght-normal.woff2'}
+FD='/home/claude/fonts/'; F={'grenze.woff2':FD+'fontsource-variable-grenze-gotisch-6.0.0/package/files/grenze-gotisch-latin-wght-normal.woff2','alegreya.woff2':FD+'fontsource-variable-alegreya-6.0.0/package/files/alegreya-latin-wght-normal.woff2','alegreya-i.woff2':FD+'fontsource-variable-alegreya-6.0.0/package/files/alegreya-latin-wght-italic.woff2','amiri.woff2':FD+'amiri-l19.woff2'}
 def build(web):
     out=R+'/lesson19-the-lost-dragon' if web else None; d=dict(D,audio={},img={}); fo={}
     def put(src,n,o,sub):
@@ -29,7 +29,8 @@ def build(web):
     for n in sorted(os.listdir('aud')): put('aud/'+n,n,d['audio'],'audio')
     for n in sorted(os.listdir('img')): put('img/'+n,n,d['img'],'assets')
     for n,s in F.items(): put(s,n,fo,'assets')
-    css=f"@font-face{{font-family:'Cinzel';src:url('{fo['cinzel.woff2']}') format('woff2');font-weight:400 900;font-display:swap}}@font-face{{font-family:'Nunito';src:url('{fo['nunito.woff2']}') format('woff2');font-weight:200 1000;font-display:swap}}\n"+open('src/app.css').read()
+    ff=lambda n,f,st='normal':f"@font-face{{font-family:'{n}';src:url('{fo[f]}') format('woff2');font-weight:100 900;font-style:{st};font-display:swap}}"
+    css=ff('Grenze Gotisch','grenze.woff2')+ff('Alegreya','alegreya.woff2')+ff('Alegreya','alegreya-i.woff2','italic')+ff('AmiriL','amiri.woff2')+'\n'+open('src/app.css').read()+open('src/theme.css').read()
     js=open('src/app.js').read().replace('/*GR*/',gr)
     h=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
