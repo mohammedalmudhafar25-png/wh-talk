@@ -1085,7 +1085,7 @@ function grammar(t){const out=[],ok=[];const txt=t.trim();if(!txt)return{out:[{r
  if(/\bdid(?:n'?t| not)\s+\w+ed\b/i.test(txt))out.push({r:'After did / didn’t, use the base verb.',f:'didn’t liked → didn’t like'});
  if(/\b(i am|i'm|he is|she is)\s+agree\b/i.test(txt))out.push({r:'“Agree” is a verb: no “am / is”.',f:'I am agree → I agree'});
  if(/\bmake(?:s)?\s+(?:me|him|her|us|them)\s+to\b/i.test(txt))out.push({r:'After make + person, no “to”.',f:'makes me to feel → makes me feel'});
- const nm=(txt.match(/\b(sara|tyler|grace|james|jefferson|fisher|omar|ali|ahmed|mohammed|basra|iraq|america|monday|tuesday|wednesday|thursday|friday|saturday|sunday|english|arabic)\b/g)||[]);if(nm.length)out.push({r:'Names of people, places, days and languages start with a capital letter.',f:[...new Set(nm)].slice(0,4).map(w=>w+' → '+w[0].toUpperCase()+w.slice(1)).join(' · ')});
+ const nm=(txt.match(/\b(sara|tyler|grace|james|jefferson|fisher|ali|ahmed|mohammed|basra|iraq|america|monday|tuesday|wednesday|thursday|friday|saturday|sunday|english|arabic)\b/g)||[]);if(nm.length)out.push({r:'Names of people, places, days and languages start with a capital letter.',f:[...new Set(nm)].slice(0,4).map(w=>w+' → '+w[0].toUpperCase()+w.slice(1)).join(' · ')});
  const sp=[];normW(txt).forEach(w=>{if(MISS[w]&&!sp.includes(w))sp.push(w)});(txt.match(/\b[a-z]+'?[a-z]*\b/gi)||[]).forEach(w=>{const k=w.toLowerCase().replace(/'/g,'');if(MISS[k]&&!sp.includes(k))sp.push(k)});
  if(sp.length)out.push({r:'Check your spelling.',f:sp.slice(0,6).map(w=>w+' → '+MISS[w]).join(' · ')});else ok.push('No common spelling mistakes found');
  if(!out.find(o=>o.r.startsWith('After he')))ok.push('Verb forms look right');
