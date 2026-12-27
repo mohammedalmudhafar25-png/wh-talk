@@ -1,0 +1,32 @@
+{
+ "name": "The Mixed-Up Copybook · Review A1 to A2, Part One · MYALM Education",
+ "short_name": "Mixed-Up Copybook",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "description": "A listening and speaking review of seven lessons, A1 to A2. Eight short games in a copybook that comes back to life.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
