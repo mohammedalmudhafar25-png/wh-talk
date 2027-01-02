@@ -109,8 +109,10 @@ ${r('+10','Pass the Tape','After Tape Team. Three questions.','four parts in one
 ${r('+10','The Space Kitchen','Full length, with the second recipe.','next to, in the middle')}
 </tbody></table>
 <section class="g2"><div><h3>If it is too easy</h3><p>In the Space Kitchen, the boss can’t say the names of the food: “the round thing”, “the red one”.</p></div><div><h3>If it is too hard</h3><p>Let the boss read the verbs under the pictures, and play the example in Human Steps first.</p></div><div><h3>Quiet students</h3><p>They start as the hands. After one round they know the words, and then they are the boss.</p></div><div><h3>Online students</h3><p>They are the boss by voice, and a student in the room is the hands. At “Papers up!”, they write in the chat.</p></div></section>
-<p class="gb"><b>Homework.</b> Send the student link. They finish the seven parts, make the recipe card, and send it to you. Start the next class with the sentence most students missed.</p>
+<p class="gb"><b>Homework.</b> Send the student link. They finish the seven parts and send you the recipe card, or they do page 4 of the handout on paper. Start the next class with the sentence most students missed.</p>
 <footer>MR. MOHAMMED YAHYA AL-MUDHAFAR | <b>MYALM EDUCATION</b></footer></article>`};
+/* the student handout: a file beside the lesson online, and inside the file offline */
+G.hand=()=>{fx('page_turn');const a=document.createElement('a');if(typeof EMBP==='string'){const b=atob(EMBP),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download='Lesson_11_Handout.pdf'}else{a.href='handout.pdf';a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()};
 G.guide=()=>prn('g1',GUIDE());
 
 /* ================= Recipe card (Student mode): a picture to share, and a message to the teacher ================= */

@@ -24,7 +24,7 @@ def page(offline):
     if offline:
         IM={n:'data:image/webp;base64,'+e(f'img/{n}.webp') for n in imgs}
         emb={os.path.basename(f)[:-4]:e(f) for f in sorted(glob.glob('audio/*.mp3'))}
-        pre=f"const IM={js(IM)};const EMB={js(emb)};const EMBV='{e('audio/space.mp4')}';const VURL=()=>{{const b=atob(EMBV),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{{type:'video/mp4'}}))}};"
+        pre=f"const IM={js(IM)};const EMB={js(emb)};const EMBP='{e('/home/claude/l11h/handout.pdf')}';const EMBV='{e('audio/space.mp4')}';const VURL=()=>{{const b=atob(EMBV),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{{type:'video/mp4'}}))}};"
         logo='data:image/png;base64,'+e('img/myalm-logo.png')
         st=re.sub(r'url\((assets/[^)]+\.woff2)\)',lambda m:f"url(data:font/woff2;base64,{e(R+m[1])})",css)
         icon='data:image/png;base64,'+e('icon-192.png')
@@ -57,6 +57,7 @@ shutil.copy('img/myalm-logo.png',WEB+'/assets/')
 for f in glob.glob(R+'assets/*.woff2'):shutil.copy(f,WEB+'/assets/')
 for f in glob.glob('audio/*'):shutil.copy(f,WEB+'/audio/')
 for z in(192,512):shutil.copy(f'icon-{z}.png',WEB)
+shutil.copy('/home/claude/l11h/handout.pdf',WEB)
 open(WEB+'/index.html','w').write(page(False))
 open('offline.html','w').write(page(True))
 print('web',os.path.getsize(WEB+'/index.html')//1024,'KB · offline',round(os.path.getsize('offline.html')/1e6,1),'MB')
