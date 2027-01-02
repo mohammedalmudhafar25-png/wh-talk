@@ -1,0 +1,32 @@
+{
+ "name": "A Sandwich in Space · Lesson 11, A1 to A2 · MYALM Education",
+ "short_name": "Sandwich in Space",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "description": "A listening and speaking lesson for A1 to A2, with a real video from space, a funny short story, seven activities, and class games.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

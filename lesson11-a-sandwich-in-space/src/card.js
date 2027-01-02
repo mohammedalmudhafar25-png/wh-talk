@@ -1,0 +1,9 @@
+G.card=()=>{stop();$('.pv')?.remove();const pl=players(),d=document.createElement('div');d.className='pv';d.innerHTML=`<div class="cardbox" role="dialog" aria-label="My recipe card"><h2>My recipe card</h2><input class="fld" id="cn" maxlength="28" autocomplete="name" placeholder="Your name · اسمك" aria-label="Your name" value="${esc(pl.length?pl.join(' & ').slice(0,28):SH.me||'')}"><div class="cprev"><img alt="Your recipe card"></div><p class="er" role="alert"></p><div class="cl cbt"><button class="btn s" data-a="cwa">Send to Mr. Mohammed</button><button class="btn l s" data-a="csh">Share the picture</button><button class="lk" data-a="cls">Close</button></div></div>`;document.body.appendChild(d);
+ const im=$('.cprev img',d),f=$('#cn',d);let blob=null,url='',tm=0,q=0;const nm=()=>f.value.trim(),make=async()=>{const my=++q,b=await drawCard(nm()||'My name');if(my!==q||!d.isConnected)return;blob=b;if(url)URL.revokeObjectURL(url);im.src=url=URL.createObjectURL(b)};make();
+ f.oninput=()=>{if(!pl.length){SH.me=nm();shSave()}$('.er',d).textContent='';clearTimeout(tm);tm=setTimeout(make,350)};
+ const ok=()=>{if(nm())return true;$('.er',d).textContent='Write your name first.';f.focus();return false};
+ G.cwa=()=>{if(ok())open('https://wa.me/'+WA+'?text='+encodeURIComponent(cardText(nm())),'_blank')};
+ G.csh=async()=>{if(!ok())return;clearTimeout(tm);await make();const file=new File([blob],'My_Sandwich_in_Space_card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=url;a.download=file.name;a.click();toast('Picture saved. Send it on WhatsApp.')};
+ d.onclick=e=>{if(e.target===d)G.cls()}};
+
+document.body.classList.toggle('noar',!S.ar);bar();home();
